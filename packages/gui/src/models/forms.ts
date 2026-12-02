@@ -80,6 +80,7 @@ export const crimeScriptFilterFormFactory = (
       type: 'select',
       multiple: true,
       options: toOptions(criminalThemes),
+      placeholder: criminalThemes.length === 0 ? t('NO_CRIMINAL_THEMES') : undefined,
       className: 'col s6 m4',
     },
     {

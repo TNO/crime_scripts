@@ -1,4 +1,26 @@
 
+html[data-input-modality='pointer'] :focus,
+html[data-input-modality='pointer'] .learning-choice:focus-within,
+html[data-input-modality='pointer'] .icon-search-picker input:focus-visible + span,
+html[data-input-modality='pointer'] :focus-visible > .mm-avatar {
+  outline: none !important;
+}
+
+html[data-input-modality='pointer'] .select-appearance-outlined .select-wrapper:focus-within,
+html[data-input-modality='pointer'] [type='radio'].tabbed:focus + span::before {
+  box-shadow: none;
+}
+
+html[data-input-modality='keyboard'] input:focus-visible,
+html[data-input-modality='keyboard'] textarea:focus-visible {
+  outline: 2px solid var(--mm-primary-color);
+  outline-offset: 2px;
+}
+
+.select-wrapper button.select-dropdown:disabled {
+  color: var(--mm-text-secondary, #616161);
+}
+
 :root {
   --mm-primary-color: #2f6fa5;
   --mm-primary-color-light: #78a9d1;
@@ -1721,12 +1743,12 @@
 }
 
 .sidenav .input-field,
-.sidenav .input-field input.select-dropdown,
+.sidenav .input-field .select-dropdown,
 .sidenav .input-field > label {
   color: var(--mm-nav-text);
 }
 
-.sidenav .input-field input.select-dropdown {
+.sidenav .input-field .select-dropdown {
   border-bottom-color: color-mix(in srgb, var(--mm-nav-text) 52%, transparent);
 }
 

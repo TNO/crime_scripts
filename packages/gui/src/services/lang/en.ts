@@ -143,6 +143,8 @@ export const messages = {
   SHOW_USAGES: 'Where "{item}" is used',
   NO_USAGES: 'No usages in the current script mode.',
   VIEW_IN_TAXONOMY: 'View in taxonomy',
+  NO_CRIMINAL_THEMES: 'No criminal themes yet',
+  CRIMINAL_THEMES_MANAGEMENT_HELP: 'An administrator can add themes via Taxonomy.',
   PARTNER_COUNT: '{count} partners',
   MERGE_ITEMS: 'Merge duplicate items',
   MERGE_SOURCE: 'Replace item',

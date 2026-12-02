@@ -145,6 +145,8 @@ export const messagesNL: typeof messages = {
   SHOW_USAGES: 'Waar "{item}" wordt gebruikt',
   NO_USAGES: 'Geen vindplaatsen in de huidige scriptmodus.',
   VIEW_IN_TAXONOMY: 'Bekijk in de taxonomie',
+  NO_CRIMINAL_THEMES: 'Nog geen criminele thema’s',
+  CRIMINAL_THEMES_MANAGEMENT_HELP: 'Een beheerder kan thema’s toevoegen via Taxonomie.',
   PARTNER_COUNT: '{count} partners',
   MERGE_ITEMS: 'Dubbele items samenvoegen',
   MERGE_SOURCE: 'Te vervangen item',

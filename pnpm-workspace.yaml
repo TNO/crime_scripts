@@ -10,6 +10,6 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - dotenv@18.0.4
   - mithril-ui-form@2.3.3
-  - mithril-materialized@4.1.0
+  - mithril-materialized@5.0.3
 patchedDependencies:
-  mithril-materialized@4.1.0: patches/mithril-materialized@4.1.0.patch
+  mithril-materialized@5.0.3: patches/mithril-materialized@5.0.3.patch
