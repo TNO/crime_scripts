@@ -168,6 +168,7 @@ const taxonomyContext = (model: DataModel): CandidateTaxonomies => {
   return {
     cast: convert(model.cast),
     attributes: convert(model.attributes),
+    criminalThemes: convert(model.criminalThemes),
     products: convert(model.products),
     transports: convert(model.transports),
     locations: convert(model.locations),

@@ -277,6 +277,7 @@ export const generateLabeledItemsMarkup = (
 
 export const crimeScriptFilterToText = (arr: Array<Labelled> = [], filter = {} as CrimeScriptFilter) => {
   const {
+    criminalThemeIds = [],
     productIds = [],
     geoLocationIds = [],
     locationIds = [],
@@ -286,6 +287,7 @@ export const crimeScriptFilterToText = (arr: Array<Labelled> = [], filter = {} a
   } = filter;
   return toCommaSeparatedList(arr, [
     ...productIds,
+    ...criminalThemeIds,
     ...geoLocationIds,
     ...locationIds,
     ...roleIds,

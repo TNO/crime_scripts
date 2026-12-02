@@ -75,6 +75,9 @@ export const validateStarterBundle = (input: unknown): DataModel => {
     .forEach((field) => {
       if (!Array.isArray(raw[field])) throw new Error(`Starter bundle field "${field}" must be an array.`);
     });
+  if (raw.criminalThemes !== undefined && !Array.isArray(raw.criminalThemes)) {
+    throw new Error('Starter bundle field "criminalThemes" must be an array.');
+  }
   (raw.crimeScripts as Array<Record<string, unknown>>).forEach((script) => {
     if (!script || typeof script !== 'object' || Array.isArray(script)) {
       throw new Error('Starter bundle crime scripts must be objects.');
@@ -90,6 +93,9 @@ export const validateStarterBundle = (input: unknown): DataModel => {
         throw new Error(`Starter script "${String(script.id)}" field "${field}" must be an array.`);
       }
     });
+    if (script.criminalThemeIds !== undefined && !Array.isArray(script.criminalThemeIds)) {
+      throw new Error(`Starter script "${String(script.id)}" field "criminalThemeIds" must be an array.`);
+    }
   });
   const model = normalizeDataModel(input);
   validateMetadata(model.starterBundle);
@@ -99,6 +105,7 @@ export const validateStarterBundle = (input: unknown): DataModel => {
   const locations = ids(model.locations);
   const transports = ids(model.transports);
   const products = ids(model.products);
+  const criminalThemes = ids(model.criminalThemes);
   const geoLocations = ids(model.geoLocations);
   const partners = ids(model.partners);
   const assertRefs = (refs: ID[] | undefined, known: Set<ID>, type: string) =>
@@ -114,7 +121,7 @@ export const validateStarterBundle = (input: unknown): DataModel => {
     allIds.add(item.id);
   };
   [...model.cast, ...model.attributes, ...model.locations, ...model.transports, ...model.products,
-    ...model.geoLocations, ...model.partners].forEach((item) => register(item, 'taxonomy item'));
+    ...model.geoLocations, ...model.partners, ...model.criminalThemes].forEach((item) => register(item, 'taxonomy item'));
   const assertParents = (items: Array<{ id: ID; parents?: ID[] }>, type: string) => {
     const known = ids(items);
     items.forEach((item) => assertRefs(item.parents, known, `${type} parent`));
@@ -124,11 +131,13 @@ export const validateStarterBundle = (input: unknown): DataModel => {
   assertParents(model.locations, 'location');
   assertParents(model.transports, 'transport');
   assertParents(model.products, 'product');
+  assertParents(model.criminalThemes, 'criminal theme');
   assertParents(model.geoLocations, 'geographic location');
   assertParents(model.partners, 'partner');
   model.crimeScripts.forEach((script) => {
     register(script, 'crime script');
     assertRefs(script.productIds, products, 'product');
+    assertRefs(script.criminalThemeIds, criminalThemes, 'criminal theme');
     assertRefs(script.geoLocationIds, geoLocations, 'geographic location');
     script.literature.forEach((source) => register(source, 'source'));
     script.stages.forEach((scene) => {
@@ -189,6 +198,7 @@ const remapScriptTaxonomies = (
     attributes: Map<ID, ID>;
     locations: Map<ID, ID>;
     transports: Map<ID, ID>;
+    criminalThemes: Map<ID, ID>;
     products: Map<ID, ID>;
     geoLocations: Map<ID, ID>;
     partners: Map<ID, ID>;
@@ -196,6 +206,7 @@ const remapScriptTaxonomies = (
 ): CrimeScript => ({
   ...structuredClone(script),
   productIds: script.productIds.map((id) => remaps.products.get(id) || id),
+  criminalThemeIds: (script.criminalThemeIds || []).map((id) => remaps.criminalThemes.get(id) || id),
   geoLocationIds: script.geoLocationIds?.map((id) => remaps.geoLocations.get(id) || id),
   stages: script.stages.map((scene) => ({
     ...structuredClone(scene),
@@ -270,6 +281,7 @@ const visitModelIds = (model: DataModel, visit: (id: ID) => void) => {
     ...model.locations,
     ...model.geoLocations,
     ...model.products,
+    ...model.criminalThemes,
     ...model.transports,
     ...model.partners,
   ].forEach(({ id }) => visit(id));
@@ -334,6 +346,7 @@ const mergeSharedTaxonomiesGlobally = (result: DataModel, imported: DataModel, u
   const locations = mergeTaxonomyGlobally(result.locations, imported.locations, usedIds);
   const geoLocations = mergeTaxonomyGlobally(result.geoLocations, imported.geoLocations, usedIds);
   const products = mergeTaxonomyGlobally(result.products, imported.products, usedIds);
+  const criminalThemes = mergeTaxonomyGlobally(result.criminalThemes, imported.criminalThemes, usedIds);
   const transports = mergeTaxonomyGlobally(result.transports, imported.transports, usedIds);
   const partners = mergeTaxonomyGlobally(result.partners, imported.partners, usedIds);
   result.cast = cast.items;
@@ -341,6 +354,7 @@ const mergeSharedTaxonomiesGlobally = (result: DataModel, imported: DataModel, u
   result.locations = locations.items;
   result.geoLocations = geoLocations.items;
   result.products = products.items;
+  result.criminalThemes = criminalThemes.items;
   result.transports = transports.items;
   result.partners = partners.items;
   return {
@@ -349,6 +363,7 @@ const mergeSharedTaxonomiesGlobally = (result: DataModel, imported: DataModel, u
     locations: locations.importedIds,
     geoLocations: geoLocations.importedIds,
     products: products.importedIds,
+    criminalThemes: criminalThemes.importedIds,
     transports: transports.importedIds,
     partners: partners.importedIds,
   };

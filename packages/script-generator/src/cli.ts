@@ -376,7 +376,7 @@ const commandChunk = async (command: string, parsed: Parsed): Promise<void> => {
   } else if (command === 'add-taxonomy') {
     const taxonomy = choice(
       requireOption(parsed, 'taxonomy'),
-      ['cast', 'attributes', 'products', 'transports', 'locations', 'geoLocations', 'partners'] as const,
+      ['cast', 'attributes', 'criminalThemes', 'products', 'transports', 'locations', 'geoLocations', 'partners'] as const,
       '--taxonomy'
     );
     if (!taxonomy) throw new GeneratorError('missing-option', '--taxonomy is required.', 'taxonomy');

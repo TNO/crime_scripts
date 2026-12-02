@@ -390,6 +390,7 @@ const reportIntro = (
   const coverMetadata = [
     metadataRow(t('CLASSIFICATION'), t(report.classification === 'restricted' ? 'RESTRICTED' : 'PUBLIC')),
     metadataRow(t('LANGUAGE'), report.language === 'nl' ? 'Nederlands' : 'English'),
+    metadataRow(t('CRIMINAL_THEMES', report.criminalThemes.length), report.criminalThemes.join(', ') || '—'),
     metadataRow(t('PRODUCTS', report.products.length), report.products.join(', ') || '—'),
     metadataRow(t('GEOLOCATIONS', report.geographicScope.length), report.geographicScope.join(', ') || '—'),
     metadataRow(t('REVIEW_STATUS'), report.unreviewed ? t('UNREVIEWED') : t('REVIEWED')),

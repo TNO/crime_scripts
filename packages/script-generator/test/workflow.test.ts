@@ -33,6 +33,7 @@ const candidate: CandidateFile = {
   taxonomies: {
     cast: [{ key: 'employee', label: 'Medewerker' }],
     attributes: [],
+    criminalThemes: [],
     products: [],
     transports: [],
     locations: [],

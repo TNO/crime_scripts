@@ -47,10 +47,11 @@ export const flexSearchLookupUpdater: Service<State> = {
       locations = [],
       transports = [],
       products = [],
+      criminalThemes = [],
       geoLocations = [],
     } = model;
 
-    const itemLookup = [...cast, ...attributes, ...transports, ...locations, ...products, ...geoLocations].reduce(
+    const itemLookup = [...cast, ...attributes, ...transports, ...locations, ...products, ...criminalThemes, ...geoLocations].reduce(
       (acc, cur) => acc.set(cur.id, cur),
       new Map<ID, Labelled & Hierarchical>()
     );
@@ -83,6 +84,7 @@ export const flexSearchLookupUpdater: Service<State> = {
       const { label = '', description = '', stages: actVariants = [] } = crimeScript;
       const flexLoc: FlexSearchResult = [crimeScriptIdx, -1, -1, SearchScore.OTHER_MATCH];
       tokenize(label + ' ' + description, i18n.stopwords).forEach((word) => updateLookup(word, flexLoc));
+      processItemIds(crimeScript.criminalThemeIds, flexLoc);
       actVariants.forEach(({ variants = [] }, sceneIdx) => {
         variants.forEach((act, variantIdx) => {
           [{ ...act }].forEach((phase) => {

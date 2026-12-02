@@ -77,6 +77,7 @@ const minimalExample = {
     literature: [],
     stages: [],
     productIds: [],
+    criminalThemeIds: [],
     geoLocationIds: [],
     language: 'en',
     aiGenerated: true,
@@ -87,6 +88,7 @@ const minimalExample = {
   locations: [],
   geoLocations: [],
   products: [],
+  criminalThemes: [],
   transports: [],
   partners: [],
 } satisfies DataModel;
@@ -95,7 +97,8 @@ const compactSchema = `DataModel {
   schemaVersion: 3; version: number; lastUpdate: number;
   crimeScripts: CrimeScript[exactly 1];
   cast: Hierarchical[]; attributes: Hierarchical[]; locations: Hierarchical[];
-  geoLocations: Hierarchical[]; products: Hierarchical[]; transports: Hierarchical[]; partners: Hierarchical[];
+  geoLocations: Hierarchical[]; products: Hierarchical[]; criminalThemes: Hierarchical[];
+  transports: Hierarchical[]; partners: Hierarchical[];
 }
 Labelled { id: non-empty string; label: non-empty string; description?: string; hasDesc?: boolean; abbrev?: string }
 Hierarchical extends Labelled { synonyms?: string[]; parents?: existing IDs in the same taxonomy[] }
@@ -104,6 +107,7 @@ CrimeScript extends Labelled {
   scriptFamilyId: non-empty string; classification: "public"|"restricted";
   owner: string; updated: number; reviewer: string[]; status: 1|2|3|4|5;
   literature: Literature[]; stages: Scene[]; tracks?: Track[]; productIds: product IDs[];
+  criminalThemeIds: criminal theme IDs[];
   geoLocationIds?: geographic-location IDs[]; language: "nl"|"en"; aiGenerated: boolean; unreviewed?: boolean;
 }
 Literature extends Labelled { authors?: string; type?: 1|2|3|4|5|6|7|8|9|10|11|12|13|14; usedFor?: string; url?: absolute HTTP(S) URL without credentials }
@@ -418,6 +422,7 @@ const validateTrack = (value: unknown, path: string) => {
 
 const validateScript = (value: unknown, path: string) => {
   const keys = ['owner', 'updated', 'reviewer', 'status', 'literature', 'stages', 'tracks', 'productIds',
+    'criminalThemeIds',
     'icon', 'icons',
     'geoLocationIds', 'language', 'aiGenerated', 'unreviewed', 'classification', 'scriptFamilyId'];
   const object = validateLabelled(value, path, keys);
@@ -444,6 +449,7 @@ const validateScript = (value: unknown, path: string) => {
     arrayAt(object.tracks, `${path}.tracks`).forEach((item, index) => validateTrack(item, `${path}.tracks[${index}]`));
   }
   stringArray(requireField(object, 'productIds', path), `${path}.productIds`);
+  if (object.criminalThemeIds !== undefined) stringArray(object.criminalThemeIds, `${path}.criminalThemeIds`);
   if (object.geoLocationIds !== undefined) stringArray(object.geoLocationIds, `${path}.geoLocationIds`);
   const language = stringAt(requireField(object, 'language', path), `${path}.language`);
   if (language !== 'nl' && language !== 'en') fail(`${path}.language`, 'invalidValue', 'Expected "nl" or "en".');
@@ -462,6 +468,7 @@ const assertReferences = (model: DataModel) => {
     locations: new Set(model.locations.map(({ id }) => id)),
     geoLocations: new Set(model.geoLocations.map(({ id }) => id)),
     products: new Set(model.products.map(({ id }) => id)),
+    criminalThemes: new Set(model.criminalThemes.map(({ id }) => id)),
     transports: new Set(model.transports.map(({ id }) => id)),
     partners: new Set(model.partners.map(({ id }) => id)),
   };
@@ -478,10 +485,12 @@ const assertReferences = (model: DataModel) => {
   parentRefs(model.locations, '$.locations');
   parentRefs(model.geoLocations, '$.geoLocations');
   parentRefs(model.products, '$.products');
+  parentRefs(model.criminalThemes, '$.criminalThemes');
   parentRefs(model.transports, '$.transports');
   parentRefs(model.partners, '$.partners');
   const script = model.crimeScripts[0];
   refs(script.productIds, known.products, '$.crimeScripts[0].productIds');
+  refs(script.criminalThemeIds, known.criminalThemes, '$.crimeScripts[0].criminalThemeIds');
   refs(script.geoLocationIds, known.geoLocations, '$.crimeScripts[0].geoLocationIds');
   script.stages.forEach((scene, sceneIndex) => {
     const variantIds = new Set(scene.variants.map(({ id }) => id));
@@ -517,15 +526,16 @@ const assertReferences = (model: DataModel) => {
 const validateGeneratedModel = (input: unknown): DataModel => {
   const root = objectAt(input, '$');
   const rootKeys = ['schemaVersion', 'version', 'lastUpdate', 'crimeScripts', 'cast', 'attributes', 'locations',
-    'geoLocations', 'products', 'transports', 'partners'];
+    'geoLocations', 'products', 'criminalThemes', 'transports', 'partners'];
   checkKeys(root, rootKeys, '$');
+  root.criminalThemes ??= [];
   if (requireField(root, 'schemaVersion', '$') !== 3) fail('$.schemaVersion', 'invalidValue', 'Expected schema version 3.');
   numberAt(requireField(root, 'version', '$'), '$.version');
   numberAt(requireField(root, 'lastUpdate', '$'), '$.lastUpdate');
   const scripts = arrayAt(requireField(root, 'crimeScripts', '$'), '$.crimeScripts');
   if (scripts.length !== 1) fail('$.crimeScripts', 'invalidValue', 'Expected exactly one crime script.');
   validateScript(scripts[0], '$.crimeScripts[0]');
-  (['cast', 'attributes', 'locations', 'geoLocations', 'products', 'transports', 'partners'] as const)
+  (['cast', 'attributes', 'locations', 'geoLocations', 'products', 'criminalThemes', 'transports', 'partners'] as const)
     .forEach((key) => arrayAt(requireField(root, key, '$'), `$.${key}`)
       .forEach((item, index) => validateHierarchy(item, `$.${key}[${index}]`)));
 
@@ -542,6 +552,7 @@ const validateGeneratedModel = (input: unknown): DataModel => {
   registerLabelled(model.locations, '$.locations');
   registerLabelled(model.geoLocations, '$.geoLocations');
   registerLabelled(model.products, '$.products');
+  registerLabelled(model.criminalThemes, '$.criminalThemes');
   registerLabelled(model.transports, '$.transports');
   registerLabelled(model.partners, '$.partners');
   const script = model.crimeScripts[0];
@@ -591,7 +602,8 @@ export const prepareGeneratedScriptImport = (
       scenes: script.stages.length,
       sources: script.literature.length,
       taxonomyItems: model.cast.length + model.attributes.length + model.locations.length +
-        model.geoLocations.length + model.products.length + model.transports.length + model.partners.length,
+        model.geoLocations.length + model.products.length + model.criminalThemes.length +
+        model.transports.length + model.partners.length,
     },
   };
 };

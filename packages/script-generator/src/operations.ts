@@ -619,6 +619,7 @@ const changedNodes = (before: CrimeScript, after: CrimeScript): Array<{
       activities?: unknown[];
       locationIds?: ID[];
       owner?: string;
+      criminalThemeIds?: ID[];
       productIds?: ID[];
       geoLocationIds?: ID[];
       classification?: string;
@@ -628,6 +629,7 @@ const changedNodes = (before: CrimeScript, after: CrimeScript): Array<{
         label: value.label,
         description: value.description,
         owner: value.owner,
+        criminalThemeIds: value.criminalThemeIds,
         productIds: value.productIds,
         geoLocationIds: value.geoLocationIds,
         classification: value.classification,

@@ -9,6 +9,7 @@ test('taxonomy deep links select the tab containing the requested item', () => {
     cast: [{ id: 'role', label: 'Role' }],
     attributes: [{ id: 'attribute', label: 'Attribute' }],
     products: [{ id: 'product', label: 'Product' }],
+    criminalThemes: [{ id: 'theme', label: 'Theme' }],
     transports: [{ id: 'transport', label: 'Transport' }],
     locations: [{ id: 'location', label: 'Location' }],
     geoLocations: [{ id: 'geo-location', label: 'Geographic location' }],
@@ -18,6 +19,7 @@ test('taxonomy deep links select the tab containing the requested item', () => {
   assert.equal(findTaxonomyForItem(model, 'role'), 'cast');
   assert.equal(findTaxonomyForItem(model, 'attribute'), 'attributes');
   assert.equal(findTaxonomyForItem(model, 'product'), 'products');
+  assert.equal(findTaxonomyForItem(model, 'theme'), 'criminalThemes');
   assert.equal(findTaxonomyForItem(model, 'transport'), 'transports');
   assert.equal(findTaxonomyForItem(model, 'location'), 'locations');
   assert.equal(findTaxonomyForItem(model, 'geo-location'), 'geoLocations');

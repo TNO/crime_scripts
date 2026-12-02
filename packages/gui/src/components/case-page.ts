@@ -14,6 +14,7 @@ import { attributeFilterFormFactory, crimeScriptFilterFormFactory } from '../mod
 import { I18N, type MeiosisComponent, routingSvc, t, tokenizeForLanguage } from '../services';
 
 const emptyFilters = (): CrimeScriptFilter => ({
+  criminalThemeIds: [],
   productIds: [],
   geoLocationIds: [],
   locationIds: [],
@@ -66,9 +67,9 @@ export const CasePage: MeiosisComponent = () => {
         actions: { setPage },
       },
     }) => {
-      const { products = [], geoLocations = [], locations = [], cast = [], attributes = [], transports = [] } = model;
+      const { criminalThemes = [], products = [], geoLocations = [], locations = [], cast = [], attributes = [], transports = [] } = model;
       crimeScriptFilterForm = [
-        ...crimeScriptFilterFormFactory(products, locations, geoLocations, 'search'),
+        ...crimeScriptFilterFormFactory(criminalThemes, products, locations, geoLocations, 'search'),
         ...attributeFilterFormFactory(cast, attributes, transports, 'search'),
       ] as UIForm<CrimeScriptFilter>;
       setPage(Pages.CASE);

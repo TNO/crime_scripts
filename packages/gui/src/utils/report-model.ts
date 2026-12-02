@@ -56,6 +56,7 @@ export type CrimeScriptReport = {
   description?: string;
   classification: CrimeScript['classification'];
   language: CrimeScript['language'];
+  criminalThemes: string[];
   products: string[];
   geographicScope: string[];
   aiGenerated: boolean;
@@ -99,6 +100,7 @@ export const buildCrimeScriptReport = (
     ...model.attributes,
     ...model.locations,
     ...model.geoLocations,
+    ...model.criminalThemes,
     ...model.products,
     ...model.transports,
     ...model.partners,
@@ -166,6 +168,7 @@ export const buildCrimeScriptReport = (
     classification: crimeScript.classification,
     language: crimeScript.language,
     products: labelsFor(crimeScript.productIds, taxonomyLookup),
+    criminalThemes: labelsFor(crimeScript.criminalThemeIds, taxonomyLookup),
     geographicScope: labelsFor(crimeScript.geoLocationIds, taxonomyLookup),
     aiGenerated: crimeScript.aiGenerated,
     unreviewed: Boolean(crimeScript.unreviewed),

@@ -115,6 +115,7 @@ export type CandidateFile = {
     label: string;
     description: string;
     owner?: string;
+    criminalThemeKeys?: string[];
     productKeys?: string[];
     geoLocationKeys?: string[];
     stages: CandidateStage[];

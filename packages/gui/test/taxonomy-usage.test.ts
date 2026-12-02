@@ -5,13 +5,14 @@ import { findTaxonomyScriptUsages } from '../src/models/taxonomy-usage.ts';
 
 const model = normalizeDataModel({
   crimeScripts: [{
-    id: 'script', label: 'Script', productIds: ['product'], geoLocationIds: ['geo'],
+    id: 'script', label: 'Script', productIds: ['product'], criminalThemeIds: ['theme'], geoLocationIds: ['geo'],
     stages: [{
       id: 'scene', label: 'Scene', variants: [{
         id: 'variant', label: 'Variant', locationIds: ['location'],
         activities: [{ id: 'activity', label: 'Activity', cast: ['role'], attributes: ['attribute'], transports: ['transport'] }],
         measures: [{ id: 'measure', label: 'Measure', partners: ['partner'] }],
       }],
+      criminalThemes: [{ id: 'theme', label: 'Theme' }],
     }],
   }],
 });
@@ -19,6 +20,7 @@ const model = normalizeDataModel({
 test('all taxonomy types return navigable script occurrences', () => {
   for (const [taxonomy, id, label] of [
     ['products', 'product', 'Script'],
+    ['criminalThemes', 'theme', 'Script'],
     ['geoLocations', 'geo', 'Script'],
     ['locations', 'location', 'Variant'],
     ['cast', 'role', 'Activity'],

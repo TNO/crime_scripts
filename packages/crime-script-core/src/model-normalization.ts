@@ -103,7 +103,7 @@ const repairMissingLabels = (model: DataModel): LabelRepair[] => {
       });
     });
   });
-  (['cast', 'attributes', 'locations', 'geoLocations', 'products', 'transports', 'partners'] as const)
+  (['cast', 'attributes', 'locations', 'geoLocations', 'criminalThemes', 'products', 'transports', 'partners'] as const)
     .forEach((field) => checkItems(model[field], field));
   return repairs;
 };
@@ -315,6 +315,7 @@ const normalizeDataModelInternal = (
         literatureRepairs
       ),
       productIds: crimeScript.productIds || [],
+      criminalThemeIds: crimeScript.criminalThemeIds || [],
       language: crimeScript.language === 'en' ? 'en' : 'nl',
       aiGenerated: crimeScript.aiGenerated === true,
       stages,
@@ -329,6 +330,7 @@ const normalizeDataModelInternal = (
     attributes = [],
     locations = [],
     geoLocations = [],
+    criminalThemes = [],
     products = [],
     transports = [],
     partners = [],
@@ -345,6 +347,7 @@ const normalizeDataModelInternal = (
     attributes,
     locations,
     geoLocations,
+    criminalThemes,
     products,
     transports,
     partners,

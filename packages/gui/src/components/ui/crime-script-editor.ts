@@ -128,6 +128,7 @@ export const CrimeScriptEditor: FactoryComponent<{
   let castOptions: InputOptions[] = [];
   let attrOptions: InputOptions[] = [];
   let productOptions: InputOptions[] = [];
+  let criminalThemeOptions: InputOptions[] = [];
   const relatedScriptOptions: InputOptions[] = [];
   let measuresForm: UIForm<{ measures: Measure }> = [];
   let activityDetailForm: UIForm<Activity>;
@@ -171,6 +172,7 @@ export const CrimeScriptEditor: FactoryComponent<{
         geoLocations = [],
         transports = [],
         products = [],
+        criminalThemes = [],
         partners = [],
       } = model;
 
@@ -180,6 +182,7 @@ export const CrimeScriptEditor: FactoryComponent<{
       geoLocationOptions = toOptions(geoLocations);
       transportOptions = toOptions(transports);
       productOptions = toOptions(products);
+      criminalThemeOptions = toOptions(criminalThemes);
 
       activityDetailForm = [
         { id: 'label', type: 'text', className: 'col s12', label: t('NAME') },
@@ -626,6 +629,17 @@ export const CrimeScriptEditor: FactoryComponent<{
                 multiple: true,
                 className: 'col s6',
                 options: productOptions,
+              },
+              {
+                id: 'criminalThemeIds',
+                type: 'select',
+                label: t('CRIMINAL_THEMES', 2),
+                multiple: true,
+                className: 'col s6',
+                options: criminalThemeOptions,
+                disabled: criminalThemeOptions.length === 0,
+                placeholder: criminalThemeOptions.length === 0 ? t('NO_CRIMINAL_THEMES') : undefined,
+                description: criminalThemeOptions.length === 0 ? t('CRIMINAL_THEMES_MANAGEMENT_HELP') : undefined,
               },
               { id: 'unreviewed', type: 'switch', label: t('UNREVIEWED'), className: 'col s6 switch' },
               { id: 'aiGenerated', type: 'switch', label: t('AI_GENERATED'), className: 'col s6 switch' },

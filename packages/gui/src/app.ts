@@ -14,6 +14,7 @@ import type { Languages } from './services';
 import { i18n, loadData, t } from './services';
 import { decodeSharedScript, sharedScriptPayloadFromHash } from './models';
 import { resolveGuiLanguage } from './services/gui-language';
+import { trackInputModality } from './services/input-modality';
 import { routingSvc } from './services/routing-service';
 import { LANGUAGE, SAVED } from './utils';
 
@@ -22,6 +23,7 @@ registerPlugin('icon_search_select', iconSearchSelectPlugin);
 registerPlugin('search_select', searchSelectPlugin);
 
 ThemeManager.initialize('auto');
+trackInputModality(document);
 document.documentElement.dataset.mmPreset = 'compact-minimal';
 document.documentElement.setAttribute('lang', 'en');
 

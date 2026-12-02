@@ -42,6 +42,7 @@ const emptyModel: DataModel = {
   locations: [],
   geoLocations: [],
   products: [],
+  criminalThemes: [],
   transports: [],
   partners: [],
 };
@@ -61,6 +62,7 @@ const script = (
   status: 4 as CrimeScript['status'],
   literature: [],
   productIds: [],
+  criminalThemeIds: [],
   geoLocationIds: [],
   language: 'en',
   aiGenerated: false,

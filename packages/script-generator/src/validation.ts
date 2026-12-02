@@ -157,11 +157,12 @@ export const validateCandidate = (value: unknown): CandidateFile => {
   }
   const script = object(root.script, '$.script');
   onlyKeys(script, [
-    'label', 'description', 'owner', 'productKeys', 'geoLocationKeys', 'stages', 'removeIds',
+    'label', 'description', 'owner', 'criminalThemeKeys', 'productKeys', 'geoLocationKeys', 'stages', 'removeIds',
   ], '$.script');
   string(script.label, '$.script.label');
   string(script.description, '$.script.description');
   if (script.owner !== undefined) string(script.owner, '$.script.owner');
+  optionalStringArray(script.criminalThemeKeys, '$.script.criminalThemeKeys');
   optionalStringArray(script.productKeys, '$.script.productKeys');
   optionalStringArray(script.geoLocationKeys, '$.script.geoLocationKeys');
   optionalStringArray(script.removeIds, '$.script.removeIds');
@@ -231,8 +232,9 @@ export const validateCandidate = (value: unknown): CandidateFile => {
   });
 
   const taxonomies = object(root.taxonomies, '$.taxonomies');
-  const names = ['cast', 'attributes', 'products', 'transports', 'locations', 'geoLocations', 'partners'];
+  const names = ['cast', 'attributes', 'criminalThemes', 'products', 'transports', 'locations', 'geoLocations', 'partners'];
   onlyKeys(taxonomies, names, '$.taxonomies');
+  taxonomies.criminalThemes ??= [];
   names.forEach((name) => array(taxonomies[name], `$.taxonomies.${name}`)
     .forEach((item, index) => validateCandidateTaxonomy(item, `$.taxonomies.${name}[${index}]`)));
 

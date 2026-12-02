@@ -126,13 +126,14 @@ test('CLI assembles a draft scene, activities, sources, and scene claims in smal
   const activityFile = join(root, 'activity.json');
   const sourceFile = join(root, 'source.json');
   const roleFile = join(root, 'role.json');
+  const themeFile = join(root, 'theme.json');
   const claimsFile = join(root, 'claims.json');
   const secondClaimsFile = join(root, 'second-claims.json');
   const draft = {
     schemaVersion: 1,
     script: { label: 'Documentcontrole', description: 'Fictief defensief proces.', stages: [] },
     taxonomies: {
-      cast: [], attributes: [], products: [], transports: [], locations: [], geoLocations: [], partners: [],
+      cast: [], attributes: [], criminalThemes: [], products: [], transports: [], locations: [], geoLocations: [], partners: [],
     },
     safetyReview: {
       containsStepByStepInstructions: false,
@@ -203,6 +204,7 @@ test('CLI assembles a draft scene, activities, sources, and scene claims in smal
   await writeFile(activityFile, JSON.stringify(activity));
   await writeFile(sourceFile, JSON.stringify(source));
   await writeFile(roleFile, JSON.stringify({ key: 'employee', label: 'Medewerker' }));
+  await writeFile(themeFile, JSON.stringify({ key: 'financial-crime', label: 'Financial crime' }));
   await writeFile(claimsFile, JSON.stringify([
     { nodeKey: 'intake', sourceKeys: ['guidance'] },
     { nodeKey: 'record', sourceKeys: ['guidance'] },
@@ -219,6 +221,7 @@ test('CLI assembles a draft scene, activities, sources, and scene claims in smal
   await writeFile(evidencePath, JSON.stringify({ schemaVersion: 1, sources: [], claims: [] }));
   assert.equal(invoke('add-taxonomy', roleFile, ['--taxonomy', 'cast']).status, 0);
   assert.equal(invoke('add-taxonomy', roleFile, ['--taxonomy', 'cast']).status, 3);
+  assert.equal(invoke('add-taxonomy', themeFile, ['--taxonomy', 'criminalThemes']).status, 0);
   assert.equal(invoke('add-scene', sceneFile).status, 0);
   assert.equal(invoke('add-scene', secondSceneFile).status, 0);
   assert.equal(invoke('add-activity', activityFile, ['--scene-key', 'intake', '--variant-key', 'routine']).status, 0);
@@ -228,6 +231,7 @@ test('CLI assembles a draft scene, activities, sources, and scene claims in smal
   const assembled = JSON.parse(await readFile(candidatePath, 'utf8'));
   assert.deepEqual(assembled.script.stages.map(({ key }: { key: string }) => key), ['intake', 'verification']);
   assert.deepEqual(assembled.taxonomies.cast.map(({ key }: { key: string }) => key), ['employee']);
+  assert.deepEqual(assembled.taxonomies.criminalThemes.map(({ key }: { key: string }) => key), ['financial-crime']);
   assert.deepEqual(assembled.script.stages[0].variants[0].activities.map(({ key }: { key: string }) => key),
     ['record', 'compare']);
   assert.deepEqual(JSON.parse(await readFile(evidencePath, 'utf8')).claims.map(({ nodeKey }: { nodeKey: string }) => nodeKey),
