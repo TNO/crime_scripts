@@ -17,10 +17,6 @@ html[data-input-modality='keyboard'] textarea:focus-visible {
   outline-offset: 2px;
 }
 
-.select-wrapper button.select-dropdown:disabled {
-  color: var(--mm-text-secondary, #616161);
-}
-
 :root {
   --mm-primary-color: #2f6fa5;
   --mm-primary-color-light: #78a9d1;
