@@ -33,13 +33,14 @@ export const crimeScriptToMarkdown = (crimeScript: Partial<CrimeScript>, model: 
     stages: scenes = [],
     literature,
     productIds,
+    criminalThemeIds,
     geoLocationIds,
     language,
     aiGenerated,
     unreviewed,
     starterOrigin,
   } = crimeScript;
-  const { cast = [], attributes = [], transports = [], products = [], partners = [], geoLocations = [], locations = [] } =
+  const { cast = [], attributes = [], transports = [], products = [], criminalThemes = [], partners = [], geoLocations = [], locations = [] } =
     model;
 
   const itemLookup = [
@@ -48,6 +49,7 @@ export const crimeScriptToMarkdown = (crimeScript: Partial<CrimeScript>, model: 
     ...transports,
     ...locations,
     ...products,
+    ...criminalThemes,
     ...partners,
     ...geoLocations,
   ].reduce((acc, cur) => acc.set(cur.id, cur), new Map<ID, Labelled & Hierarchical>());
@@ -97,6 +99,15 @@ export const crimeScriptToMarkdown = (crimeScript: Partial<CrimeScript>, model: 
   if (productIds) {
     md.push(
       `${t('PRODUCTS', productIds.length)}: **${productIds
+        .map((id) => itemLookup.get(id))
+        .filter((i) => typeof i !== 'undefined')
+        .map((i) => i.label)
+        .join(', ')}**\n`
+    );
+  }
+  if (criminalThemeIds?.length) {
+    md.push(
+      `${t('CRIMINAL_THEMES', criminalThemeIds.length)}: **${criminalThemeIds
         .map((id) => itemLookup.get(id))
         .filter((i) => typeof i !== 'undefined')
         .map((i) => i.label)

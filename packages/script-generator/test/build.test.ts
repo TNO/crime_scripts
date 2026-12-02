@@ -69,6 +69,7 @@ const candidate = (): CandidateFile => ({
   taxonomies: {
     cast: [{ key: 'employee', label: 'Medewerker' }],
     attributes: [{ key: 'document', label: 'Document' }],
+    criminalThemes: [],
     products: [],
     transports: [],
     locations: [{ key: 'office', label: 'Kantoor' }],
@@ -131,6 +132,40 @@ test('build creates a standalone first draft and reuses exact taxonomy', () => {
   assert.equal(variant.activities[0].decisionPoint, candidate().script.stages[0].variants[0].activities[0].decisionPoint);
   assert.match(variant.indicators[0].description || '', /Verificatie:.*Andere verklaringen:.*Betekenis:/);
   assert.match(variant.measures[0].description || '', /Inzetmoment:.*Beoogd effect:/);
+});
+
+test('build resolves multiple script-level themes from the candidate taxonomy', () => {
+  const authored = candidate();
+  authored.script.criminalThemeKeys = ['financial-crime', 'organised-crime'];
+  authored.taxonomies.criminalThemes = [
+    { key: 'financial-crime', label: 'Financial crime' },
+    { key: 'organised-crime', label: 'Organised crime', parentKeys: ['financial-crime'] },
+  ];
+
+  const result = buildStandaloneCandidate(
+    normalizeDataModel({ crimeScripts: [], geoLocations: [{ id: 'geo-nl', label: 'Nederland' }] }),
+    brief,
+    authored,
+    evidence(),
+    true
+  );
+  const script = result.model.crimeScripts[0];
+
+  assert.deepEqual(script.criminalThemeIds, [
+    `${brief.scriptId}:taxonomy:criminalthemes:financial-crime`,
+    `${brief.scriptId}:taxonomy:criminalthemes:organised-crime`,
+  ]);
+  assert.deepEqual(result.model.criminalThemes.map(({ label, parents }) => ({ label, parents })), [
+    { label: 'Financial crime', parents: undefined },
+    { label: 'Organised crime', parents: [script.criminalThemeIds[0]] },
+  ]);
+});
+
+test('legacy candidates without a criminal-theme taxonomy remain valid', () => {
+  const legacy = candidate();
+  Reflect.deleteProperty(legacy.taxonomies, 'criminalThemes');
+
+  assert.deepEqual(validateCandidate(legacy).taxonomies.criminalThemes, []);
 });
 
 test('legacy candidates keep traces and questions structured without inventing an action narrative', () => {

@@ -11,6 +11,7 @@ export type DataModel = {
   attributes: CrimeScriptAttributes[];
   locations: CrimeLocation[];
   geoLocations: GeographicLocation[];
+  criminalThemes: CriminalTheme[];
   products: Product[];
   transports: Transport[];
   partners: Partner[];
@@ -28,6 +29,7 @@ export const defaultModel: DataModel = {
   attributes: [],
   locations: [],
   geoLocations: [],
+  criminalThemes: [],
   products: [],
   transports: [],
   partners: [],
@@ -86,6 +88,7 @@ export type FlexSearchResult = [
 ];
 
 export type CrimeScriptFilter = {
+  criminalThemeIds: ID[];
   productIds: ID[];
   geoLocationIds: ID[];
   locationIds: ID[];
@@ -164,6 +167,7 @@ export type CrimeScript = Labelled & {
   stages: Scene[];
   tracks?: Track[];
   productIds: ID[];
+  criminalThemeIds: ID[];
   /** Geographic locations on the map */
   geoLocationIds?: ID[];
   language: ContentLanguage;
@@ -216,6 +220,8 @@ export enum ATTRIBUTE_TYPE {
 export type Transport = Labelled & Hierarchical;
 
 export type Product = Labelled & Hierarchical;
+
+export type CriminalTheme = Labelled & Hierarchical;
 
 export type GeographicLocation = Labelled & Hierarchical;
 

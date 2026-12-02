@@ -156,7 +156,7 @@ test('status and build name the copied phrase and research field', async () => {
     schemaVersion: 1,
     script: { label: 'Review', description: 'Review', stages: [] },
     taxonomies: {
-      cast: [], attributes: [], products: [], transports: [],
+      cast: [], attributes: [], criminalThemes: [], products: [], transports: [],
       locations: [], geoLocations: [], partners: [],
     },
     safetyReview: {

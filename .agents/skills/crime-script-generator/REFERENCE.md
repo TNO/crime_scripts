@@ -37,7 +37,7 @@ committed or published.
 - `state.json`
 
 Use the bundle as read-only taxonomy context: `prepared/context.json` contains its roles (`cast`),
-attributes, products, transports, locations, geographic locations, partners, and (for updates)
+attributes, criminal themes, products, transports, locations, geographic locations, partners, and (for updates)
 the target script. Match existing keys/IDs before adding taxonomy items. Built-in script icon
 keys and labels come from `crime-script-generator icons --json`; measure category IDs and their
 technique/group translation keys come from `categories --json`. The generator does not import
@@ -88,7 +88,7 @@ crime-script-generator add-scene-claims --workspace "$WORKSPACE" --scene-key int
 crime-script-generator status --workspace "$WORKSPACE" --json
 ```
 
-`role-1.json` is one taxonomy item; use `--taxonomy` with `cast`, `attributes`, `products`,
+`role-1.json` is one taxonomy item; use `--taxonomy` with `cast`, `attributes`, `criminalThemes`, `products`,
 `transports`, `locations`, `geoLocations`, or `partners`. `scene-1.json` is one scene object
 containing at least one M.O. variant and activity;
 `activity-2.json` is one activity object; `source-1.json` is one source object; `claims-1.json`

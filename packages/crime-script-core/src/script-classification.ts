@@ -70,6 +70,7 @@ export const createScriptForMode = (
   literature: [],
   stages: [],
   productIds: [],
+  criminalThemeIds: [],
   language,
   aiGenerated: false,
 });
@@ -80,6 +81,7 @@ const visitIds = (model: DataModel, visit: (id: ID) => void) => {
     ...model.attributes,
     ...model.locations,
     ...model.geoLocations,
+    ...model.criminalThemes,
     ...model.products,
     ...model.transports,
     ...model.partners,
@@ -180,11 +182,13 @@ const referencedTaxonomyIds = (scripts: CrimeScript[]) => {
     locations: new Set<ID>(),
     geoLocations: new Set<ID>(),
     products: new Set<ID>(),
+    criminalThemes: new Set<ID>(),
     transports: new Set<ID>(),
     partners: new Set<ID>(),
   };
   scripts.forEach((script) => {
     script.productIds.forEach((id) => ids.products.add(id));
+    script.criminalThemeIds.forEach((id) => ids.criminalThemes.add(id));
     (script.geoLocationIds || []).forEach((id) => ids.geoLocations.add(id));
     script.stages.forEach((scene) => scene.variants.forEach((act) => {
       (act.locationIds || []).forEach((id) => ids.locations.add(id));
@@ -228,6 +232,7 @@ export const filterModelForPublicExport = (model: DataModel): DataModel => {
     locations: include(model.locations, ids.locations),
     geoLocations: include(model.geoLocations, ids.geoLocations),
     products: include(model.products, ids.products),
+    criminalThemes: include(model.criminalThemes, ids.criminalThemes),
     transports: include(model.transports, ids.transports),
     partners: include(model.partners, ids.partners),
   };

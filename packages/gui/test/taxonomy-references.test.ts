@@ -16,6 +16,7 @@ const model = () =>
         id: 'script',
         label: 'Script',
         productIds: ['product'],
+        criminalThemeIds: ['theme'],
         geoLocationIds: ['geo'],
         stages: [
           {
@@ -48,6 +49,7 @@ const model = () =>
       { id: 'product', label: 'Product' },
       { id: 'child-product', label: 'Child product', parents: ['product'] },
     ],
+    criminalThemes: [{ id: 'theme', label: 'Theme' }],
     transports: [{ id: 'transport', label: 'Transport' }],
     locations: [{ id: 'location', label: 'Location' }],
     geoLocations: [{ id: 'geo', label: 'Geo' }],
@@ -60,6 +62,7 @@ test('removing taxonomy items also removes every script and hierarchy reference'
   edited.cast = [];
   edited.attributes = [];
   edited.products = edited.products.filter(({ id }) => id !== 'product');
+  edited.criminalThemes = [];
   edited.transports = [];
   edited.locations = [];
   edited.geoLocations = [];
@@ -71,9 +74,10 @@ test('removing taxonomy items also removes every script and hierarchy reference'
   const variant = script.stages[0].variants[0];
   const activity = variant.activities[0];
 
-  assert.equal(removed.length, 7);
+  assert.equal(removed.length, 8);
   assert.deepEqual({
     products: script.productIds,
+    criminalThemes: script.criminalThemeIds,
     geoLocations: script.geoLocationIds,
     locations: variant.locationIds,
     cast: activity.cast,
@@ -83,6 +87,7 @@ test('removing taxonomy items also removes every script and hierarchy reference'
     productParents: cleaned.products[0].parents,
   }, {
     products: [],
+    criminalThemes: [],
     geoLocations: [],
     locations: [],
     cast: [],
@@ -121,6 +126,7 @@ test('merging works for each taxonomy reference surface', () => {
     ['cast', 'role'],
     ['attributes', 'attribute'],
     ['products', 'product'],
+    ['criminalThemes', 'theme'],
     ['transports', 'transport'],
     ['locations', 'location'],
     ['geoLocations', 'geo'],

@@ -11,6 +11,7 @@ import {
   type Cast,
   type CrimeLocation,
   type CrimeScript,
+  type CriminalTheme,
   type CrimeScriptAttributes,
   type DataModel,
   findMatchingTrack,
@@ -54,6 +55,7 @@ export const CrimeScriptViewer: FactoryComponent<{
   attributes: CrimeScriptAttributes[];
   locations: CrimeLocation[];
   geoLocations: GeographicLocation[];
+  criminalThemes: CriminalTheme[];
   products: Product[];
   partners: Partner[];
   transports: Transport[];
@@ -301,6 +303,7 @@ ${measuresToHtml(measures, lookupPartner, findCrimeMeasure)}`
         locations = [],
         geoLocations = [],
         products = [],
+        criminalThemes = [],
         partners = [],
         curSceneId,
         curActId,
@@ -325,6 +328,7 @@ ${measuresToHtml(measures, lookupPartner, findCrimeMeasure)}`
         literature,
         stages: scenes = [],
         productIds = [],
+        criminalThemeIds = [],
         geoLocationIds = [],
         tracks = [],
         icon,
@@ -506,6 +510,13 @@ ${measuresToHtml(measures, lookupPartner, findCrimeMeasure)}`
         m('.script-metadata', [
           m('span.classification-badge', t(classification === 'restricted' ? 'RESTRICTED' : 'PUBLIC')),
           m('span.script-meta-pill.script-meta-pill--language', `${t('LANGUAGE')}: ${language === 'nl' ? 'Nederlands' : 'English'}`),
+          criminalThemeIds.map((themeId) => {
+            const theme = criminalThemes.find(({ id }) => id === themeId);
+            return theme && m('span.script-meta-pill.script-meta-pill--product', { key: themeId }, [
+              `${t('CRIMINAL_THEMES', 1)}: ${theme.label}`,
+              usageButton('criminalThemes', themeId, theme.label),
+            ]);
+          }),
           productIds.map((productId) => {
             const product = products.find(({ id }) => id === productId);
             return product && m('span.script-meta-pill.script-meta-pill--product', {

@@ -11,6 +11,7 @@ export type AttributeType =
   | 'transports'
   | 'locations'
   | 'geoLocations'
+  | 'criminalThemes'
   | 'products'
   | 'partners';
 
@@ -21,7 +22,7 @@ export const attrForm = (id: AttributeType, label: string, attr: Labelled[] = []
     className: 'col s12',
     repeat: true,
     // pageSize: 100,
-    type: ['cast', 'attributes', 'products', 'transports', 'locations', 'geoLocations', 'partners'].includes(attrType)
+    type: ['cast', 'attributes', 'products', 'transports', 'locations', 'geoLocations', 'criminalThemes', 'partners'].includes(attrType)
       ? ([
           { id: 'id', type: 'autogenerate', autogenerate: 'id' },
           { id: 'label', type: 'text', className: 'col s12 m4', label: t('NAME') },
@@ -65,12 +66,22 @@ export const literatureForm = () =>
   ] as UIForm<Partial<Literature>>;
 
 export const crimeScriptFilterFormFactory = (
+  criminalThemes: Array<Labelled & Hierarchical>,
   products: Array<Labelled & Hierarchical>,
   locations: Array<Labelled & Hierarchical>,
   geoLocations: Array<Labelled & Hierarchical>,
   icon = 'filter_alt'
 ): UIForm<CrimeScriptFilter> =>
   [
+    {
+      id: 'criminalThemeIds',
+      label: t('CRIMINAL_THEMES', 2),
+      icon,
+      type: 'select',
+      multiple: true,
+      options: toOptions(criminalThemes),
+      className: 'col s6 m4',
+    },
     {
       id: 'productIds',
       label: t('PRODUCTS', 2),

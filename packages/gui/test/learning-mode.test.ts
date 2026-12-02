@@ -25,6 +25,7 @@ const script = (
   status: 1,
   literature: [],
   productIds: [],
+  criminalThemeIds: [],
   aiGenerated: false,
   stages: labels.map((label, index) => ({
     id: `${id}-scene-${index}`,

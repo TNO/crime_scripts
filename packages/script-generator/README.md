@@ -59,13 +59,15 @@ export PATH="$PWD/packages/script-generator/bin:$PATH"
 ## Preferred workflow: let an agent run everything
 
 The CLI deliberately does not contain an LLM. An agent reads `prepared/context.json` to reuse
-roles, attributes, products, transports, locations, geographic locations, and partners from the
+roles, attributes, criminal themes, products, transports, locations, geographic locations, and partners from the
 starter bundle; `icons --json` lists built-in script icons and `categories --json` lists measure
 category IDs shared with the GUI. It uses supplied documents
 as primary evidence, researching the web for scripts without local documents or when external
 enrichment is requested. For essential gaps in supplied documents, it asks before expanding
 research. It authors `candidate.json`, `evidence.json`, and `research-log.json`;
 the CLI then validates those files and builds one GUI-importable standalone JSON.
+Assign script-level themes with `script.criminalThemeKeys`; add entries to the hierarchical
+`taxonomies.criminalThemes` list with `add-taxonomy --taxonomy criminalThemes`.
 
 You do not need to run `init`, wait for `prepare`, and then hand the workspace to an LLM. Invoke the
 skill once. The agent should ask for any missing scope decisions, create an isolated temporary

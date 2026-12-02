@@ -4,6 +4,7 @@ import type { TaxonomyName } from './taxonomy-references';
 const taxonomyNames: TaxonomyName[] = [
   'cast',
   'attributes',
+  'criminalThemes',
   'products',
   'transports',
   'locations',

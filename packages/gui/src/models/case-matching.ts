@@ -20,6 +20,7 @@ export type CaseMatchField =
   | 'opportunity'
   | 'barrier'
   | 'product'
+  | 'criminal-theme'
   | 'geographic-location'
   | 'location'
   | 'role'
@@ -125,6 +126,7 @@ type ScriptEvidenceIndex = {
 
 const FILTER_KEYS: FilterKey[] = [
   'productIds',
+  'criminalThemeIds',
   'geoLocationIds',
   'locationIds',
   'roleIds',
@@ -134,6 +136,7 @@ const FILTER_KEYS: FilterKey[] = [
 
 const FIELD_BY_FILTER: Record<FilterKey, CaseMatchField> = {
   productIds: 'product',
+  criminalThemeIds: 'criminal-theme',
   geoLocationIds: 'geographic-location',
   locationIds: 'location',
   roleIds: 'role',
@@ -302,6 +305,7 @@ const taxonomyByFilter = (
   model: DataModel
 ): Record<FilterKey, Array<Labelled & Hierarchical>> => ({
   productIds: model.products || [],
+  criminalThemeIds: model.criminalThemes || [],
   geoLocationIds: model.geoLocations || [],
   locationIds: model.locations || [],
   roleIds: model.cast || [],
@@ -348,6 +352,7 @@ const buildScriptEvidenceIndex = (
   const records: SearchRecord[] = [];
   const structured: Record<FilterKey, StructuredOccurrence[]> = {
     productIds: [],
+    criminalThemeIds: [],
     geoLocationIds: [],
     locationIds: [],
     roleIds: [],
@@ -414,6 +419,7 @@ const buildScriptEvidenceIndex = (
 
   addLabelled(script, 'script');
   addTaxonomy(script.productIds, 'productIds');
+  addTaxonomy(script.criminalThemeIds, 'criminalThemeIds');
   addTaxonomy(script.geoLocationIds, 'geoLocationIds');
 
   (script.stages || []).forEach((scene) => {

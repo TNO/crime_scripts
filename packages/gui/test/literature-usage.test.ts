@@ -6,7 +6,7 @@ import { readableLiteratureUsage } from '../src/utils/literature-usage.ts';
 const script: CrimeScript = {
   id: 'draft', scriptFamilyId: 'draft', label: 'Afvalstromen', description: '',
   classification: 'restricted', owner: '', updated: 0, reviewer: [], status: 1,
-  literature: [], productIds: [], language: 'nl', aiGenerated: true,
+  literature: [], productIds: [], criminalThemeIds: [], language: 'nl', aiGenerated: true,
   stages: [{
     id: 'draft:scene:import', label: 'Import', variants: [{
       id: 'draft:variant:route', label: 'Via overslag',

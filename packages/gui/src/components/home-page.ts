@@ -53,8 +53,9 @@ export const HomePage: MeiosisComponent = () => {
         actions: { setPage },
       },
     }) => {
-      const { products = [], geoLocations = [], locations = [] } = model;
+      const { criminalThemes = [], products = [], geoLocations = [], locations = [] } = model;
       crimeScriptFilterForm = crimeScriptFilterFormFactory(
+        criminalThemes,
         products,
         locations,
         geoLocations
@@ -63,15 +64,17 @@ export const HomePage: MeiosisComponent = () => {
     },
     view: ({ attrs: { state, actions } }) => {
       const { model, role, scriptMode, crimeScriptFilter = {} as CrimeScriptFilter } = state;
-      const { crimeScripts = [], products = [], geoLocations = [], locations = [] } = model;
+      const { crimeScripts = [], criminalThemes = [], products = [], geoLocations = [], locations = [] } = model;
       const canCreateScripts = role === 'admin' || role === 'editor';
 
       const csFilter = (cs: CrimeScript) => {
-        const { productIds = [], locationIds = [], geoLocationIds = [] } = crimeScriptFilter;
+        const { criminalThemeIds = [], productIds = [], locationIds = [], geoLocationIds = [] } = crimeScriptFilter;
+        const allCriminalThemeIds = includeChildren(criminalThemes, criminalThemeIds);
         const allProductIds = includeChildren(products, productIds);
         const allGeoIds = includeChildren(geoLocations, geoLocationIds);
         const allLocIds = includeChildren(locations, locationIds);
         return (
+          (allCriminalThemeIds.length === 0 || cs.criminalThemeIds?.some((id) => allCriminalThemeIds.includes(id))) &&
           (allProductIds.length === 0 || cs.productIds?.some((id) => allProductIds.includes(id))) &&
           (allGeoIds.length === 0 || cs.geoLocationIds?.some((id) => allGeoIds.includes(id))) &&
           (allLocIds.length === 0 || actLocations(cs).some((id) => allLocIds.includes(id))) &&
@@ -160,7 +163,7 @@ export const HomePage: MeiosisComponent = () => {
               count: visibleCrimeScripts.length,
             }))),
             visibleCrimeScripts
-              .map(({ icon, icons, url, label, description, id, classification, productIds = [], geoLocationIds = [], aiGenerated, unreviewed, status }) => {
+              .map(({ icon, icons, url, label, description, id, classification, criminalThemeIds = [], productIds = [], geoLocationIds = [], aiGenerated, unreviewed, status }) => {
                 const onclick = () => {
                   actions.changePage(Pages.CRIME_SCRIPT, { id });
                   actions.update({ currentCrimeScriptId: id });
@@ -198,8 +201,28 @@ export const HomePage: MeiosisComponent = () => {
                     }, t(status >= 4 && !unreviewed ? 'REVIEWED' : 'UNREVIEWED')),
                   ]),
                   description && m('p.script-list-description', description),
-                  (productIds.length > 0 || geoLocationIds.length > 0) &&
+                  (criminalThemeIds.length > 0 || productIds.length > 0 || geoLocationIds.length > 0) &&
                   m('.script-tags', [
+                    ...criminalThemeIds.map((themeId) => {
+                      const theme = criminalThemes.find(({ id }) => id === themeId);
+                      const selected = crimeScriptFilter.criminalThemeIds?.includes(themeId) ?? false;
+                      return theme && m('button.script-product-badge', {
+                        type: 'button',
+                        'aria-label': `${t('CRIMINAL_THEMES', 1)}: ${theme.label}`,
+                        'aria-pressed': selected ? 'true' : 'false',
+                        onclick: (event: MouseEvent) => {
+                          event.stopPropagation();
+                          actions.update({
+                            crimeScriptFilter: {
+                              ...crimeScriptFilter,
+                              criminalThemeIds: selected
+                                ? crimeScriptFilter.criminalThemeIds.filter((filterId) => filterId !== themeId)
+                                : [...(crimeScriptFilter.criminalThemeIds || []), themeId],
+                            },
+                          });
+                        },
+                      }, theme.label);
+                    }),
                     ...productIds.map((productId) => {
                       const product = products.find(({ id }) => id === productId);
                       const selected = crimeScriptFilter.productIds?.includes(productId) ?? false;

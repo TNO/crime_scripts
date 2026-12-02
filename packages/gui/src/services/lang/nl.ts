@@ -549,6 +549,7 @@ export const messagesNL: typeof messages = {
   BELONGS_TO: 'Behoort tot',
   LOCATIONS: { 0: 'Locaties', 1: 'Locatie', n: 'Locaties' },
   PRODUCTS: { 0: 'Producten', 1: 'Product', n: 'Producten' },
+  CRIMINAL_THEMES: { 0: "Criminele thema's", 1: 'Crimineel thema', n: "Criminele thema's" },
   GEOLOCATIONS: { 0: 'Geolocatie', 1: 'Geolocatie', n: 'Geolocaties' },
   TRANSPORT: 'Transportmiddel',
   TRANSPORTS: 'Transportmiddelen',

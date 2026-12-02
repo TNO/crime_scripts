@@ -67,6 +67,7 @@ export const createSingleScriptExportModel = (
     locations: includeTaxonomyParents(model.locations, locationIds),
     geoLocations: includeTaxonomyParents(model.geoLocations, new Set(exportScript.geoLocationIds || [])),
     products: includeTaxonomyParents(model.products, new Set(exportScript.productIds || [])),
+    criminalThemes: includeTaxonomyParents(model.criminalThemes, new Set(exportScript.criminalThemeIds || [])),
     starterBundle,
     lastUpdate,
   } as DataModel;

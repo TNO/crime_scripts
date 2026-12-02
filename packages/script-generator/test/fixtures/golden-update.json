@@ -47,6 +47,7 @@
         ],
         "tracks": [],
         "productIds": [],
+        "criminalThemeIds": [],
         "geoLocationIds": [],
         "language": "en",
         "icon": "builtin:document-check",
@@ -59,6 +60,7 @@
     "attributes": [],
     "locations": [],
     "geoLocations": [],
+    "criminalThemes": [],
     "products": [],
     "transports": [],
     "partners": []
@@ -119,6 +121,7 @@
         }
       ],
       "attributes": [],
+      "criminalThemes": [],
       "products": [],
       "transports": [],
       "locations": [],

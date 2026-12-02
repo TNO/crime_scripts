@@ -8,6 +8,7 @@
     "attributes": [],
     "locations": [],
     "geoLocations": [],
+    "criminalThemes": [],
     "products": [],
     "transports": [],
     "partners": []
@@ -57,6 +58,7 @@
     "taxonomies": {
       "cast": [{ "key": "employee", "label": "Authorised employee" }],
       "attributes": [],
+      "criminalThemes": [],
       "products": [],
       "transports": [],
       "locations": [],

@@ -3,6 +3,7 @@ import type { DataModel, Hierarchical, ID, Labelled } from './data-model';
 export type TaxonomyName =
   | 'cast'
   | 'attributes'
+  | 'criminalThemes'
   | 'products'
   | 'transports'
   | 'locations'
@@ -30,6 +31,7 @@ export type DanglingTaxonomyRepair = {
 const taxonomyNames: TaxonomyName[] = [
   'cast',
   'attributes',
+  'criminalThemes',
   'products',
   'transports',
   'locations',
@@ -57,6 +59,7 @@ export const collectTaxonomyReferenceUsages = (model: DataModel): TaxonomyRefere
 
   model.crimeScripts.forEach((script) => {
     addUsages(usages, 'products', script.productIds, [script.label]);
+    addUsages(usages, 'criminalThemes', script.criminalThemeIds, [script.label]);
     addUsages(usages, 'geoLocations', script.geoLocationIds, [script.label]);
     script.stages.forEach((scene) => {
       scene.variants.forEach((variant) => {
@@ -133,6 +136,7 @@ export const mergeTaxonomyItems = (
 
   model.crimeScripts.forEach((script) => {
     if (taxonomy === 'products') script.productIds = replace(script.productIds) || [];
+    if (taxonomy === 'criminalThemes') script.criminalThemeIds = replace(script.criminalThemeIds) || [];
     if (taxonomy === 'geoLocations') script.geoLocationIds = replace(script.geoLocationIds);
     script.stages.forEach((scene) => scene.variants.forEach((variant) => {
       if (taxonomy === 'locations') variant.locationIds = replace(variant.locationIds);
@@ -168,6 +172,7 @@ export const removeTaxonomyReferences = (input: DataModel, removed: TaxonomyItem
 
   model.crimeScripts.forEach((script) => {
     script.productIds = retain('products', script.productIds) || [];
+    script.criminalThemeIds = retain('criminalThemes', script.criminalThemeIds) || [];
     script.geoLocationIds = retain('geoLocations', script.geoLocationIds);
     script.stages.forEach((scene) => {
       scene.variants.forEach((variant) => {

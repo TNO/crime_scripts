@@ -131,6 +131,7 @@
         "label": { "$ref": "#/$defs/key" },
         "description": { "$ref": "#/$defs/key" },
         "owner": { "type": "string" },
+        "criminalThemeKeys": { "$ref": "#/$defs/stringArray" },
         "productKeys": { "$ref": "#/$defs/stringArray" },
         "geoLocationKeys": { "$ref": "#/$defs/stringArray" },
         "removeIds": { "$ref": "#/$defs/stringArray" },
@@ -200,6 +201,7 @@
       "properties": {
         "cast": { "type": "array", "items": { "$ref": "#/$defs/taxonomyItem" } },
         "attributes": { "type": "array", "items": { "$ref": "#/$defs/taxonomyItem" } },
+        "criminalThemes": { "type": "array", "items": { "$ref": "#/$defs/taxonomyItem" } },
         "products": { "type": "array", "items": { "$ref": "#/$defs/taxonomyItem" } },
         "transports": { "type": "array", "items": { "$ref": "#/$defs/taxonomyItem" } },
         "locations": { "type": "array", "items": { "$ref": "#/$defs/taxonomyItem" } },

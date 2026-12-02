@@ -22,8 +22,8 @@ merge it into a bundle; the user can import it through the review tool.
    Ask only for values that cannot be inferred safely.
 3. Create a temporary workspace outside the repository and initialize it non-interactively.
    Preserve it for review; keep the bundle untouched.
-4. Run `prepare`. Use `prepared/context.json` for existing roles, attributes, products, transports,
-   locations, geography, partners, and target-script IDs; use `icons --json` for built-in icon
+4. Run `prepare`. Use `prepared/context.json` for existing roles, attributes, criminal themes,
+   products, transports, locations, geography, partners, and target-script IDs; use `icons --json` for built-in icon
    choices and `categories --json` for measure category IDs. Read relevant prepared passages only.
 5. Prioritize supplied documents; search the web without them or when requested. Ask before
    broadening document-based research. Write short chunks: a candidate header (`script.stages: []`)
@@ -75,10 +75,10 @@ without user approval. If no compatible option is available, report the blocker.
   behalf without explicit approval.
 
 ## Authoring rules
-
 - Audit every source activity for setting, roles, and hulpmiddelen. Map applicable roles to `castKeys`,
   equipment to `attributeKeys`, vehicles to `transportKeys`, shared settings to variant `locationKeys`,
   and activity-specific settings to its description. Reuse context taxonomy keys before adding any.
+- Set `script.criminalThemeKeys` from source-supported entries in `taxonomies.criminalThemes`.
 - Use one or two activity levels only. Add variants only for source-supported, materially different routes.
 - Give every modus operandi a concise label describing its route or mechanism; never use generic
   labels such as `Hoofdroute` or repeat the scene or first activity label.

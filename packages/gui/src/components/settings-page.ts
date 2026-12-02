@@ -29,6 +29,7 @@ const text = (value: unknown): string => Array.isArray(value) ? value.join('') :
 const taxonomyTranslationKeys = {
   cast: 'ROLE',
   attributes: 'ATTRIBUTE',
+  criminalThemes: 'CRIMINAL_THEMES',
   products: 'PRODUCTS',
   transports: 'TRANSPORT',
   locations: 'LOCATIONS',
@@ -72,6 +73,7 @@ export const SettingsPage: MeiosisComponent = () => {
         cast = [],
         crimeScripts = [],
         attributes = [],
+        criminalThemes = [],
         products = [],
         transports = [],
         locations = [],
@@ -89,6 +91,7 @@ export const SettingsPage: MeiosisComponent = () => {
       const tabs = [
         ['cast', t('CAST'), t('CAST_DESC'), 'cast', 'person', cast.filter(labelFlt)],
         ['attributes', t('ATTRIBUTES'), t('ATTRIBUTE_DESC'), 'attributes', 'build', attributes.filter(labelFlt)],
+        ['criminalThemes', t('CRIMINAL_THEMES', 2), '', 'criminalThemes', 'category', criminalThemes.filter(labelFlt)],
         ['products', t('PRODUCTS', 2), '', 'products', 'shopping_bag', products.filter(labelFlt)],
         ['transports', t('TRANSPORTS'), '', 'transports', 'directions', transports.filter(labelFlt)],
         ['locations', t('LOCATIONS', 2), '', 'locations', 'warehouse', locations.filter(labelFlt)],
@@ -165,6 +168,7 @@ export const SettingsPage: MeiosisComponent = () => {
                 const cleanedModel = removeTaxonomyReferences(model, removedItems);
                 cleanedModel.cast.sort(sortByLabel);
                 cleanedModel.attributes.sort(sortByLabel);
+                cleanedModel.criminalThemes.sort(sortByLabel);
                 cleanedModel.products.sort(sortByLabel);
                 cleanedModel.transports.sort(sortByLabel);
                 cleanedModel.locations.sort(sortByLabel);

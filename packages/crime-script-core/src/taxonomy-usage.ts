@@ -19,7 +19,8 @@ export const findTaxonomyScriptUsages = (
 ): TaxonomyScriptUsage[] => {
   const usages: TaxonomyScriptUsage[] = [];
   scripts.forEach((script) => {
-    if ((taxonomy === 'products' && script.productIds.includes(id)) ||
+    if ((taxonomy === 'criminalThemes' && script.criminalThemeIds.includes(id)) ||
+        (taxonomy === 'products' && script.productIds.includes(id)) ||
         (taxonomy === 'geoLocations' && script.geoLocationIds?.includes(id))) {
       usages.push({ script, label: script.label });
     }

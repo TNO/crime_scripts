@@ -24,6 +24,7 @@ import type {
 const taxonomyNames: TaxonomyName[] = [
   'cast',
   'attributes',
+  'criminalThemes',
   'products',
   'transports',
   'locations',
@@ -905,6 +906,12 @@ export const buildStandaloneCandidate = (
       };
     }),
     productIds: requireTaxonomyIds(taxonomy.maps, 'products', candidate.script.productKeys, '$.script.productKeys'),
+    criminalThemeIds: requireTaxonomyIds(
+      taxonomy.maps,
+      'criminalThemes',
+      candidate.script.criminalThemeKeys,
+      '$.script.criminalThemeKeys'
+    ),
     geoLocationIds: requireTaxonomyIds(
       taxonomy.maps,
       'geoLocations',

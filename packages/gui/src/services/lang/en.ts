@@ -545,6 +545,7 @@ export const messages = {
   CATEGORIES: 'Categories',
   BELONGS_TO: 'Belongs to',
   PRODUCTS: { 0: 'Products', 1: 'Product', n: 'Products' },
+  CRIMINAL_THEMES: { 0: 'Criminal themes', 1: 'Criminal theme', n: 'Criminal themes' },
   LOCATIONS: { 0: 'Locations', 1: 'Location', n: 'Locations' },
   GEOLOCATIONS: { 0: 'Geographic Locations', 1: 'Geographic Location', n: 'Geographic Locations' },
   TRANSPORT: 'Transport',
