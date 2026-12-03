@@ -95,6 +95,29 @@ test('all shipped starter measures resolve to the shared catalogue in both local
   }
 });
 
+test('starter themes are consistent across languages and cover the script subjects', () => {
+  const nl = validateStarterBundle(JSON.parse(readFileSync('public/starter-bundles/nl.json', 'utf8')));
+  const en = validateStarterBundle(JSON.parse(readFileSync('public/starter-bundles/en.json', 'utf8')));
+  assert.equal(nl.criminalThemes.length, 15);
+  assert.deepEqual(en.criminalThemes.map(({ id }) => id), nl.criminalThemes.map(({ id }) => id));
+
+  for (const script of nl.crimeScripts) {
+    const english = en.crimeScripts.find(({ id }) => id === script.id.replace('nl-starter:', 'en-starter:'));
+    assert.ok(english, `Missing English script for ${script.id}`);
+    assert.deepEqual(english.criminalThemeIds, script.criminalThemeIds);
+  }
+  const themes = (slug: string) => nl.crimeScripts.find(({ id }) => id.endsWith(`:${slug}`))?.criminalThemeIds;
+  assert.deepEqual(themes('phishing-betaalfraude'), [
+    'criminal-theme:fraud-deception', 'criminal-theme:cybercrime',
+  ]);
+  assert.deepEqual(themes('synthetische-drugsproductie'), ['criminal-theme:organized-trade']);
+  assert.deepEqual(themes('asbestsaneringsketen'), ['criminal-theme:environmental']);
+  assert.deepEqual(themes('bijtincidenten-honden'), ['criminal-theme:public-order']);
+  assert.deepEqual(themes('co-vergisting'), ['criminal-theme:environmental']);
+  assert.deepEqual(themes('complexe-zorgstructuren'), ['criminal-theme:financial-economic']);
+  assert.ok(nl.crimeScripts.every(({ criminalThemeIds }) => criminalThemeIds.length > 0));
+});
+
 test('starter bundle URL respects the deployed application base path', () => {
   assert.equal(
     resolveStarterBundleUrl('https://example.test/crime_scripts/'),
@@ -154,13 +177,13 @@ test('the Dutch starter fixture contains all researched topics', () => {
   assert.equal(fixture.products.find(({ id }) => id === 'nl-starter:product:asbesthoudend-materiaal')?.label, 'Asbest');
   assert.deepEqual(fixture.starterBundle, {
     id: 'pax-nl-starter',
-    version: '1.0.7',
+    version: '1.0.8',
     locale: 'nl',
     title: 'Nederlandse starterbibliotheek',
-    publishedAt: '2026-10-06',
+    publishedAt: '2026-12-03',
     license: 'CC BY 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    attribution: 'Nederlandse starterbibliotheek voor Crime Scripts, PAX/TNO, versie 1.0.7 (2026), met AI-ondersteuning',
+    attribution: 'Nederlandse starterbibliotheek voor Crime Scripts, PAX/TNO, versie 1.0.8 (2026), met AI-ondersteuning',
     disclaimer: 'AI-gegenereerd en onbeoordeeld; controleer de inhoud vóór gebruik. Geen juridisch advies.',
   });
   assert.deepEqual(fixture.crimeScripts.map(({ id }) => id), expectedDutchStarterIds);
@@ -226,13 +249,13 @@ test('the English starter fixture mirrors the complete Dutch starter library', (
 
   assert.deepEqual(fixture.starterBundle, {
     id: 'pax-en-starter',
-    version: '1.0.7',
+    version: '1.0.8',
     locale: 'en',
     title: 'English starter library',
-    publishedAt: '2026-10-06',
+    publishedAt: '2026-12-03',
     license: 'CC BY 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    attribution: 'English starter library for Crime Scripts, PAX/TNO, version 1.0.7 (2026), with AI assistance',
+    attribution: 'English starter library for Crime Scripts, PAX/TNO, version 1.0.8 (2026), with AI assistance',
     disclaimer: 'AI-generated and unreviewed; verify the content before use. Not legal advice.',
   });
   assert.equal(fixture.crimeScripts.length, expectedDutchStarterIds.length);
