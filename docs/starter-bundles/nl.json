@@ -4,13 +4,13 @@
   "lastUpdate": 1791301039662,
   "starterBundle": {
     "id": "pax-nl-starter",
-    "version": "1.0.8",
+    "version": "1.0.9",
     "locale": "nl",
     "title": "Nederlandse starterbibliotheek",
     "publishedAt": "2026-12-03",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "attribution": "Nederlandse starterbibliotheek voor Crime Scripts, PAX/TNO, versie 1.0.8 (2026), met AI-ondersteuning",
+    "attribution": "Nederlandse starterbibliotheek voor Crime Scripts, PAX/TNO, versie 1.0.9 (2026), met AI-ondersteuning",
     "disclaimer": "AI-gegenereerd en onbeoordeeld; controleer de inhoud vóór gebruik. Geen juridisch advies."
   },
   "crimeScripts": [
@@ -595,7 +595,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "nl-starter:script:cocaine-import-havens"
       },
       "icon": "builtin:shipping-container",
@@ -1037,7 +1037,7 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:crimineel-netwerk",
-                    "nl-starter:cast:afvalontdoener"
+                    "nl-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "nl-starter:attribute:chemische-stof"
@@ -1051,7 +1051,7 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:crimineel-netwerk",
-                    "nl-starter:cast:afvalontdoener"
+                    "nl-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "nl-starter:attribute:chemische-stof"
@@ -1065,7 +1065,7 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:crimineel-netwerk",
-                    "nl-starter:cast:afvalontdoener"
+                    "nl-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "nl-starter:attribute:chemische-stof"
@@ -1187,7 +1187,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "nl-starter:script:synthetische-drugsproductie"
       },
       "icon": "builtin:chemical-lab",
@@ -1790,7 +1790,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "nl-starter:script:arbeidsuitbuiting"
       },
       "icon": "builtin:labour-exploitation",
@@ -2246,7 +2246,7 @@
                   "cast": [
                     "nl-starter:cast:seksueel-exploitant",
                     "nl-starter:cast:slachtoffer",
-                    "nl-starter:cast:financieel-facilitator"
+                    "nl-starter:cast:facilitator"
                   ],
                   "attributes": [
                     "nl-starter:attribute:financiele-rekening"
@@ -2261,7 +2261,7 @@
                   "cast": [
                     "nl-starter:cast:seksueel-exploitant",
                     "nl-starter:cast:slachtoffer",
-                    "nl-starter:cast:financieel-facilitator"
+                    "nl-starter:cast:facilitator"
                   ],
                   "attributes": [
                     "nl-starter:attribute:financiele-rekening"
@@ -2276,7 +2276,7 @@
                   "cast": [
                     "nl-starter:cast:seksueel-exploitant",
                     "nl-starter:cast:slachtoffer",
-                    "nl-starter:cast:financieel-facilitator"
+                    "nl-starter:cast:facilitator"
                   ],
                   "attributes": [
                     "nl-starter:attribute:financiele-rekening"
@@ -2399,7 +2399,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "nl-starter:script:mensenhandel-seksuele-uitbuiting"
       },
       "icon": "builtin:human-trafficking",
@@ -2572,7 +2572,7 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:ondernemer",
-                    "nl-starter:cast:financieel-facilitator"
+                    "nl-starter:cast:facilitator"
                   ],
                   "attributes": [
                     "nl-starter:attribute:financiele-rekening",
@@ -2587,7 +2587,7 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:ondernemer",
-                    "nl-starter:cast:financieel-facilitator"
+                    "nl-starter:cast:facilitator"
                   ],
                   "attributes": [
                     "nl-starter:attribute:financiele-rekening",
@@ -2602,7 +2602,7 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:ondernemer",
-                    "nl-starter:cast:financieel-facilitator"
+                    "nl-starter:cast:facilitator"
                   ],
                   "attributes": [
                     "nl-starter:attribute:financiele-rekening",
@@ -2662,7 +2662,7 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:ondernemer",
-                    "nl-starter:cast:financieel-facilitator"
+                    "nl-starter:cast:facilitator"
                   ],
                   "attributes": [
                     "nl-starter:attribute:administratie"
@@ -2676,7 +2676,7 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:ondernemer",
-                    "nl-starter:cast:financieel-facilitator"
+                    "nl-starter:cast:facilitator"
                   ],
                   "attributes": [
                     "nl-starter:attribute:administratie"
@@ -2690,7 +2690,7 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:ondernemer",
-                    "nl-starter:cast:financieel-facilitator"
+                    "nl-starter:cast:facilitator"
                   ],
                   "attributes": [
                     "nl-starter:attribute:administratie"
@@ -2750,7 +2750,7 @@
                   "description": "Binnen ‘Waarde verplaatsen’ geven gegevens over waarde, rekeningen, bedrijven, landen en moeilijker inzicht in de verhouding tussen Financieel facilitator en Crimineel netwerk. De betrokken partners — Banken en betaaldienstverleners; FIU-Nederland; Politie — wegen het signaal ‘Snelle doorboekingen, veel verbonden partijen of onverklaarde buitenlandse stromen’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
                   "type": 1,
                   "cast": [
-                    "nl-starter:cast:financieel-facilitator",
+                    "nl-starter:cast:facilitator",
                     "nl-starter:cast:crimineel-netwerk"
                   ],
                   "attributes": [
@@ -2764,7 +2764,7 @@
                   "description": "Bevoegde partners duiden verbonden partijen en opeenvolgende transacties zonder een losse betaling als bewijs te behandelen. Zo wordt binnen ‘Waarde verplaatsen’ de onderlinge verhouding tussen Financieel facilitator en Crimineel netwerk zichtbaar. De bevindingen ondersteunen een samenhangende beoordeling van eigendom, geldstromen en bedrijfsactiviteiten, maar worden steeds in samenhang beoordeeld en gelden afzonderlijk niet als bewijs van een misstand.",
                   "type": 1,
                   "cast": [
-                    "nl-starter:cast:financieel-facilitator",
+                    "nl-starter:cast:facilitator",
                     "nl-starter:cast:crimineel-netwerk"
                   ],
                   "attributes": [
@@ -2778,7 +2778,7 @@
                   "description": "Binnen ‘Waarde verplaatsen’ geven gegevens over transactiemonitoring, deel, signalen en bevoegde kanalen inzicht in de verhouding tussen Financieel facilitator en Crimineel netwerk. De betrokken partners — Banken en betaaldienstverleners; FIU-Nederland; Politie — wegen het signaal ‘Snelle doorboekingen, veel verbonden partijen of onverklaarde buitenlandse stromen’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
                   "type": 1,
                   "cast": [
-                    "nl-starter:cast:financieel-facilitator",
+                    "nl-starter:cast:facilitator",
                     "nl-starter:cast:crimineel-netwerk"
                   ],
                   "attributes": [
@@ -2934,7 +2934,7 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:ondernemer",
-                    "nl-starter:cast:financieel-facilitator",
+                    "nl-starter:cast:facilitator",
                     "nl-starter:cast:crimineel-netwerk"
                   ],
                   "attributes": [
@@ -2949,7 +2949,7 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:ondernemer",
-                    "nl-starter:cast:financieel-facilitator",
+                    "nl-starter:cast:facilitator",
                     "nl-starter:cast:crimineel-netwerk"
                   ],
                   "attributes": [
@@ -2964,7 +2964,7 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:ondernemer",
-                    "nl-starter:cast:financieel-facilitator",
+                    "nl-starter:cast:facilitator",
                     "nl-starter:cast:crimineel-netwerk"
                   ],
                   "attributes": [
@@ -2998,7 +2998,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "nl-starter:script:witwassen-legale-ondernemingen"
       },
       "icon": "builtin:money-laundering",
@@ -3081,7 +3081,7 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:crimineel-netwerk",
-                    "nl-starter:cast:afvalontdoener"
+                    "nl-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "nl-starter:attribute:chemische-stof"
@@ -3095,7 +3095,7 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:crimineel-netwerk",
-                    "nl-starter:cast:afvalontdoener"
+                    "nl-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "nl-starter:attribute:chemische-stof"
@@ -3109,7 +3109,7 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:crimineel-netwerk",
-                    "nl-starter:cast:afvalontdoener"
+                    "nl-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "nl-starter:attribute:chemische-stof"
@@ -3169,7 +3169,7 @@
                   "description": "Binnen ‘Afval verzamelen’ geven gegevens over residuen en illegale afvoer inzicht in de verhouding tussen Illegale afvalontdoener en Facilitator. De betrokken partners — Omgevingsdienst; Brandweer; Gemeente — wegen het signaal ‘Niet-passende verpakkingen, verkleuring of beschadigde vloer en vegetatie’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
                   "type": 1,
                   "cast": [
-                    "nl-starter:cast:afvalontdoener",
+                    "nl-starter:cast:ontdoener",
                     "nl-starter:cast:facilitator"
                   ],
                   "attributes": [
@@ -3183,7 +3183,7 @@
                   "description": "Toezichthouders beoordelen of opgeslagen reststromen en registraties logisch aansluiten op de bedrijfsactiviteiten. Zo wordt binnen ‘Afval verzamelen’ de onderlinge verhouding tussen Illegale afvalontdoener en Facilitator zichtbaar. De bevindingen ondersteunen het beperken van blootstelling en milieuschade en het volgen van afvalstromen, maar worden steeds in samenhang beoordeeld en gelden afzonderlijk niet als bewijs van een misstand.",
                   "type": 1,
                   "cast": [
-                    "nl-starter:cast:afvalontdoener",
+                    "nl-starter:cast:ontdoener",
                     "nl-starter:cast:facilitator"
                   ],
                   "attributes": [
@@ -3197,7 +3197,7 @@
                   "description": "Binnen ‘Afval verzamelen’ geven gegevens over verdachte opslag, vanuit, milieu en brandveiligheidstoezicht inzicht in de verhouding tussen Illegale afvalontdoener en Facilitator. De betrokken partners — Omgevingsdienst; Brandweer; Gemeente — wegen het signaal ‘Niet-passende verpakkingen, verkleuring of beschadigde vloer en vegetatie’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
                   "type": 1,
                   "cast": [
-                    "nl-starter:cast:afvalontdoener",
+                    "nl-starter:cast:ontdoener",
                     "nl-starter:cast:facilitator"
                   ],
                   "attributes": [
@@ -3257,7 +3257,7 @@
                   "description": "Binnen ‘Verdacht afvaltransport’ geven gegevens over vervoerder en chemisch afval inzicht in de verhouding tussen Illegale afvalontdoener en Facilitator. Politie en Omgevingsdienst wegen het signaal ‘Lading, vervoersdocumenten en bedrijfsactiviteit passen niet bij elkaar’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
                   "type": 1,
                   "cast": [
-                    "nl-starter:cast:afvalontdoener",
+                    "nl-starter:cast:ontdoener",
                     "nl-starter:cast:facilitator"
                   ],
                   "attributes": [
@@ -3272,7 +3272,7 @@
                   "description": "Bevoegde partners vergelijken vervoersdocumenten, betrokken partijen en waargenomen bewegingen op opvallende verschillen. Zo wordt binnen ‘Verdacht afvaltransport’ de onderlinge verhouding tussen Illegale afvalontdoener en Facilitator zichtbaar. De bevindingen ondersteunen het beperken van blootstelling en milieuschade en het volgen van afvalstromen, maar worden steeds in samenhang beoordeeld en gelden afzonderlijk niet als bewijs van een misstand.",
                   "type": 1,
                   "cast": [
-                    "nl-starter:cast:afvalontdoener",
+                    "nl-starter:cast:ontdoener",
                     "nl-starter:cast:facilitator"
                   ],
                   "attributes": [
@@ -3287,7 +3287,7 @@
                   "description": "Binnen ‘Verdacht afvaltransport’ geven gegevens over vervoerder, afvaldocumenten en risicogericht inzicht in de verhouding tussen Illegale afvalontdoener en Facilitator. Politie en Omgevingsdienst wegen het signaal ‘Lading, vervoersdocumenten en bedrijfsactiviteit passen niet bij elkaar’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
                   "type": 1,
                   "cast": [
-                    "nl-starter:cast:afvalontdoener",
+                    "nl-starter:cast:ontdoener",
                     "nl-starter:cast:facilitator"
                   ],
                   "attributes": [
@@ -3349,7 +3349,7 @@
                   "description": "Binnen ‘Dumping of lozing’ geven gegevens over afval, risico, mens en milieu inzicht in de rol van Illegale afvalontdoener. De betrokken partners — Politie; Brandweer; Omgevingsdienst — wegen het signaal ‘Achtergelaten verpakkingen, vreemde vloeistof, geur of plotselinge vegetatieschade’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
                   "type": 1,
                   "cast": [
-                    "nl-starter:cast:afvalontdoener"
+                    "nl-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "nl-starter:attribute:chemische-stof"
@@ -3362,7 +3362,7 @@
                   "description": "Omstanders houden afstand, waarschuwen hulpdiensten en leggen alleen zonder risico relevante waarnemingen vast. Zo wordt binnen ‘Dumping of lozing’ de onderlinge verhouding tussen Illegale afvalontdoener zichtbaar. De bevindingen ondersteunen het beperken van blootstelling en milieuschade en het volgen van afvalstromen, maar worden steeds in samenhang beoordeeld en gelden afzonderlijk niet als bewijs van een misstand.",
                   "type": 1,
                   "cast": [
-                    "nl-starter:cast:afvalontdoener"
+                    "nl-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "nl-starter:attribute:chemische-stof"
@@ -3375,7 +3375,7 @@
                   "description": "Binnen ‘Dumping of lozing’ geven gegevens over ruim, bovenwinds, relevant, hulpdiensten en raak inzicht in de rol van Illegale afvalontdoener. De betrokken partners — Politie; Brandweer; Omgevingsdienst — wegen het signaal ‘Achtergelaten verpakkingen, vreemde vloeistof, geur of plotselinge vegetatieschade’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
                   "type": 1,
                   "cast": [
-                    "nl-starter:cast:afvalontdoener"
+                    "nl-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "nl-starter:attribute:chemische-stof"
@@ -3436,7 +3436,7 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:werknemer",
-                    "nl-starter:cast:afvalontdoener"
+                    "nl-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "nl-starter:attribute:beschermingsmiddel"
@@ -3450,7 +3450,7 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:werknemer",
-                    "nl-starter:cast:afvalontdoener"
+                    "nl-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "nl-starter:attribute:beschermingsmiddel"
@@ -3464,7 +3464,7 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:werknemer",
-                    "nl-starter:cast:afvalontdoener"
+                    "nl-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "nl-starter:attribute:beschermingsmiddel"
@@ -3525,7 +3525,7 @@
                   "description": "Binnen ‘Onderzoek en milieuschade herstellen’ geven gegevens over partners, herkomst, afval, deskundig en bodem inzicht in de verhouding tussen Illegale afvalontdoener en Crimineel netwerk. De betrokken partners — Politie; Openbaar Ministerie; Omgevingsdienst; Gemeente — wegen het signaal ‘Overeenkomsten in verpakkingen, locaties, voertuigen of bedrijfsrelaties’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
                   "type": 1,
                   "cast": [
-                    "nl-starter:cast:afvalontdoener",
+                    "nl-starter:cast:ontdoener",
                     "nl-starter:cast:crimineel-netwerk"
                   ],
                   "attributes": [
@@ -3539,7 +3539,7 @@
                   "description": "Specialisten bemonsteren veilig, borgen de keten van bevindingen en organiseren passend milieuherstel. Zo wordt binnen ‘Onderzoek en milieuschade herstellen’ de onderlinge verhouding tussen Illegale afvalontdoener en Crimineel netwerk zichtbaar. De bevindingen ondersteunen het beperken van blootstelling en milieuschade en het volgen van afvalstromen, maar worden steeds in samenhang beoordeeld en gelden afzonderlijk niet als bewijs van een misstand.",
                   "type": 1,
                   "cast": [
-                    "nl-starter:cast:afvalontdoener",
+                    "nl-starter:cast:ontdoener",
                     "nl-starter:cast:crimineel-netwerk"
                   ],
                   "attributes": [
@@ -3553,7 +3553,7 @@
                   "description": "Binnen ‘Onderzoek en milieuschade herstellen’ geven gegevens over opsporing, monstername, sanering, kostenverhaal en vooraf inzicht in de verhouding tussen Illegale afvalontdoener en Crimineel netwerk. De betrokken partners — Politie; Openbaar Ministerie; Omgevingsdienst; Gemeente — wegen het signaal ‘Overeenkomsten in verpakkingen, locaties, voertuigen of bedrijfsrelaties’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
                   "type": 1,
                   "cast": [
-                    "nl-starter:cast:afvalontdoener",
+                    "nl-starter:cast:ontdoener",
                     "nl-starter:cast:crimineel-netwerk"
                   ],
                   "attributes": [
@@ -3586,7 +3586,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "nl-starter:script:illegale-dumping-chemisch-afval"
       },
       "icon": "builtin:illegal-dumping",
@@ -4167,7 +4167,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "nl-starter:script:stroperij-illegale-wildhandel"
       },
       "icon": "builtin:poaching",
@@ -4774,7 +4774,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "nl-starter:script:voertuigdiefstal-export"
       },
       "icon": "builtin:car-theft",
@@ -5446,7 +5446,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "nl-starter:script:phishing-betaalfraude"
       },
       "tracks": [
@@ -5908,7 +5908,7 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:malafide-aannemer",
-                    "nl-starter:cast:afvalontdoener"
+                    "nl-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "nl-starter:attribute:administratie"
@@ -5922,7 +5922,7 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:malafide-aannemer",
-                    "nl-starter:cast:afvalontdoener"
+                    "nl-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "nl-starter:attribute:administratie"
@@ -5936,7 +5936,7 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:malafide-aannemer",
-                    "nl-starter:cast:afvalontdoener"
+                    "nl-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "nl-starter:attribute:administratie"
@@ -6059,7 +6059,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "nl-starter:script:illegale-asbestverwijdering"
       },
       "icon": "builtin:asbestos-fibers",
@@ -6783,7 +6783,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "nl-starter:script:asbestsaneringsketen"
       },
       "criminalThemeIds": [
@@ -7419,7 +7419,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "nl-starter:script:bijtincidenten-honden"
       },
       "criminalThemeIds": [
@@ -7888,7 +7888,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "nl-starter:script:co-vergisting"
       },
       "criminalThemeIds": [
@@ -8607,7 +8607,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "nl-starter:script:complexe-zorgstructuren"
       },
       "criminalThemeIds": [
@@ -9243,7 +9243,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "nl-starter:script:criminele-uitbuiting"
       },
       "criminalThemeIds": [
@@ -9385,7 +9385,7 @@
                   "description": "Binnen ‘Vervoersdienst aanbieden’ geven gegevens over aanbod, communicatie en platform inzicht in de verhouding tussen Frauduleuze vervoerder en Verlader. Digitaal vrachtplatform en Verlader wegen het signaal ‘Communicatie verschuift buiten het platform of wijkt af van bekende bedrijfs- en marktpatronen’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
                   "type": 1,
                   "cast": [
-                    "nl-starter:cast:frauduleuze-vervoerder",
+                    "nl-starter:cast:transporteur",
                     "nl-starter:cast:verlader"
                   ]
                 },
@@ -9395,7 +9395,7 @@
                   "description": "Binnen ‘Vervoersdienst aanbieden’ geven gegevens over contactpersoon, domein, bedrijfsgegevens en onderling inzicht in de verhouding tussen Frauduleuze vervoerder en Verlader. Digitaal vrachtplatform en Verlader wegen het signaal ‘Communicatie verschuift buiten het platform of wijkt af van bekende bedrijfs- en marktpatronen’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
                   "type": 1,
                   "cast": [
-                    "nl-starter:cast:frauduleuze-vervoerder",
+                    "nl-starter:cast:transporteur",
                     "nl-starter:cast:verlader"
                   ]
                 },
@@ -9405,7 +9405,7 @@
                   "description": "Binnen ‘Vervoersdienst aanbieden’ geven gegevens over prijs, tijdsdruk en acceptatie inzicht in de verhouding tussen Frauduleuze vervoerder en Verlader. Digitaal vrachtplatform en Verlader wegen het signaal ‘Communicatie verschuift buiten het platform of wijkt af van bekende bedrijfs- en marktpatronen’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
                   "type": 1,
                   "cast": [
-                    "nl-starter:cast:frauduleuze-vervoerder",
+                    "nl-starter:cast:transporteur",
                     "nl-starter:cast:verlader"
                   ]
                 },
@@ -9415,7 +9415,7 @@
                   "description": "Binnen ‘Vervoersdienst aanbieden’ geven gegevens over afwijkingen en opdrachtverlening inzicht in de verhouding tussen Frauduleuze vervoerder en Verlader. Digitaal vrachtplatform en Verlader wegen het signaal ‘Communicatie verschuift buiten het platform of wijkt af van bekende bedrijfs- en marktpatronen’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
                   "type": 1,
                   "cast": [
-                    "nl-starter:cast:frauduleuze-vervoerder",
+                    "nl-starter:cast:transporteur",
                     "nl-starter:cast:verlader"
                   ]
                 }
@@ -9630,7 +9630,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "nl-starter:script:fake-carriers"
       },
       "criminalThemeIds": [
@@ -10376,7 +10376,7 @@
                   "type": 3,
                   "cast": [
                     "nl-starter:cast:ondernemer",
-                    "nl-starter:cast:financieel-facilitator"
+                    "nl-starter:cast:facilitator"
                   ],
                   "attributes": [
                     "nl-starter:attribute:contant-geld",
@@ -10459,7 +10459,7 @@
                   "type": 3,
                   "cast": [
                     "nl-starter:cast:coordinator",
-                    "nl-starter:cast:financieel-facilitator"
+                    "nl-starter:cast:facilitator"
                   ],
                   "attributes": [
                     "nl-starter:attribute:contant-geld",
@@ -10473,7 +10473,7 @@
                   "description": "Binnen ‘Opbrengsten en opvolging’ geven gegevens over ondernemingen en rekeningen inzicht in de verhouding tussen Financieel facilitator en Ondernemer. Politie en Openbaar Ministerie wegen het signaal ‘Financiële stromen zonder economische verklaring’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
                   "type": 3,
                   "cast": [
-                    "nl-starter:cast:financieel-facilitator",
+                    "nl-starter:cast:facilitator",
                     "nl-starter:cast:ondernemer"
                   ],
                   "attributes": [
@@ -10540,7 +10540,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "nl-starter:script:pijplijndiefstal-olieproducten"
       },
       "icon": "builtin:oil-pipeline-tap",
@@ -10570,6 +10570,9 @@
       "description": "Maakt activiteiten mogelijk door middelen of ondersteuning.",
       "parents": [
         "nl-starter:cast:category:4"
+      ],
+      "synonyms": [
+        "Financieel facilitator"
       ]
     },
     {
@@ -10615,14 +10618,6 @@
     {
       "id": "nl-starter:cast:ondernemer",
       "label": "Ondernemer"
-    },
-    {
-      "id": "nl-starter:cast:financieel-facilitator",
-      "label": "Financieel facilitator"
-    },
-    {
-      "id": "nl-starter:cast:afvalontdoener",
-      "label": "Illegale afvalontdoener"
     },
     {
       "id": "nl-starter:cast:stroper",
@@ -10678,10 +10673,14 @@
     },
     {
       "id": "nl-starter:cast:transporteur",
-      "label": "Transporteur",
+      "label": "Vervoerder",
       "description": "Vervoert goederen of personen. Organiseert of verzorgt structureel transport.",
       "parents": [
         "nl-starter:cast:category:1"
+      ],
+      "synonyms": [
+        "Frauduleuze vervoerder",
+        "Transporteur"
       ]
     },
     {
@@ -10722,10 +10721,14 @@
     },
     {
       "id": "nl-starter:cast:ontdoener",
-      "label": "Ontdoener",
+      "label": "Verkoper / ontdoener",
       "description": "Doet goederen, materialen of afval van de hand, al dan niet via verkoop, overdracht of dumping.",
       "parents": [
         "nl-starter:cast:category:5"
+      ],
+      "synonyms": [
+        "Illegale afvalontdoener",
+        "Ontdoener"
       ]
     },
     {
@@ -10799,10 +10802,6 @@
     {
       "id": "nl-starter:cast:potentieel-slachtoffer",
       "label": "Potentieel slachtoffer"
-    },
-    {
-      "id": "nl-starter:cast:frauduleuze-vervoerder",
-      "label": "Frauduleuze vervoerder"
     },
     {
       "id": "nl-starter:cast:verlader",

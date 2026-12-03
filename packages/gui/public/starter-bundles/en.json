@@ -4,13 +4,13 @@
   "lastUpdate": 1791301039662,
   "starterBundle": {
     "id": "pax-en-starter",
-    "version": "1.0.8",
+    "version": "1.0.9",
     "locale": "en",
     "title": "English starter library",
     "publishedAt": "2026-12-03",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "attribution": "English starter library for Crime Scripts, PAX/TNO, version 1.0.8 (2026), with AI assistance",
+    "attribution": "English starter library for Crime Scripts, PAX/TNO, version 1.0.9 (2026), with AI assistance",
     "disclaimer": "AI-generated and unreviewed; verify the content before use. Not legal advice."
   },
   "crimeScripts": [
@@ -595,7 +595,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "en-starter:script:cocaine-import-havens"
       },
       "icon": "builtin:shipping-container",
@@ -1037,7 +1037,7 @@
                   "type": 1,
                   "cast": [
                     "en-starter:cast:crimineel-netwerk",
-                    "en-starter:cast:afvalontdoener"
+                    "en-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "en-starter:attribute:chemische-stof"
@@ -1051,7 +1051,7 @@
                   "type": 1,
                   "cast": [
                     "en-starter:cast:crimineel-netwerk",
-                    "en-starter:cast:afvalontdoener"
+                    "en-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "en-starter:attribute:chemische-stof"
@@ -1065,7 +1065,7 @@
                   "type": 1,
                   "cast": [
                     "en-starter:cast:crimineel-netwerk",
-                    "en-starter:cast:afvalontdoener"
+                    "en-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "en-starter:attribute:chemische-stof"
@@ -1187,7 +1187,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "en-starter:script:synthetische-drugsproductie"
       },
       "icon": "builtin:chemical-lab",
@@ -1790,7 +1790,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "en-starter:script:arbeidsuitbuiting"
       },
       "icon": "builtin:labour-exploitation",
@@ -2246,7 +2246,7 @@
                   "cast": [
                     "en-starter:cast:seksueel-exploitant",
                     "en-starter:cast:slachtoffer",
-                    "en-starter:cast:financieel-facilitator"
+                    "en-starter:cast:facilitator"
                   ],
                   "attributes": [
                     "en-starter:attribute:financiele-rekening"
@@ -2261,7 +2261,7 @@
                   "cast": [
                     "en-starter:cast:seksueel-exploitant",
                     "en-starter:cast:slachtoffer",
-                    "en-starter:cast:financieel-facilitator"
+                    "en-starter:cast:facilitator"
                   ],
                   "attributes": [
                     "en-starter:attribute:financiele-rekening"
@@ -2276,7 +2276,7 @@
                   "cast": [
                     "en-starter:cast:seksueel-exploitant",
                     "en-starter:cast:slachtoffer",
-                    "en-starter:cast:financieel-facilitator"
+                    "en-starter:cast:facilitator"
                   ],
                   "attributes": [
                     "en-starter:attribute:financiele-rekening"
@@ -2399,7 +2399,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "en-starter:script:mensenhandel-seksuele-uitbuiting"
       },
       "icon": "builtin:human-trafficking",
@@ -2572,7 +2572,7 @@
                   "type": 1,
                   "cast": [
                     "en-starter:cast:ondernemer",
-                    "en-starter:cast:financieel-facilitator"
+                    "en-starter:cast:facilitator"
                   ],
                   "attributes": [
                     "en-starter:attribute:financiele-rekening",
@@ -2587,7 +2587,7 @@
                   "type": 1,
                   "cast": [
                     "en-starter:cast:ondernemer",
-                    "en-starter:cast:financieel-facilitator"
+                    "en-starter:cast:facilitator"
                   ],
                   "attributes": [
                     "en-starter:attribute:financiele-rekening",
@@ -2602,7 +2602,7 @@
                   "type": 1,
                   "cast": [
                     "en-starter:cast:ondernemer",
-                    "en-starter:cast:financieel-facilitator"
+                    "en-starter:cast:facilitator"
                   ],
                   "attributes": [
                     "en-starter:attribute:financiele-rekening",
@@ -2662,7 +2662,7 @@
                   "type": 1,
                   "cast": [
                     "en-starter:cast:ondernemer",
-                    "en-starter:cast:financieel-facilitator"
+                    "en-starter:cast:facilitator"
                   ],
                   "attributes": [
                     "en-starter:attribute:administratie"
@@ -2676,7 +2676,7 @@
                   "type": 1,
                   "cast": [
                     "en-starter:cast:ondernemer",
-                    "en-starter:cast:financieel-facilitator"
+                    "en-starter:cast:facilitator"
                   ],
                   "attributes": [
                     "en-starter:attribute:administratie"
@@ -2690,7 +2690,7 @@
                   "type": 1,
                   "cast": [
                     "en-starter:cast:ondernemer",
-                    "en-starter:cast:financieel-facilitator"
+                    "en-starter:cast:facilitator"
                   ],
                   "attributes": [
                     "en-starter:attribute:administratie"
@@ -2750,7 +2750,7 @@
                   "description": "Within ‘Value transfer’, data relating to “Value moves between accounts, businesses, or countries and becomes harder to trace” provide insight into the relationship between Financial facilitator and Criminal network. The partners involved — Banks and Payment Service Providers; FIU-Nederland; Police — assess the indicator ‘Quick bookkeeping, many connected parties, or unexplained foreign flows’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
                   "type": 1,
                   "cast": [
-                    "en-starter:cast:financieel-facilitator",
+                    "en-starter:cast:facilitator",
                     "en-starter:cast:crimineel-netwerk"
                   ],
                   "attributes": [
@@ -2764,7 +2764,7 @@
                   "description": "Authorized partners identify connected parties and consecutive transactions without treating a single payment as evidence. In this way, within 'Value transfer,' the mutual relationship between Financial Facilitator and Criminal network becomes visible. The findings support a coherent assessment of ownership, cash flows, and business activities, but are always assessed in context and do not individually constitute evidence of wrongdoing.",
                   "type": 1,
                   "cast": [
-                    "en-starter:cast:financieel-facilitator",
+                    "en-starter:cast:facilitator",
                     "en-starter:cast:crimineel-netwerk"
                   ],
                   "attributes": [
@@ -2778,7 +2778,7 @@
                   "description": "Within ‘Value transfer’, data relating to “Strengthen transaction monitoring and share relevant signals through authorized channels” provide insight into the relationship between Financial facilitator and Criminal network. The partners involved — Banks and Payment Service Providers; FIU-Nederland; Police — assess the indicator ‘Quick bookkeeping, many connected parties, or unexplained foreign flows’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
                   "type": 1,
                   "cast": [
-                    "en-starter:cast:financieel-facilitator",
+                    "en-starter:cast:facilitator",
                     "en-starter:cast:crimineel-netwerk"
                   ],
                   "attributes": [
@@ -2934,7 +2934,7 @@
                   "type": 1,
                   "cast": [
                     "en-starter:cast:ondernemer",
-                    "en-starter:cast:financieel-facilitator",
+                    "en-starter:cast:facilitator",
                     "en-starter:cast:crimineel-netwerk"
                   ],
                   "attributes": [
@@ -2949,7 +2949,7 @@
                   "type": 1,
                   "cast": [
                     "en-starter:cast:ondernemer",
-                    "en-starter:cast:financieel-facilitator",
+                    "en-starter:cast:facilitator",
                     "en-starter:cast:crimineel-netwerk"
                   ],
                   "attributes": [
@@ -2964,7 +2964,7 @@
                   "type": 1,
                   "cast": [
                     "en-starter:cast:ondernemer",
-                    "en-starter:cast:financieel-facilitator",
+                    "en-starter:cast:facilitator",
                     "en-starter:cast:crimineel-netwerk"
                   ],
                   "attributes": [
@@ -2998,7 +2998,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "en-starter:script:witwassen-legale-ondernemingen"
       },
       "icon": "builtin:money-laundering",
@@ -3081,7 +3081,7 @@
                   "type": 1,
                   "cast": [
                     "en-starter:cast:crimineel-netwerk",
-                    "en-starter:cast:afvalontdoener"
+                    "en-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "en-starter:attribute:chemische-stof"
@@ -3095,7 +3095,7 @@
                   "type": 1,
                   "cast": [
                     "en-starter:cast:crimineel-netwerk",
-                    "en-starter:cast:afvalontdoener"
+                    "en-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "en-starter:attribute:chemische-stof"
@@ -3109,7 +3109,7 @@
                   "type": 1,
                   "cast": [
                     "en-starter:cast:crimineel-netwerk",
-                    "en-starter:cast:afvalontdoener"
+                    "en-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "en-starter:attribute:chemische-stof"
@@ -3169,7 +3169,7 @@
                   "description": "Within ‘Collect waste’, data relating to “Residues are temporarily stored and prepared for illegal disposal” provide insight into the relationship between Illegal waste disposer and Facilitator. The partners involved — Environmental agency; Fire and rescue service; Municipality — assess the indicator ‘Non-matching packaging, discoloration, or damaged floor and vegetation’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
                   "type": 1,
                   "cast": [
-                    "en-starter:cast:afvalontdoener",
+                    "en-starter:cast:ontdoener",
                     "en-starter:cast:facilitator"
                   ],
                   "attributes": [
@@ -3183,7 +3183,7 @@
                   "description": "Supervisors assess whether stored waste streams and records logically align with business activities. This makes the relationship between Illegal waste handler and Facilitator visible within 'Collect waste'. The findings support limiting exposure and environmental damage and tracing waste streams, but are always assessed in context and do not individually constitute evidence of wrongdoing.",
                   "type": 1,
                   "cast": [
-                    "en-starter:cast:afvalontdoener",
+                    "en-starter:cast:ontdoener",
                     "en-starter:cast:facilitator"
                   ],
                   "attributes": [
@@ -3197,7 +3197,7 @@
                   "description": "Within ‘Collect waste’, data relating to “Check suspicious storage from environmental and fire safety oversight” provide insight into the relationship between Illegal waste disposer and Facilitator. The partners involved — Environmental agency; Fire and rescue service; Municipality — assess the indicator ‘Non-matching packaging, discoloration, or damaged floor and vegetation’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
                   "type": 1,
                   "cast": [
-                    "en-starter:cast:afvalontdoener",
+                    "en-starter:cast:ontdoener",
                     "en-starter:cast:facilitator"
                   ],
                   "attributes": [
@@ -3257,7 +3257,7 @@
                   "description": "Within ‘Suspect waste transportation’, data relating to “A transporter moves chemical waste without transparent origin or destination” provide insight into the relationship between Illegal waste disposer and Facilitator. The partners involved — Police; Environmental agency — assess the indicator ‘Cargo, transport documents, and business activity do not match’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
                   "type": 1,
                   "cast": [
-                    "en-starter:cast:afvalontdoener",
+                    "en-starter:cast:ontdoener",
                     "en-starter:cast:facilitator"
                   ],
                   "attributes": [
@@ -3272,7 +3272,7 @@
                   "description": "Authorized partners compare transport documents, involved parties, and observed movements for notable differences. This reveals the relationship between Illegal waste disposer and Facilitator within 'Suspect waste transport'. Findings support limiting exposure and environmental damage and tracing waste flows, but are always assessed in context and do not individually constitute evidence of wrongdoing.",
                   "type": 1,
                   "cast": [
-                    "en-starter:cast:afvalontdoener",
+                    "en-starter:cast:ontdoener",
                     "en-starter:cast:facilitator"
                   ],
                   "attributes": [
@@ -3287,7 +3287,7 @@
                   "description": "Within ‘Suspect waste transportation’, data relating to “Check transporter and waste documents risk-based and safely” provide insight into the relationship between Illegal waste disposer and Facilitator. The partners involved — Police; Environmental agency — assess the indicator ‘Cargo, transport documents, and business activity do not match’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
                   "type": 1,
                   "cast": [
-                    "en-starter:cast:afvalontdoener",
+                    "en-starter:cast:ontdoener",
                     "en-starter:cast:facilitator"
                   ],
                   "attributes": [
@@ -3349,7 +3349,7 @@
                   "description": "Within ‘Dumping or discharge’, data relating to “Waste is left behind or discharged, posing direct risk to people and the environment” provide insight into the role of Illegal waste disposer. The partners involved — Police; Fire and rescue service; Environmental agency — assess the indicator ‘Abandoned packaging, strange liquid, odor, or sudden vegetation damage’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
                   "type": 1,
                   "cast": [
-                    "en-starter:cast:afvalontdoener"
+                    "en-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "en-starter:attribute:chemische-stof"
@@ -3362,7 +3362,7 @@
                   "description": "Witnesses maintain distance, alert emergency services, and only record relevant observations without risk. This reveals the relationship between Illegal waste disposer within 'Dumping or discharge'. Findings support limiting exposure and environmental damage and tracing waste flows, but are always assessed in context and do not individually constitute evidence of wrongdoing.",
                   "type": 1,
                   "cast": [
-                    "en-starter:cast:afvalontdoener"
+                    "en-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "en-starter:attribute:chemische-stof"
@@ -3375,7 +3375,7 @@
                   "description": "Within ‘Dumping or discharge’, data relating to “Stay at a distance, remain above the scene where relevant, and contact emergency services; do not touch anything” provide insight into the role of Illegal waste disposer. The partners involved — Police; Fire and rescue service; Environmental agency — assess the indicator ‘Abandoned packaging, strange liquid, odor, or sudden vegetation damage’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
                   "type": 1,
                   "cast": [
-                    "en-starter:cast:afvalontdoener"
+                    "en-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "en-starter:attribute:chemische-stof"
@@ -3436,7 +3436,7 @@
                   "type": 1,
                   "cast": [
                     "en-starter:cast:werknemer",
-                    "en-starter:cast:afvalontdoener"
+                    "en-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "en-starter:attribute:beschermingsmiddel"
@@ -3450,7 +3450,7 @@
                   "type": 1,
                   "cast": [
                     "en-starter:cast:werknemer",
-                    "en-starter:cast:afvalontdoener"
+                    "en-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "en-starter:attribute:beschermingsmiddel"
@@ -3464,7 +3464,7 @@
                   "type": 1,
                   "cast": [
                     "en-starter:cast:werknemer",
-                    "en-starter:cast:afvalontdoener"
+                    "en-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "en-starter:attribute:beschermingsmiddel"
@@ -3525,7 +3525,7 @@
                   "description": "Within ‘Investigate and restore environmental damage’, data relating to “Partners investigate origin, remove waste professionally, and monitor soil or water damage” provide insight into the relationship between Illegal waste disposer and Criminal network. The partners involved — Police; Openbaar Ministerie; Environmental agency; Municipality — assess the indicator ‘Similarities in packaging, locations, vehicles, or business relationships’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
                   "type": 1,
                   "cast": [
-                    "en-starter:cast:afvalontdoener",
+                    "en-starter:cast:ontdoener",
                     "en-starter:cast:crimineel-netwerk"
                   ],
                   "attributes": [
@@ -3539,7 +3539,7 @@
                   "description": "Experts sample safely, secure the chain of evidence, and organize appropriate environmental restoration. Within 'Investigate and Restore Environmental Damage,' the relationship between Illegal Waste Disposer and Criminal Network becomes visible. Findings support limiting exposure and environmental damage and tracing waste streams, but are always assessed in context and do not individually constitute evidence of wrongdoing.",
                   "type": 1,
                   "cast": [
-                    "en-starter:cast:afvalontdoener",
+                    "en-starter:cast:ontdoener",
                     "en-starter:cast:crimineel-netwerk"
                   ],
                   "attributes": [
@@ -3553,7 +3553,7 @@
                   "description": "Within ‘Investigate and restore environmental damage’, data relating to “Align on detection, sampling, remediation, and cost estimation in advance” provide insight into the relationship between Illegal waste disposer and Criminal network. The partners involved — Police; Openbaar Ministerie; Environmental agency; Municipality — assess the indicator ‘Similarities in packaging, locations, vehicles, or business relationships’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
                   "type": 1,
                   "cast": [
-                    "en-starter:cast:afvalontdoener",
+                    "en-starter:cast:ontdoener",
                     "en-starter:cast:crimineel-netwerk"
                   ],
                   "attributes": [
@@ -3586,7 +3586,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "en-starter:script:illegale-dumping-chemisch-afval"
       },
       "icon": "builtin:illegal-dumping",
@@ -4167,7 +4167,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "en-starter:script:stroperij-illegale-wildhandel"
       },
       "icon": "builtin:poaching",
@@ -4774,7 +4774,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "en-starter:script:voertuigdiefstal-export"
       },
       "icon": "builtin:car-theft",
@@ -5446,7 +5446,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "en-starter:script:phishing-betaalfraude"
       },
       "tracks": [
@@ -5908,7 +5908,7 @@
                   "type": 1,
                   "cast": [
                     "en-starter:cast:malafide-aannemer",
-                    "en-starter:cast:afvalontdoener"
+                    "en-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "en-starter:attribute:administratie"
@@ -5922,7 +5922,7 @@
                   "type": 1,
                   "cast": [
                     "en-starter:cast:malafide-aannemer",
-                    "en-starter:cast:afvalontdoener"
+                    "en-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "en-starter:attribute:administratie"
@@ -5936,7 +5936,7 @@
                   "type": 1,
                   "cast": [
                     "en-starter:cast:malafide-aannemer",
-                    "en-starter:cast:afvalontdoener"
+                    "en-starter:cast:ontdoener"
                   ],
                   "attributes": [
                     "en-starter:attribute:administratie"
@@ -6059,7 +6059,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "en-starter:script:illegale-asbestverwijdering"
       },
       "icon": "builtin:asbestos-fibers",
@@ -6783,7 +6783,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "en-starter:script:asbestsaneringsketen"
       },
       "criminalThemeIds": [
@@ -7419,7 +7419,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "en-starter:script:bijtincidenten-honden"
       },
       "criminalThemeIds": [
@@ -7888,7 +7888,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "en-starter:script:co-vergisting"
       },
       "criminalThemeIds": [
@@ -8607,7 +8607,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "en-starter:script:complexe-zorgstructuren"
       },
       "criminalThemeIds": [
@@ -9243,7 +9243,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "en-starter:script:criminele-uitbuiting"
       },
       "criminalThemeIds": [
@@ -9385,7 +9385,7 @@
                   "description": "Within ‘Offer transportation service’, data relating to “Store offering and communication within the platform” provide insight into the relationship between Fraudulent transporter and Shipper. The partners involved — Digital freight platform; Shipper — assess the indicator ‘Communication shifts outside the platform or deviates from known business and market patterns’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
                   "type": 1,
                   "cast": [
-                    "en-starter:cast:frauduleuze-vervoerder",
+                    "en-starter:cast:transporteur",
                     "en-starter:cast:verlader"
                   ]
                 },
@@ -9395,7 +9395,7 @@
                   "description": "Within ‘Offer transportation service’, data relating to “Compare contact person, domain, and business data internally” provide insight into the relationship between Fraudulent transporter and Shipper. The partners involved — Digital freight platform; Shipper — assess the indicator ‘Communication shifts outside the platform or deviates from known business and market patterns’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
                   "type": 1,
                   "cast": [
-                    "en-starter:cast:frauduleuze-vervoerder",
+                    "en-starter:cast:transporteur",
                     "en-starter:cast:verlader"
                   ]
                 },
@@ -9405,7 +9405,7 @@
                   "description": "Within ‘Offer transportation service’, data relating to “Assess unusual price, time pressure, or rapid acceptance” provide insight into the relationship between Fraudulent transporter and Shipper. The partners involved — Digital freight platform; Shipper — assess the indicator ‘Communication shifts outside the platform or deviates from known business and market patterns’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
                   "type": 1,
                   "cast": [
-                    "en-starter:cast:frauduleuze-vervoerder",
+                    "en-starter:cast:transporteur",
                     "en-starter:cast:verlader"
                   ]
                 },
@@ -9415,7 +9415,7 @@
                   "description": "Within ‘Offer transportation service’, data relating to “Escalate deviations prior to service delivery” provide insight into the relationship between Fraudulent transporter and Shipper. The partners involved — Digital freight platform; Shipper — assess the indicator ‘Communication shifts outside the platform or deviates from known business and market patterns’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
                   "type": 1,
                   "cast": [
-                    "en-starter:cast:frauduleuze-vervoerder",
+                    "en-starter:cast:transporteur",
                     "en-starter:cast:verlader"
                   ]
                 }
@@ -9630,7 +9630,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "en-starter:script:fake-carriers"
       },
       "criminalThemeIds": [
@@ -10376,7 +10376,7 @@
                   "type": 3,
                   "cast": [
                     "en-starter:cast:ondernemer",
-                    "en-starter:cast:financieel-facilitator"
+                    "en-starter:cast:facilitator"
                   ],
                   "attributes": [
                     "en-starter:attribute:contant-geld",
@@ -10459,7 +10459,7 @@
                   "type": 3,
                   "cast": [
                     "en-starter:cast:coordinator",
-                    "en-starter:cast:financieel-facilitator"
+                    "en-starter:cast:facilitator"
                   ],
                   "attributes": [
                     "en-starter:attribute:contant-geld",
@@ -10473,7 +10473,7 @@
                   "description": "Within ‘Proceeds and follow-up’, data relating to “Process through businesses or accounts” provide insight into the relationship between Financial facilitator and Entrepreneur. The partners involved — Police; Openbaar Ministerie; Pipeline Operator; Environmental agency — assess the indicator ‘Financial flows without economic explanation’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
                   "type": 3,
                   "cast": [
-                    "en-starter:cast:financieel-facilitator",
+                    "en-starter:cast:facilitator",
                     "en-starter:cast:ondernemer"
                   ],
                   "attributes": [
@@ -10540,7 +10540,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.8",
+        "bundleVersion": "1.0.9",
         "scriptId": "en-starter:script:pijplijndiefstal-olieproducten"
       },
       "icon": "builtin:oil-pipeline-tap",
@@ -10570,6 +10570,9 @@
       "description": "Enables activities by providing resources or support.",
       "parents": [
         "en-starter:cast:category:4"
+      ],
+      "synonyms": [
+        "Financial facilitator"
       ]
     },
     {
@@ -10615,14 +10618,6 @@
     {
       "id": "en-starter:cast:ondernemer",
       "label": "Entrepreneur"
-    },
-    {
-      "id": "en-starter:cast:financieel-facilitator",
-      "label": "Financial facilitator"
-    },
-    {
-      "id": "en-starter:cast:afvalontdoener",
-      "label": "Illegal waste disposer"
     },
     {
       "id": "en-starter:cast:stroper",
@@ -10682,6 +10677,9 @@
       "description": "Transports goods or people. Organises or regularly provides transport.",
       "parents": [
         "en-starter:cast:category:1"
+      ],
+      "synonyms": [
+        "Fraudulent transporter"
       ]
     },
     {
@@ -10722,10 +10720,14 @@
     },
     {
       "id": "en-starter:cast:ontdoener",
-      "label": "Disposer",
+      "label": "Seller / disposer",
       "description": "Disposes of goods, materials or waste, whether by sale, transfer or dumping.",
       "parents": [
         "en-starter:cast:category:5"
+      ],
+      "synonyms": [
+        "Illegal waste disposer",
+        "Disposer"
       ]
     },
     {
@@ -10799,10 +10801,6 @@
     {
       "id": "en-starter:cast:potentieel-slachtoffer",
       "label": "Potential victim"
-    },
-    {
-      "id": "en-starter:cast:frauduleuze-vervoerder",
-      "label": "Fraudulent transporter"
     },
     {
       "id": "en-starter:cast:verlader",

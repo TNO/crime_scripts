@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "bundleId": "pax-nl-starter",
-  "bundleVersion": "1.0.8",
+  "bundleVersion": "1.0.9",
   "style": "Monochroom zwart, solid-fill, eenvoudige vormen rond een 100×100-viewBox; zonder tekst.",
   "requirements": [
     {

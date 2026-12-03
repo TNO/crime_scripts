@@ -118,6 +118,31 @@ test('starter themes are consistent across languages and cover the script subjec
   assert.ok(nl.crimeScripts.every(({ criminalThemeIds }) => criminalThemeIds.length > 0));
 });
 
+test('starter roles retain aliases and replace references consistently in both languages', () => {
+  for (const locale of ['nl', 'en'] as const) {
+    const fixture = validateStarterBundle(JSON.parse(readFileSync(`public/starter-bundles/${locale}.json`, 'utf8')));
+    const aliases = locale === 'nl'
+      ? ['Financieel facilitator', 'Illegale afvalontdoener', 'Frauduleuze vervoerder']
+      : ['Financial facilitator', 'Illegal waste disposer', 'Fraudulent transporter'];
+    const replacements = [
+      ['financieel-facilitator', 'facilitator'],
+      ['afvalontdoener', 'ontdoener'],
+      ['frauduleuze-vervoerder', 'transporteur'],
+    ];
+    const activities = fixture.crimeScripts.flatMap((script) =>
+      script.stages.flatMap((stage) => stage.variants.flatMap((variant) => variant.activities))
+    );
+    replacements.forEach(([oldId, newId], index) => {
+      const oldRole = `${locale}-starter:cast:${oldId}`;
+      const newRole = `${locale}-starter:cast:${newId}`;
+      assert.equal(fixture.cast.some(({ id }) => id === oldRole), false);
+      assert.ok(fixture.cast.find(({ id }) => id === newRole)?.synonyms?.includes(aliases[index]));
+      assert.ok(activities.some(({ cast }) => cast?.includes(newRole)));
+      assert.ok(activities.every(({ cast }) => !cast?.includes(oldRole)));
+    });
+  }
+});
+
 test('starter bundle URL respects the deployed application base path', () => {
   assert.equal(
     resolveStarterBundleUrl('https://example.test/crime_scripts/'),
@@ -177,13 +202,13 @@ test('the Dutch starter fixture contains all researched topics', () => {
   assert.equal(fixture.products.find(({ id }) => id === 'nl-starter:product:asbesthoudend-materiaal')?.label, 'Asbest');
   assert.deepEqual(fixture.starterBundle, {
     id: 'pax-nl-starter',
-    version: '1.0.8',
+    version: '1.0.9',
     locale: 'nl',
     title: 'Nederlandse starterbibliotheek',
     publishedAt: '2026-12-03',
     license: 'CC BY 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    attribution: 'Nederlandse starterbibliotheek voor Crime Scripts, PAX/TNO, versie 1.0.8 (2026), met AI-ondersteuning',
+    attribution: 'Nederlandse starterbibliotheek voor Crime Scripts, PAX/TNO, versie 1.0.9 (2026), met AI-ondersteuning',
     disclaimer: 'AI-gegenereerd en onbeoordeeld; controleer de inhoud vóór gebruik. Geen juridisch advies.',
   });
   assert.deepEqual(fixture.crimeScripts.map(({ id }) => id), expectedDutchStarterIds);
@@ -249,13 +274,13 @@ test('the English starter fixture mirrors the complete Dutch starter library', (
 
   assert.deepEqual(fixture.starterBundle, {
     id: 'pax-en-starter',
-    version: '1.0.8',
+    version: '1.0.9',
     locale: 'en',
     title: 'English starter library',
     publishedAt: '2026-12-03',
     license: 'CC BY 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    attribution: 'English starter library for Crime Scripts, PAX/TNO, version 1.0.8 (2026), with AI assistance',
+    attribution: 'English starter library for Crime Scripts, PAX/TNO, version 1.0.9 (2026), with AI assistance',
     disclaimer: 'AI-generated and unreviewed; verify the content before use. Not legal advice.',
   });
   assert.equal(fixture.crimeScripts.length, expectedDutchStarterIds.length);
