@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "bundleId": "pax-en-starter",
-  "bundleVersion": "1.0.9",
+  "bundleVersion": "1.0.10",
   "style": "Monochrome black, solid fill, simple shapes within a 100×100 viewBox; no text.",
   "requirements": [
     {
@@ -123,14 +123,6 @@
         "en-starter:script:criminele-uitbuiting"
       ],
       "iconKey": "builtin:human-trafficking"
-    },
-    {
-      "id": "en-starter:icon:script-fake-carriers",
-      "description": "Single freight-truck icon for fake carriers.",
-      "appliesTo": [
-        "en-starter:script:fake-carriers"
-      ],
-      "iconKey": "builtin:freight-truck"
     },
     {
       "id": "en-starter:icon:script-pijplijndiefstal-olieproducten",

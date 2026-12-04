@@ -174,7 +174,6 @@ const expectedDutchStarterIds = [
   'nl-starter:script:co-vergisting',
   'nl-starter:script:complexe-zorgstructuren',
   'nl-starter:script:criminele-uitbuiting',
-  'nl-starter:script:fake-carriers',
   'nl-starter:script:pijplijndiefstal-olieproducten',
 ];
 const expectedDutchStarterLabels = [
@@ -193,22 +192,37 @@ const expectedDutchStarterLabels = [
   'Co-vergisting en afvalstromen',
   'Complexe juridische structuren in de zorg',
   'Criminele uitbuiting',
-  'Fake carriers op digitale vrachtmarktplaatsen',
   'Diefstal van geraffineerde olieproducten via illegale pijplijnaftapping',
 ];
+
+test('fake carriers are not included in the public starter bundles', () => {
+  for (const locale of ['nl', 'en'] as const) {
+    const fixture = validateStarterBundle(
+      JSON.parse(readFileSync(`public/starter-bundles/${locale}.json`, 'utf8'))
+    );
+    const manifest = JSON.parse(
+      readFileSync(`public/starter-bundles/icon-requirements.${locale}.json`, 'utf8')
+    ) as { requirements: Array<{ appliesTo: string[] }> };
+    assert.equal(fixture.crimeScripts.some(({ id }) => id.endsWith(':fake-carriers')), false);
+    assert.equal(
+      manifest.requirements.some(({ appliesTo }) => appliesTo.some((id) => id.endsWith(':fake-carriers'))),
+      false
+    );
+  }
+});
 
 test('the Dutch starter fixture contains all researched topics', () => {
   const fixture = validateStarterBundle(JSON.parse(readFileSync('public/starter-bundles/nl.json', 'utf8')));
   assert.equal(fixture.products.find(({ id }) => id === 'nl-starter:product:asbesthoudend-materiaal')?.label, 'Asbest');
   assert.deepEqual(fixture.starterBundle, {
     id: 'pax-nl-starter',
-    version: '1.0.9',
+    version: '1.0.10',
     locale: 'nl',
     title: 'Nederlandse starterbibliotheek',
-    publishedAt: '2026-12-03',
+    publishedAt: '2026-12-04',
     license: 'CC BY 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    attribution: 'Nederlandse starterbibliotheek voor Crime Scripts, PAX/TNO, versie 1.0.9 (2026), met AI-ondersteuning',
+    attribution: 'Nederlandse starterbibliotheek voor Crime Scripts, PAX/TNO, versie 1.0.10 (2026), met AI-ondersteuning',
     disclaimer: 'AI-gegenereerd en onbeoordeeld; controleer de inhoud vóór gebruik. Geen juridisch advies.',
   });
   assert.deepEqual(fixture.crimeScripts.map(({ id }) => id), expectedDutchStarterIds);
@@ -274,13 +288,13 @@ test('the English starter fixture mirrors the complete Dutch starter library', (
 
   assert.deepEqual(fixture.starterBundle, {
     id: 'pax-en-starter',
-    version: '1.0.9',
+    version: '1.0.10',
     locale: 'en',
     title: 'English starter library',
-    publishedAt: '2026-12-03',
+    publishedAt: '2026-12-04',
     license: 'CC BY 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    attribution: 'English starter library for Crime Scripts, PAX/TNO, version 1.0.9 (2026), with AI assistance',
+    attribution: 'English starter library for Crime Scripts, PAX/TNO, version 1.0.10 (2026), with AI assistance',
     disclaimer: 'AI-generated and unreviewed; verify the content before use. Not legal advice.',
   });
   assert.equal(fixture.crimeScripts.length, expectedDutchStarterIds.length);
@@ -292,7 +306,6 @@ test('the English starter fixture mirrors the complete Dutch starter library', (
       'Cocaine import through seaports',
       'Complex legal structures in healthcare',
       'Criminal exploitation',
-      'Fake carriers on digital freight marketplaces',
       'Human trafficking for sexual exploitation',
       'Illegal asbestos removal',
       'Illegal dumping of chemical waste',
@@ -723,7 +736,7 @@ test('complete public import preserves a conflicting local edit and adds all mis
 
   const imported = importStarterBundle(current, starter);
 
-  assert.equal(imported.crimeScripts.length, 17);
+  assert.equal(imported.crimeScripts.length, 16);
   assert.equal(imported.crimeScripts.find(({ id }) => id === localScript.id)?.label, 'Lokale wijziging');
 });
 

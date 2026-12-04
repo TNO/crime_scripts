@@ -98,7 +98,6 @@ test('supplied icons are selectable and public starter scripts show one appropri
     ['bijtincidenten-honden', 'builtin:dangerous-dog'],
     ['co-vergisting', 'builtin:biogas-digester'],
     ['complexe-zorgstructuren', 'builtin:company-registry-document'],
-    ['fake-carriers', 'builtin:freight-truck'],
   ]);
   for (const lang of ['nl', 'en']) {
     const bundle = readJson<DataModel>(`starter-bundles/${lang}.json`);
