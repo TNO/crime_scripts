@@ -31,6 +31,31 @@ In the taxonomy editor, administrators can merge two items of the same type: the
 
 Legacy JSON models with a top-level `acts` collection and schema-version-2 models are migrated when loaded. Scene, variant, and track IDs are preserved, while a reused legacy act is copied into each owning script so later edits cannot affect another script. Newly saved and exported models use `schemaVersion: 3`.
 
+Before a load-time migration or repair replaces data, PAX validates the result and stores a versioned
+backup in the same browser and origin. Each backup keeps the original model, preview, and imported
+source where applicable. If backup storage is unavailable or full, the replacement is stopped.
+Backups can contain restricted content and grow with each migration; they are deleted by **Reset all
+local app data**, so export anything needed before resetting or clearing browser storage.
+
+To recover a backup when the app cannot start, open the browser developer console on the same PAX
+origin and run the following. It downloads the most recent prior model as a JSON file; import it
+through PAX after resolving the problem. For the source, replace `.model` with
+`[backup.entries.at(-1).sourceLocation]`; for the preview use `.preview`. If that value is null,
+choose an earlier entry from `entries` instead.
+Store the downloaded file securely.
+
+```js
+const backup = JSON.parse(localStorage.getItem('CSS_MODEL_MIGRATION_BACKUP_V1'));
+const data = backup.entries.at(-1).model;
+if (!data) throw new Error('No model in this backup entry');
+const url = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+const link = document.createElement('a');
+link.href = url;
+link.download = 'pax-migration-backup.json';
+link.click();
+setTimeout(() => URL.revokeObjectURL(url), 1000);
+```
+
 References receive an ID as soon as they are added. On loading an older workspace or JSON
 file, empty reference drafts are removed and references with content but no ID receive one.
 Recovery preserves source content, reports the changes, and saves the repaired workspace.

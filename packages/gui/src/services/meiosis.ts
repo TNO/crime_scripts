@@ -11,8 +11,6 @@ import {
   importStarterBundle,
   mergeDataModels,
   normalizeDataModel,
-  normalizeUploadedDataModel,
-  repairDanglingTaxonomyReferences,
   resolveStarterBundleUrl,
   validateStarterBundle,
   Pages,
@@ -26,6 +24,7 @@ import { flexSearchLookupUpdater } from './flex-search';
 import type { User, UserRole } from './login-service';
 import { ONBOARDING_CHOICE_KEY } from './workspace-source';
 import { createLocalModelStorage } from './local-model-storage';
+import { prepareLoadedModel } from './prepare-loaded-model';
 
 // const settingsSvc = restServiceFactory<Settings>('settings');
 const modelStorage = createLocalModelStorage(localStorage);
@@ -258,10 +257,11 @@ export const loadData = async (uploadedData?: string | null) => {
   let danglingReferenceRepairs = { references: 0, items: 0 };
   let labelRepairs: Array<{ id: ID; path: string }> = [];
   let literatureRepairs = { removed: 0, identified: 0 };
+  const storedModelExists = Boolean(modelStorage.readModel());
+  const onboardingChoiceExists = Boolean(localStorage.getItem(ONBOARDING_CHOICE_KEY));
   try {
-    const normalized = normalizeUploadedDataModel(ds ? JSON.parse(ds) : { crimeScripts: [] });
-    const repaired = repairDanglingTaxonomyReferences(normalized.model);
-    model = repaired.model;
+    const normalized = prepareLoadedModel(ds || '{"crimeScripts":[]}');
+    model = normalized.model;
     labelRepairs = normalized.labelRepairs;
     literatureRepairs = {
       removed: normalized.literatureRepairs.filter(({ kind }) => kind === 'removed').length,
@@ -272,9 +272,10 @@ export const loadData = async (uploadedData?: string | null) => {
       removed: normalized.repairs.filter(({ kind }) => kind === 'removed').length,
     };
     danglingReferenceRepairs = {
-      references: repaired.removedReferences.length,
-      items: repaired.missingItems.length,
+      references: normalized.removedReferences.length,
+      items: normalized.missingItems.length,
     };
+    if (ds || storedModelExists) modelStorage.writeMigratedModel(model, ds || '{"crimeScripts":[]}');
   } catch (error) {
     snackbar({
       message: `Error loading crime-script model: ${error instanceof Error ? error.message : String(error)}`,
@@ -282,17 +283,12 @@ export const loadData = async (uploadedData?: string | null) => {
     });
     throw error;
   }
-  const storedModelExists = Boolean(modelStorage.readModel());
-  const onboardingChoiceExists = Boolean(localStorage.getItem(ONBOARDING_CHOICE_KEY));
   if (uploadedData) {
     localStorage.setItem(ONBOARDING_CHOICE_KEY, 'imported');
   } else if (ds && !storedModelExists && !onboardingChoiceExists) {
     localStorage.setItem(ONBOARDING_CHOICE_KEY, 'imported');
   } else if (storedModelExists && !onboardingChoiceExists) {
     localStorage.setItem(ONBOARDING_CHOICE_KEY, 'existing');
-  }
-  if (ds || storedModelExists) {
-    modelStorage.writeModel(JSON.stringify(model), model.previewMode);
   }
   const loadWarnings: Array<() => string> = [];
   if (literatureRepairs.removed + literatureRepairs.identified > 0) {
