@@ -4,13 +4,13 @@
   "lastUpdate": 1796342400000,
   "starterBundle": {
     "id": "pax-en-starter",
-    "version": "1.0.10",
+    "version": "1.0.11",
     "locale": "en",
     "title": "English starter library",
     "publishedAt": "2026-12-04",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "attribution": "English starter library for Crime Scripts, PAX/TNO, version 1.0.10 (2026), with AI assistance",
+    "attribution": "English starter library for Crime Scripts, PAX/TNO, version 1.0.11 (2026), with AI assistance",
     "disclaimer": "AI-generated and unreviewed; verify the content before use. Not legal advice."
   },
   "crimeScripts": [
@@ -595,7 +595,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "en-starter:script:cocaine-import-havens"
       },
       "icon": "builtin:shipping-container",
@@ -1187,7 +1187,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "en-starter:script:synthetische-drugsproductie"
       },
       "icon": "builtin:chemical-lab",
@@ -1790,7 +1790,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "en-starter:script:arbeidsuitbuiting"
       },
       "icon": "builtin:labour-exploitation",
@@ -2399,7 +2399,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "en-starter:script:mensenhandel-seksuele-uitbuiting"
       },
       "icon": "builtin:human-trafficking",
@@ -2998,7 +2998,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "en-starter:script:witwassen-legale-ondernemingen"
       },
       "icon": "builtin:money-laundering",
@@ -3586,7 +3586,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "en-starter:script:illegale-dumping-chemisch-afval"
       },
       "icon": "builtin:illegal-dumping",
@@ -4167,7 +4167,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "en-starter:script:stroperij-illegale-wildhandel"
       },
       "icon": "builtin:poaching",
@@ -4774,7 +4774,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "en-starter:script:voertuigdiefstal-export"
       },
       "icon": "builtin:car-theft",
@@ -5446,7 +5446,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "en-starter:script:phishing-betaalfraude"
       },
       "tracks": [
@@ -6059,7 +6059,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "en-starter:script:illegale-asbestverwijdering"
       },
       "icon": "builtin:asbestos-fibers",
@@ -6783,7 +6783,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "en-starter:script:asbestsaneringsketen"
       },
       "criminalThemeIds": [
@@ -7419,7 +7419,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "en-starter:script:bijtincidenten-honden"
       },
       "criminalThemeIds": [
@@ -7888,7 +7888,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "en-starter:script:co-vergisting"
       },
       "criminalThemeIds": [
@@ -8607,7 +8607,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "en-starter:script:complexe-zorgstructuren"
       },
       "criminalThemeIds": [
@@ -9243,11 +9243,399 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "en-starter:script:criminele-uitbuiting"
       },
       "criminalThemeIds": [
         "criminal-theme:human-trafficking-exploitation"
+      ]
+    },
+    {
+      "id": "en-starter:script:fake-carriers",
+      "label": "Fake carriers on digital freight marketplaces",
+      "description": "Public chain analysis of fraudulent transporters misusing digital freight marketplaces, focused on verification, transfer, and rapid response.",
+      "icon": "builtin:freight-truck",
+      "icons": [
+        "builtin:freight-truck"
+      ],
+      "classification": "public",
+      "scriptFamilyId": "en-starter:script:fake-carriers",
+      "owner": "PAX starter library",
+      "updated": 1790899200000,
+      "reviewer": [],
+      "status": 1,
+      "literature": [
+        {
+          "id": "en-starter:source:fake-carriers-ccv-fake-carriers",
+          "label": "Barrièremodel Fake carriers op digitale vrachtmarktplaatsen",
+          "authors": "Centrum voor Criminaliteitspreventie en Veiligheid",
+          "url": "https://barrieremodellen.nl/model/view/fake-carriers-op-digitale-vrachtmarktplaatsen",
+          "type": 3,
+          "description": "Public CCV barrier model covering preparation, service offering, pickup, transportation, and storage of goods by fraudulent transporters.",
+          "usedFor": "Support for process phase identification, platform- and document-related risks, signals during transfer, and preventive checks."
+        },
+        {
+          "id": "en-starter:source:fake-carriers-ccv-samenvatting-fake-carriers",
+          "label": "Barrièremodel Fake carriers",
+          "authors": "Centrum voor Criminaliteitspreventie en Veiligheid",
+          "url": "https://hetccv.nl/app/uploads/2025/08/CCV250804_DEF-BM-Fake-carriers.pdf",
+          "type": 3,
+          "description": "Public clickable PDF elaboration of the CCV model with process steps, signals, and barriers for digital freight marketplaces and logistics parties.",
+          "usedFor": "Control of process sequence, roles, verification moments, and interventions in suspected cargo fraud."
+        }
+      ],
+      "stages": [
+        {
+          "id": "en-starter:script:fake-carriers:scene:voorbereiden",
+          "label": "Prepare identity and access",
+          "description": "A party builds a credible digital and administrative profile so it can appear to operate as a carrier.",
+          "selectedVariantId": "en-starter:script:fake-carriers:scene:voorbereiden:variant:published",
+          "variants": [
+            {
+              "id": "en-starter:script:fake-carriers:scene:voorbereiden:variant:published",
+              "label": "Reconstruct changes in ownership, management, and communication",
+              "description": "Source-based analysis of preparing identity and access, with attention to transfer, registration, and proportional intervention.",
+              "activities": [
+                {
+                  "id": "en-starter:script:fake-carriers:scene:voorbereiden:variant:published:activity:1",
+                  "label": "Link business identity, account, and contact information",
+                  "description": "Within ‘Prepare identity and access’, data relating to “Link business identity, account, and contact information” provide insight into the relationship between Fraudster and Facilitator. The partners involved — Digital freight platform; Police — assess the indicator ‘New contact information, abnormal access, or changed documents coincide with other platform behavior’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
+                  "type": 1,
+                  "cast": [
+                    "en-starter:cast:fraudeur",
+                    "en-starter:cast:facilitator"
+                  ]
+                },
+                {
+                  "id": "en-starter:script:fake-carriers:scene:voorbereiden:variant:published:activity:2",
+                  "label": "Reconstruct changes in ownership, management, and communication",
+                  "description": "Within ‘Prepare identity and access’, data relating to “Reconstruct changes in ownership, management, and communication” provide insight into the relationship between Fraudster and Facilitator. The partners involved — Digital freight platform; Police — assess the indicator ‘New contact information, abnormal access, or changed documents coincide with other platform behavior’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
+                  "type": 1,
+                  "cast": [
+                    "en-starter:cast:fraudeur",
+                    "en-starter:cast:facilitator"
+                  ]
+                },
+                {
+                  "id": "en-starter:script:fake-carriers:scene:voorbereiden:variant:published:activity:3",
+                  "label": "Verify documents and insurance data against source registers",
+                  "description": "Within ‘Prepare identity and access’, data relating to “Verify documents and insurance data against source registers” provide insight into the relationship between Fraudster and Facilitator. The partners involved — Digital freight platform; Police — assess the indicator ‘New contact information, abnormal access, or changed documents coincide with other platform behavior’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
+                  "type": 1,
+                  "cast": [
+                    "en-starter:cast:fraudeur",
+                    "en-starter:cast:facilitator"
+                  ]
+                },
+                {
+                  "id": "en-starter:script:fake-carriers:scene:voorbereiden:variant:published:activity:4",
+                  "label": "Combine abnormal account usage and previous reports",
+                  "description": "Within ‘Prepare identity and access’, data relating to “Combine abnormal account usage and previous reports” provide insight into the relationship between Fraudster and Facilitator. The partners involved — Digital freight platform; Police — assess the indicator ‘New contact information, abnormal access, or changed documents coincide with other platform behavior’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
+                  "type": 1,
+                  "cast": [
+                    "en-starter:cast:fraudeur",
+                    "en-starter:cast:facilitator"
+                  ]
+                }
+              ],
+              "conditions": [
+                {
+                  "id": "en-starter:script:fake-carriers:scene:voorbereiden:variant:published:condition:1",
+                  "label": "Digital marketplaces and business parties can reliably verify identity and authority.",
+                  "description": "Assess this condition in conjunction with the other process information and also identify exonerating indicators.",
+                  "type": "Prerequisite"
+                }
+              ],
+              "opportunities": [],
+              "indicators": [
+                {
+                  "id": "en-starter:script:fake-carriers:scene:voorbereiden:variant:published:indicator:1",
+                  "label": "New contact information, abnormal access, or changed documents coincide with other platform behavior.",
+                  "description": "This is a context-dependent signal from the public source base; one signal is never standalone evidence."
+                }
+              ],
+              "measures": [
+                {
+                  "id": "en-starter:script:fake-carriers:scene:voorbereiden:variant:published:measure:1",
+                  "label": "Conduct repeated identity and document checks during relevant account or business changes.",
+                  "description": "Assign a competent owner, document follow-up, and evaluate proportionality and side effects.",
+                  "cat": "0_0",
+                  "partners": [
+                    "en-starter:partner:digitaal-vrachtplatform",
+                    "en-starter:partner:politie"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-starter:script:fake-carriers:scene:diensten-aanbieden",
+          "label": "Offer transportation service",
+          "description": "Contact about an assignment develops on a freight platform, where client and carrier should assess each other's authority and identity.",
+          "selectedVariantId": "en-starter:script:fake-carriers:scene:diensten-aanbieden:variant:published",
+          "variants": [
+            {
+              "id": "en-starter:script:fake-carriers:scene:diensten-aanbieden:variant:published",
+              "label": "Compare contact person, domain, and business data internally",
+              "description": "Source-based analysis of transport service offering, with attention to handover, registration, and proportional intervention.",
+              "activities": [
+                {
+                  "id": "en-starter:script:fake-carriers:scene:diensten-aanbieden:variant:published:activity:1",
+                  "label": "Store offering and communication within the platform",
+                  "description": "Within ‘Offer transportation service’, data relating to “Store offering and communication within the platform” provide insight into the relationship between Fraudulent transporter and Shipper. The partners involved — Digital freight platform; Shipper — assess the indicator ‘Communication shifts outside the platform or deviates from known business and market patterns’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
+                  "type": 1,
+                  "cast": [
+                    "en-starter:cast:transporteur",
+                    "en-starter:cast:verlader"
+                  ]
+                },
+                {
+                  "id": "en-starter:script:fake-carriers:scene:diensten-aanbieden:variant:published:activity:2",
+                  "label": "Compare contact person, domain, and business data internally",
+                  "description": "Within ‘Offer transportation service’, data relating to “Compare contact person, domain, and business data internally” provide insight into the relationship between Fraudulent transporter and Shipper. The partners involved — Digital freight platform; Shipper — assess the indicator ‘Communication shifts outside the platform or deviates from known business and market patterns’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
+                  "type": 1,
+                  "cast": [
+                    "en-starter:cast:transporteur",
+                    "en-starter:cast:verlader"
+                  ]
+                },
+                {
+                  "id": "en-starter:script:fake-carriers:scene:diensten-aanbieden:variant:published:activity:3",
+                  "label": "Assess unusual price, time pressure, or rapid acceptance",
+                  "description": "Within ‘Offer transportation service’, data relating to “Assess unusual price, time pressure, or rapid acceptance” provide insight into the relationship between Fraudulent transporter and Shipper. The partners involved — Digital freight platform; Shipper — assess the indicator ‘Communication shifts outside the platform or deviates from known business and market patterns’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
+                  "type": 1,
+                  "cast": [
+                    "en-starter:cast:transporteur",
+                    "en-starter:cast:verlader"
+                  ]
+                },
+                {
+                  "id": "en-starter:script:fake-carriers:scene:diensten-aanbieden:variant:published:activity:4",
+                  "label": "Escalate deviations prior to service delivery",
+                  "description": "Within ‘Offer transportation service’, data relating to “Escalate deviations prior to service delivery” provide insight into the relationship between Fraudulent transporter and Shipper. The partners involved — Digital freight platform; Shipper — assess the indicator ‘Communication shifts outside the platform or deviates from known business and market patterns’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
+                  "type": 1,
+                  "cast": [
+                    "en-starter:cast:transporteur",
+                    "en-starter:cast:verlader"
+                  ]
+                }
+              ],
+              "conditions": [
+                {
+                  "id": "en-starter:script:fake-carriers:scene:diensten-aanbieden:variant:published:condition:1",
+                  "label": "The shipper has time, data, and a fixed procedure to verify the carrier.",
+                  "description": "Assess this condition in conjunction with the other process information and also identify exonerating indicators.",
+                  "type": "Prerequisite"
+                }
+              ],
+              "opportunities": [],
+              "indicators": [
+                {
+                  "id": "en-starter:script:fake-carriers:scene:diensten-aanbieden:variant:published:indicator:1",
+                  "label": "Communication shifts outside the platform or deviates from known business and market patterns.",
+                  "description": "This is a context-dependent signal from the public source base; one signal is never standalone evidence."
+                }
+              ],
+              "measures": [
+                {
+                  "id": "en-starter:script:fake-carriers:scene:diensten-aanbieden:variant:published:measure:1",
+                  "label": "Use dual verification and an independent callback procedure prior to final service delivery.",
+                  "description": "Assign a competent owner, document follow-up, and evaluate proportionality and side effects.",
+                  "cat": "0_0",
+                  "partners": [
+                    "en-starter:partner:digitaal-vrachtplatform",
+                    "en-starter:partner:verlader"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-starter:script:fake-carriers:scene:goederen-ophalen",
+          "label": "Pick up goods at the shipper's location",
+          "description": "At the loading site, identity, assignment details, vehicle, and handover are checked before the cargo is released.",
+          "selectedVariantId": "en-starter:script:fake-carriers:scene:goederen-ophalen:variant:published",
+          "variants": [
+            {
+              "id": "en-starter:script:fake-carriers:scene:goederen-ophalen:variant:published",
+              "label": "Confirm pickup order and any changes",
+              "description": "Source-based analysis of picking up goods at the shipper's location, with attention to handover, registration, and proportional intervention.",
+              "activities": [
+                {
+                  "id": "en-starter:script:fake-carriers:scene:goederen-ophalen:variant:published:activity:1",
+                  "label": "Verify driver, vehicle, and carrier collectively",
+                  "description": "Within ‘Pick up goods at the shipper's location’, data relating to “Verify driver, vehicle, and carrier collectively” provide insight into the relationship between Driver and Shipper. The partners involved — Shipper; Police — assess the indicator ‘Driver, license plate, documents, or instructions deviate and cannot be immediately confirmed’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
+                  "type": 1,
+                  "cast": [
+                    "en-starter:cast:chauffeur",
+                    "en-starter:cast:verlader"
+                  ]
+                },
+                {
+                  "id": "en-starter:script:fake-carriers:scene:goederen-ophalen:variant:published:activity:2",
+                  "label": "Confirm pickup order and any changes",
+                  "description": "Within ‘Pick up goods at the shipper's location’, data relating to “Confirm pickup order and any changes” provide insight into the relationship between Driver and Shipper. The partners involved — Shipper; Police — assess the indicator ‘Driver, license plate, documents, or instructions deviate and cannot be immediately confirmed’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
+                  "type": 1,
+                  "cast": [
+                    "en-starter:cast:chauffeur",
+                    "en-starter:cast:verlader"
+                  ]
+                },
+                {
+                  "id": "en-starter:script:fake-carriers:scene:goederen-ophalen:variant:published:activity:3",
+                  "label": "Investigate identity and vehicle deviations prior to release",
+                  "description": "Within ‘Pick up goods at the shipper's location’, data relating to “Investigate identity and vehicle deviations prior to release” provide insight into the relationship between Driver and Shipper. The partners involved — Shipper; Police — assess the indicator ‘Driver, license plate, documents, or instructions deviate and cannot be immediately confirmed’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
+                  "type": 1,
+                  "cast": [
+                    "en-starter:cast:chauffeur",
+                    "en-starter:cast:verlader"
+                  ]
+                },
+                {
+                  "id": "en-starter:script:fake-carriers:scene:goederen-ophalen:variant:published:activity:4",
+                  "label": "Legally record time, images, and handover documents",
+                  "description": "Within ‘Pick up goods at the shipper's location’, data relating to “Legally record time, images, and handover documents” provide insight into the relationship between Driver and Shipper. The partners involved — Shipper; Police — assess the indicator ‘Driver, license plate, documents, or instructions deviate and cannot be immediately confirmed’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
+                  "type": 1,
+                  "cast": [
+                    "en-starter:cast:chauffeur",
+                    "en-starter:cast:verlader"
+                  ]
+                }
+              ],
+              "conditions": [
+                {
+                  "id": "en-starter:script:fake-carriers:scene:goederen-ophalen:variant:published:condition:1",
+                  "label": "The counter can link the actual driver and vehicle to the verified order.",
+                  "description": "Assess this condition in conjunction with the other process information and also identify exonerating indicators.",
+                  "type": "Prerequisite"
+                }
+              ],
+              "opportunities": [],
+              "indicators": [
+                {
+                  "id": "en-starter:script:fake-carriers:scene:goederen-ophalen:variant:published:indicator:1",
+                  "label": "Driver, license plate, documents, or instructions deviate and cannot be immediately confirmed.",
+                  "description": "This is a context-dependent signal from the public source base; one signal is never standalone evidence."
+                }
+              ],
+              "measures": [
+                {
+                  "id": "en-starter:script:fake-carriers:scene:goederen-ophalen:variant:published:measure:1",
+                  "label": "Do not release the cargo in case of unresolved identity doubts and use a fixed reporting route.",
+                  "description": "Assign a competent owner, document follow-up, and evaluate proportionality and side effects.",
+                  "cat": "0_0",
+                  "partners": [
+                    "en-starter:partner:verlader",
+                    "en-starter:partner:politie"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-starter:script:fake-carriers:scene:vervoer-opslag",
+          "label": "Transport, delivery, and incident response",
+          "description": "During and after the journey, route, communication, and handover should remain traceable so deviations can be followed up jointly.",
+          "selectedVariantId": "en-starter:script:fake-carriers:scene:vervoer-opslag:variant:published",
+          "variants": [
+            {
+              "id": "en-starter:script:fake-carriers:scene:vervoer-opslag:variant:published",
+              "label": "Confirm destination changes via an independent channel",
+              "description": "Source-based analysis of transport, delivery, and incident response, with attention to handover, registration, and proportional intervention.",
+              "activities": [
+                {
+                  "id": "en-starter:script:fake-carriers:scene:vervoer-opslag:variant:published:activity:1",
+                  "label": "Record departure, route agreements, and expected arrival",
+                  "description": "Within ‘Transport, delivery, and incident response’, data relating to “Record departure, route agreements, and expected arrival” provide insight into the relationship between Driver and Recipient. The partners involved — Police; Digital freight platform; Insurers — assess the indicator ‘Contact is lost, destination changes unexpectedly, or receipt remains outside the agreed time window’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
+                  "type": 1,
+                  "cast": [
+                    "en-starter:cast:chauffeur",
+                    "en-starter:cast:ontvanger"
+                  ]
+                },
+                {
+                  "id": "en-starter:script:fake-carriers:scene:vervoer-opslag:variant:published:activity:2",
+                  "label": "Confirm destination changes via an independent channel",
+                  "description": "Within ‘Transport, delivery, and incident response’, data relating to “Confirm destination changes via an independent channel” provide insight into the relationship between Driver and Recipient. The partners involved — Police; Digital freight platform; Insurers — assess the indicator ‘Contact is lost, destination changes unexpectedly, or receipt remains outside the agreed time window’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
+                  "type": 1,
+                  "cast": [
+                    "en-starter:cast:chauffeur",
+                    "en-starter:cast:ontvanger"
+                  ]
+                },
+                {
+                  "id": "en-starter:script:fake-carriers:scene:vervoer-opslag:variant:published:activity:3",
+                  "label": "Link delivery and receipt to the same order",
+                  "description": "Within ‘Transport, delivery, and incident response’, data relating to “Link delivery and receipt to the same order” provide insight into the relationship between Driver and Recipient. The partners involved — Police; Digital freight platform; Insurers — assess the indicator ‘Contact is lost, destination changes unexpectedly, or receipt remains outside the agreed time window’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
+                  "type": 1,
+                  "cast": [
+                    "en-starter:cast:chauffeur",
+                    "en-starter:cast:ontvanger"
+                  ]
+                },
+                {
+                  "id": "en-starter:script:fake-carriers:scene:vervoer-opslag:variant:published:activity:4",
+                  "label": "Treat missing arrival as a chain incident immediately",
+                  "description": "Within ‘Transport, delivery, and incident response’, data relating to “Treat missing arrival as a chain incident immediately” provide insight into the relationship between Driver and Recipient. The partners involved — Police; Digital freight platform; Insurers — assess the indicator ‘Contact is lost, destination changes unexpectedly, or receipt remains outside the agreed time window’ in conjunction with other information. A single anomaly does not, by itself, establish wrongdoing.",
+                  "type": 1,
+                  "cast": [
+                    "en-starter:cast:chauffeur",
+                    "en-starter:cast:ontvanger"
+                  ]
+                }
+              ],
+              "conditions": [
+                {
+                  "id": "en-starter:script:fake-carriers:scene:vervoer-opslag:variant:published:condition:1",
+                  "label": "Shipper, platform, and recipient can quickly recognize deviations and jointly follow up.",
+                  "description": "Assess this condition in conjunction with the other process information and also identify exonerating indicators.",
+                  "type": "Prerequisite"
+                }
+              ],
+              "opportunities": [],
+              "indicators": [
+                {
+                  "id": "en-starter:script:fake-carriers:scene:vervoer-opslag:variant:published:indicator:1",
+                  "label": "Contact is lost, destination changes unexpectedly, or receipt remains outside the agreed time window.",
+                  "description": "This is a context-dependent signal from the public source base; one signal is never standalone evidence."
+                }
+              ],
+              "measures": [
+                {
+                  "id": "en-starter:script:fake-carriers:scene:vervoer-opslag:variant:published:measure:1",
+                  "label": "Activate the agreed incident route immediately, secure available data, and warn authorized partners.",
+                  "description": "Assign a competent owner, document follow-up, and evaluate proportionality and side effects.",
+                  "cat": "0_0",
+                  "partners": [
+                    "en-starter:partner:politie",
+                    "en-starter:partner:digitaal-vrachtplatform",
+                    "en-starter:partner:verzekeraars"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "productIds": [
+        "en-starter:product:vracht-en-transportopdrachten"
+      ],
+      "geoLocationIds": [
+        "en-starter:geo:nederland"
+      ],
+      "language": "en",
+      "aiGenerated": true,
+      "unreviewed": true,
+      "starterOrigin": {
+        "bundleId": "pax-en-starter",
+        "bundleVersion": "1.0.11",
+        "scriptId": "en-starter:script:fake-carriers"
+      },
+      "criminalThemeIds": [
+        "criminal-theme:fraud-deception",
+        "criminal-theme:property"
       ]
     },
     {
@@ -10152,7 +10540,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "en-starter:script:pijplijndiefstal-olieproducten"
       },
       "icon": "builtin:oil-pipeline-tap",

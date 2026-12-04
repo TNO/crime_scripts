@@ -4,13 +4,13 @@
   "lastUpdate": 1796342400000,
   "starterBundle": {
     "id": "pax-nl-starter",
-    "version": "1.0.10",
+    "version": "1.0.11",
     "locale": "nl",
     "title": "Nederlandse starterbibliotheek",
     "publishedAt": "2026-12-04",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "attribution": "Nederlandse starterbibliotheek voor Crime Scripts, PAX/TNO, versie 1.0.10 (2026), met AI-ondersteuning",
+    "attribution": "Nederlandse starterbibliotheek voor Crime Scripts, PAX/TNO, versie 1.0.11 (2026), met AI-ondersteuning",
     "disclaimer": "AI-gegenereerd en onbeoordeeld; controleer de inhoud vóór gebruik. Geen juridisch advies."
   },
   "crimeScripts": [
@@ -595,7 +595,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "nl-starter:script:cocaine-import-havens"
       },
       "icon": "builtin:shipping-container",
@@ -1187,7 +1187,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "nl-starter:script:synthetische-drugsproductie"
       },
       "icon": "builtin:chemical-lab",
@@ -1790,7 +1790,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "nl-starter:script:arbeidsuitbuiting"
       },
       "icon": "builtin:labour-exploitation",
@@ -2399,7 +2399,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "nl-starter:script:mensenhandel-seksuele-uitbuiting"
       },
       "icon": "builtin:human-trafficking",
@@ -2998,7 +2998,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "nl-starter:script:witwassen-legale-ondernemingen"
       },
       "icon": "builtin:money-laundering",
@@ -3586,7 +3586,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "nl-starter:script:illegale-dumping-chemisch-afval"
       },
       "icon": "builtin:illegal-dumping",
@@ -4167,7 +4167,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "nl-starter:script:stroperij-illegale-wildhandel"
       },
       "icon": "builtin:poaching",
@@ -4774,7 +4774,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "nl-starter:script:voertuigdiefstal-export"
       },
       "icon": "builtin:car-theft",
@@ -5446,7 +5446,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "nl-starter:script:phishing-betaalfraude"
       },
       "tracks": [
@@ -6059,7 +6059,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "nl-starter:script:illegale-asbestverwijdering"
       },
       "icon": "builtin:asbestos-fibers",
@@ -6783,7 +6783,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "nl-starter:script:asbestsaneringsketen"
       },
       "criminalThemeIds": [
@@ -7419,7 +7419,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "nl-starter:script:bijtincidenten-honden"
       },
       "criminalThemeIds": [
@@ -7888,7 +7888,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "nl-starter:script:co-vergisting"
       },
       "criminalThemeIds": [
@@ -8607,7 +8607,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "nl-starter:script:complexe-zorgstructuren"
       },
       "criminalThemeIds": [
@@ -9243,11 +9243,399 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "nl-starter:script:criminele-uitbuiting"
       },
       "criminalThemeIds": [
         "criminal-theme:human-trafficking-exploitation"
+      ]
+    },
+    {
+      "id": "nl-starter:script:fake-carriers",
+      "label": "Fake carriers op digitale vrachtmarktplaatsen",
+      "description": "Publieke ketenanalyse van frauduleuze vervoerders die digitale vrachtmarktplaatsen misbruiken, gericht op verificatie, overdracht en snelle respons.",
+      "icon": "builtin:freight-truck",
+      "icons": [
+        "builtin:freight-truck"
+      ],
+      "classification": "public",
+      "scriptFamilyId": "nl-starter:script:fake-carriers",
+      "owner": "",
+      "updated": 1790899200000,
+      "reviewer": [],
+      "status": 1,
+      "literature": [
+        {
+          "id": "nl-starter:source:fake-carriers-ccv-fake-carriers",
+          "label": "Barrièremodel Fake carriers op digitale vrachtmarktplaatsen",
+          "authors": "Centrum voor Criminaliteitspreventie en Veiligheid",
+          "url": "https://barrieremodellen.nl/model/view/fake-carriers-op-digitale-vrachtmarktplaatsen",
+          "type": 3,
+          "description": "Openbaar CCV-barrièremodel over voorbereiding, aanbieden van diensten, ophalen, vervoeren en opslaan van goederen door frauduleuze vervoerders.",
+          "usedFor": "Onderbouwing van procesfasen, platform- en documentrisico’s, signalen bij overdracht en preventieve controles."
+        },
+        {
+          "id": "nl-starter:source:fake-carriers-ccv-samenvatting-fake-carriers",
+          "label": "Barrièremodel Fake carriers",
+          "authors": "Centrum voor Criminaliteitspreventie en Veiligheid",
+          "url": "https://hetccv.nl/app/uploads/2025/08/CCV250804_DEF-BM-Fake-carriers.pdf",
+          "type": 3,
+          "description": "Publieke klikbare PDF-uitwerking van het CCV-model met processtappen, signalen en barrières voor digitale vrachtmarktplaatsen en logistieke partijen.",
+          "usedFor": "Controle van procesvolgorde, rollen, verificatiemomenten en interventies bij vermoedelijke ladingfraude."
+        }
+      ],
+      "stages": [
+        {
+          "id": "nl-starter:script:fake-carriers:scene:voorbereiden",
+          "label": "Identiteit en toegang voorbereiden",
+          "description": "Een partij bouwt een geloofwaardig digitaal en administratief profiel op om als vervoerder te kunnen optreden.",
+          "selectedVariantId": "nl-starter:script:fake-carriers:scene:voorbereiden:variant:published",
+          "variants": [
+            {
+              "id": "nl-starter:script:fake-carriers:scene:voorbereiden:variant:published",
+              "label": "Wijzigingen in eigendom, beheer en communicatie reconstrueren",
+              "description": "Brongebaseerde analyse van identiteit en toegang voorbereiden, met aandacht voor overdracht, registratie en proportionele interventie.",
+              "activities": [
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:voorbereiden:variant:published:activity:1",
+                  "label": "Bedrijfsidentiteit, account en contactgegevens aan elkaar koppelen",
+                  "description": "Binnen ‘Identiteit en toegang voorbereiden’ geven gegevens over bedrijfsidentiteit, account en contactgegevens inzicht in de verhouding tussen Fraudeur en Facilitator. Digitaal vrachtplatform en Politie wegen het signaal ‘Nieuwe contactgegevens, afwijkende toegang of gewijzigde documenten vallen samen met ander platformgedrag’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
+                  "type": 1,
+                  "cast": [
+                    "nl-starter:cast:fraudeur",
+                    "nl-starter:cast:facilitator"
+                  ]
+                },
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:voorbereiden:variant:published:activity:2",
+                  "label": "Wijzigingen in eigendom, beheer en communicatie reconstrueren",
+                  "description": "Binnen ‘Identiteit en toegang voorbereiden’ geven gegevens over wijzigingen, eigendom, beheer en communicatie inzicht in de verhouding tussen Fraudeur en Facilitator. Digitaal vrachtplatform en Politie wegen het signaal ‘Nieuwe contactgegevens, afwijkende toegang of gewijzigde documenten vallen samen met ander platformgedrag’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
+                  "type": 1,
+                  "cast": [
+                    "nl-starter:cast:fraudeur",
+                    "nl-starter:cast:facilitator"
+                  ]
+                },
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:voorbereiden:variant:published:activity:3",
+                  "label": "Documenten en verzekeringsgegevens bij bronregisters verifiëren",
+                  "description": "Binnen ‘Identiteit en toegang voorbereiden’ geven gegevens over documenten, verzekeringsgegevens en bronregisters inzicht in de verhouding tussen Fraudeur en Facilitator. Digitaal vrachtplatform en Politie wegen het signaal ‘Nieuwe contactgegevens, afwijkende toegang of gewijzigde documenten vallen samen met ander platformgedrag’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
+                  "type": 1,
+                  "cast": [
+                    "nl-starter:cast:fraudeur",
+                    "nl-starter:cast:facilitator"
+                  ]
+                },
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:voorbereiden:variant:published:activity:4",
+                  "label": "Afwijkend accountgebruik en eerdere meldingen samenbrengen",
+                  "description": "Binnen ‘Identiteit en toegang voorbereiden’ geven gegevens over afwijkend, accountgebruik, meldingen en samenbrengen inzicht in de verhouding tussen Fraudeur en Facilitator. Digitaal vrachtplatform en Politie wegen het signaal ‘Nieuwe contactgegevens, afwijkende toegang of gewijzigde documenten vallen samen met ander platformgedrag’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
+                  "type": 1,
+                  "cast": [
+                    "nl-starter:cast:fraudeur",
+                    "nl-starter:cast:facilitator"
+                  ]
+                }
+              ],
+              "conditions": [
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:voorbereiden:variant:published:condition:1",
+                  "label": "Digitale marktplaatsen en zakelijke partijen kunnen identiteit en bevoegdheid betrouwbaar verifiëren.",
+                  "description": "Beoordeel deze voorwaarde in samenhang met de overige procesinformatie en leg ook ontlastende aanwijzingen vast.",
+                  "type": "Prerequisite"
+                }
+              ],
+              "opportunities": [],
+              "indicators": [
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:voorbereiden:variant:published:indicator:1",
+                  "label": "Nieuwe contactgegevens, afwijkende toegang of gewijzigde documenten vallen samen met ander platformgedrag.",
+                  "description": "Dit is een contextafhankelijk signaal uit de publieke bronbasis; één signaal is nooit zelfstandig bewijs."
+                }
+              ],
+              "measures": [
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:voorbereiden:variant:published:measure:1",
+                  "label": "Voer herhaalde identiteits- en documentcontrole uit bij relevante account- of bedrijfswijzigingen.",
+                  "description": "Wijs een bevoegde eigenaar aan, documenteer de opvolging en evalueer proportionaliteit en neveneffecten.",
+                  "cat": "0_0",
+                  "partners": [
+                    "nl-starter:partner:digitaal-vrachtplatform",
+                    "nl-starter:partner:politie"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nl-starter:script:fake-carriers:scene:diensten-aanbieden",
+          "label": "Vervoersdienst aanbieden",
+          "description": "Op een vrachtplatform ontstaat contact over een opdracht, waarbij opdrachtgever en vervoerder elkaars bevoegdheid en identiteit moeten beoordelen.",
+          "selectedVariantId": "nl-starter:script:fake-carriers:scene:diensten-aanbieden:variant:published",
+          "variants": [
+            {
+              "id": "nl-starter:script:fake-carriers:scene:diensten-aanbieden:variant:published",
+              "label": "Contactpersoon, domein en bedrijfsgegevens onderling vergelijken",
+              "description": "Brongebaseerde analyse van vervoersdienst aanbieden, met aandacht voor overdracht, registratie en proportionele interventie.",
+              "activities": [
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:diensten-aanbieden:variant:published:activity:1",
+                  "label": "Aanbod en communicatie binnen het platform bewaren",
+                  "description": "Binnen ‘Vervoersdienst aanbieden’ geven gegevens over aanbod, communicatie en platform inzicht in de verhouding tussen Frauduleuze vervoerder en Verlader. Digitaal vrachtplatform en Verlader wegen het signaal ‘Communicatie verschuift buiten het platform of wijkt af van bekende bedrijfs- en marktpatronen’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
+                  "type": 1,
+                  "cast": [
+                    "nl-starter:cast:transporteur",
+                    "nl-starter:cast:verlader"
+                  ]
+                },
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:diensten-aanbieden:variant:published:activity:2",
+                  "label": "Contactpersoon, domein en bedrijfsgegevens onderling vergelijken",
+                  "description": "Binnen ‘Vervoersdienst aanbieden’ geven gegevens over contactpersoon, domein, bedrijfsgegevens en onderling inzicht in de verhouding tussen Frauduleuze vervoerder en Verlader. Digitaal vrachtplatform en Verlader wegen het signaal ‘Communicatie verschuift buiten het platform of wijkt af van bekende bedrijfs- en marktpatronen’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
+                  "type": 1,
+                  "cast": [
+                    "nl-starter:cast:transporteur",
+                    "nl-starter:cast:verlader"
+                  ]
+                },
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:diensten-aanbieden:variant:published:activity:3",
+                  "label": "Ongebruikelijke prijs, tijdsdruk of snelle acceptatie beoordelen",
+                  "description": "Binnen ‘Vervoersdienst aanbieden’ geven gegevens over prijs, tijdsdruk en acceptatie inzicht in de verhouding tussen Frauduleuze vervoerder en Verlader. Digitaal vrachtplatform en Verlader wegen het signaal ‘Communicatie verschuift buiten het platform of wijkt af van bekende bedrijfs- en marktpatronen’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
+                  "type": 1,
+                  "cast": [
+                    "nl-starter:cast:transporteur",
+                    "nl-starter:cast:verlader"
+                  ]
+                },
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:diensten-aanbieden:variant:published:activity:4",
+                  "label": "Afwijkingen vóór opdrachtverlening laten escaleren",
+                  "description": "Binnen ‘Vervoersdienst aanbieden’ geven gegevens over afwijkingen en opdrachtverlening inzicht in de verhouding tussen Frauduleuze vervoerder en Verlader. Digitaal vrachtplatform en Verlader wegen het signaal ‘Communicatie verschuift buiten het platform of wijkt af van bekende bedrijfs- en marktpatronen’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
+                  "type": 1,
+                  "cast": [
+                    "nl-starter:cast:transporteur",
+                    "nl-starter:cast:verlader"
+                  ]
+                }
+              ],
+              "conditions": [
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:diensten-aanbieden:variant:published:condition:1",
+                  "label": "De verlader heeft tijd, gegevens en een vaste procedure om de vervoerder te controleren.",
+                  "description": "Beoordeel deze voorwaarde in samenhang met de overige procesinformatie en leg ook ontlastende aanwijzingen vast.",
+                  "type": "Prerequisite"
+                }
+              ],
+              "opportunities": [],
+              "indicators": [
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:diensten-aanbieden:variant:published:indicator:1",
+                  "label": "Communicatie verschuift buiten het platform of wijkt af van bekende bedrijfs- en marktpatronen.",
+                  "description": "Dit is een contextafhankelijk signaal uit de publieke bronbasis; één signaal is nooit zelfstandig bewijs."
+                }
+              ],
+              "measures": [
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:diensten-aanbieden:variant:published:measure:1",
+                  "label": "Gebruik een vier-ogencontrole en onafhankelijke terugbelprocedure vóór definitieve opdrachtverlening.",
+                  "description": "Wijs een bevoegde eigenaar aan, documenteer de opvolging en evalueer proportionaliteit en neveneffecten.",
+                  "cat": "0_0",
+                  "partners": [
+                    "nl-starter:partner:digitaal-vrachtplatform",
+                    "nl-starter:partner:verlader"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nl-starter:script:fake-carriers:scene:goederen-ophalen",
+          "label": "Goederen bij verlader ophalen",
+          "description": "Bij de laadlocatie worden identiteit, opdrachtgegevens, voertuig en overdracht gecontroleerd voordat de lading wordt meegegeven.",
+          "selectedVariantId": "nl-starter:script:fake-carriers:scene:goederen-ophalen:variant:published",
+          "variants": [
+            {
+              "id": "nl-starter:script:fake-carriers:scene:goederen-ophalen:variant:published",
+              "label": "Ophaalopdracht en eventuele wijzigingen bevestigen",
+              "description": "Brongebaseerde analyse van goederen bij verlader ophalen, met aandacht voor overdracht, registratie en proportionele interventie.",
+              "activities": [
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:goederen-ophalen:variant:published:activity:1",
+                  "label": "Chauffeur, voertuig en vervoerder gezamenlijk verifiëren",
+                  "description": "Binnen ‘Goederen bij verlader ophalen’ geven gegevens over chauffeur, voertuig en vervoerder inzicht in de verhouding tussen Chauffeur en Verlader. Verlader en Politie wegen het signaal ‘Chauffeur, kenteken, documenten of instructies wijken af en kunnen niet direct worden bevestigd’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
+                  "type": 1,
+                  "cast": [
+                    "nl-starter:cast:chauffeur",
+                    "nl-starter:cast:verlader"
+                  ]
+                },
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:goederen-ophalen:variant:published:activity:2",
+                  "label": "Ophaalopdracht en eventuele wijzigingen bevestigen",
+                  "description": "Binnen ‘Goederen bij verlader ophalen’ geven gegevens over ophaalopdracht, eventuele en wijzigingen inzicht in de verhouding tussen Chauffeur en Verlader. Verlader en Politie wegen het signaal ‘Chauffeur, kenteken, documenten of instructies wijken af en kunnen niet direct worden bevestigd’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
+                  "type": 1,
+                  "cast": [
+                    "nl-starter:cast:chauffeur",
+                    "nl-starter:cast:verlader"
+                  ]
+                },
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:goederen-ophalen:variant:published:activity:3",
+                  "label": "Identiteits- en voertuigafwijkingen vóór vrijgave onderzoeken",
+                  "description": "Binnen ‘Goederen bij verlader ophalen’ geven gegevens over identiteits, voertuigafwijkingen en vrijgave inzicht in de verhouding tussen Chauffeur en Verlader. Verlader en Politie wegen het signaal ‘Chauffeur, kenteken, documenten of instructies wijken af en kunnen niet direct worden bevestigd’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
+                  "type": 1,
+                  "cast": [
+                    "nl-starter:cast:chauffeur",
+                    "nl-starter:cast:verlader"
+                  ]
+                },
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:goederen-ophalen:variant:published:activity:4",
+                  "label": "Tijd, beelden en overdrachtsdocumenten rechtmatig vastleggen",
+                  "description": "Binnen ‘Goederen bij verlader ophalen’ geven gegevens over tijd, beelden en overdrachtsdocumenten inzicht in de verhouding tussen Chauffeur en Verlader. Verlader en Politie wegen het signaal ‘Chauffeur, kenteken, documenten of instructies wijken af en kunnen niet direct worden bevestigd’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
+                  "type": 1,
+                  "cast": [
+                    "nl-starter:cast:chauffeur",
+                    "nl-starter:cast:verlader"
+                  ]
+                }
+              ],
+              "conditions": [
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:goederen-ophalen:variant:published:condition:1",
+                  "label": "De balie kan de feitelijke chauffeur en het voertuig aan de geverifieerde opdracht koppelen.",
+                  "description": "Beoordeel deze voorwaarde in samenhang met de overige procesinformatie en leg ook ontlastende aanwijzingen vast.",
+                  "type": "Prerequisite"
+                }
+              ],
+              "opportunities": [],
+              "indicators": [
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:goederen-ophalen:variant:published:indicator:1",
+                  "label": "Chauffeur, kenteken, documenten of instructies wijken af en kunnen niet direct worden bevestigd.",
+                  "description": "Dit is een contextafhankelijk signaal uit de publieke bronbasis; één signaal is nooit zelfstandig bewijs."
+                }
+              ],
+              "measures": [
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:goederen-ophalen:variant:published:measure:1",
+                  "label": "Geef de lading niet vrij bij onopgeloste identiteitstwijfel en gebruik een vaste meldroute.",
+                  "description": "Wijs een bevoegde eigenaar aan, documenteer de opvolging en evalueer proportionaliteit en neveneffecten.",
+                  "cat": "0_0",
+                  "partners": [
+                    "nl-starter:partner:verlader",
+                    "nl-starter:partner:politie"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nl-starter:script:fake-carriers:scene:vervoer-opslag",
+          "label": "Vervoer, aflevering en incidentrespons",
+          "description": "Tijdens en na de rit moeten route, communicatie en overdracht traceerbaar blijven zodat afwijkingen snel gezamenlijk kunnen worden opgevolgd.",
+          "selectedVariantId": "nl-starter:script:fake-carriers:scene:vervoer-opslag:variant:published",
+          "variants": [
+            {
+              "id": "nl-starter:script:fake-carriers:scene:vervoer-opslag:variant:published",
+              "label": "Bestemmingswijzigingen via een onafhankelijk kanaal bevestigen",
+              "description": "Brongebaseerde analyse van vervoer, aflevering en incidentrespons, met aandacht voor overdracht, registratie en proportionele interventie.",
+              "activities": [
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:vervoer-opslag:variant:published:activity:1",
+                  "label": "Vertrek, route-afspraken en verwachte aankomst registreren",
+                  "description": "Binnen ‘Vervoer, aflevering en incidentrespons’ geven gegevens over vertrek, route-afspraken en verwachte aankomst inzicht in de rol van Chauffeur en andere betrokkenen. Politie en ketenpartners wegen het signaal ‘Contact valt weg, bestemming wijzigt onverwacht of ontvangst blijft buiten het afgesproken tijdvenster uit’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
+                  "type": 1,
+                  "cast": [
+                    "nl-starter:cast:chauffeur",
+                    "nl-starter:cast:ontvanger"
+                  ]
+                },
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:vervoer-opslag:variant:published:activity:2",
+                  "label": "Bestemmingswijzigingen via een onafhankelijk kanaal bevestigen",
+                  "description": "Binnen ‘Vervoer, aflevering en incidentrespons’ geven gegevens over bestemmingswijzigingen en kanaal inzicht in de rol van Chauffeur en andere betrokkenen. Politie en ketenpartners wegen het signaal ‘Contact valt weg, bestemming wijzigt onverwacht of ontvangst blijft buiten het afgesproken tijdvenster uit’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
+                  "type": 1,
+                  "cast": [
+                    "nl-starter:cast:chauffeur",
+                    "nl-starter:cast:ontvanger"
+                  ]
+                },
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:vervoer-opslag:variant:published:activity:3",
+                  "label": "Aflevering en ontvangst met dezelfde opdracht verbinden",
+                  "description": "Binnen ‘Vervoer, aflevering en incidentrespons’ geven gegevens over aflevering, ontvangst en opdracht inzicht in de rol van Chauffeur en andere betrokkenen. Politie en ketenpartners wegen het signaal ‘Contact valt weg, bestemming wijzigt onverwacht of ontvangst blijft buiten het afgesproken tijdvenster uit’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
+                  "type": 1,
+                  "cast": [
+                    "nl-starter:cast:chauffeur",
+                    "nl-starter:cast:ontvanger"
+                  ]
+                },
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:vervoer-opslag:variant:published:activity:4",
+                  "label": "Uitblijvende aankomst direct als ketenincident behandelen",
+                  "description": "Binnen ‘Vervoer, aflevering en incidentrespons’ geven gegevens over uitblijvende, aankomst en ketenincident inzicht in de rol van Chauffeur en andere betrokkenen. Politie en ketenpartners wegen het signaal ‘Contact valt weg, bestemming wijzigt onverwacht of ontvangst blijft buiten het afgesproken tijdvenster uit’ samen met andere informatie. Eén afwijking bewijst op zichzelf geen misstand.",
+                  "type": 1,
+                  "cast": [
+                    "nl-starter:cast:chauffeur",
+                    "nl-starter:cast:ontvanger"
+                  ]
+                }
+              ],
+              "conditions": [
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:vervoer-opslag:variant:published:condition:1",
+                  "label": "Verlader, platform en ontvanger kunnen afwijkingen snel herkennen en gezamenlijk opvolgen.",
+                  "description": "Beoordeel deze voorwaarde in samenhang met de overige procesinformatie en leg ook ontlastende aanwijzingen vast.",
+                  "type": "Prerequisite"
+                }
+              ],
+              "opportunities": [],
+              "indicators": [
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:vervoer-opslag:variant:published:indicator:1",
+                  "label": "Contact valt weg, bestemming wijzigt onverwacht of ontvangst blijft buiten het afgesproken tijdvenster uit.",
+                  "description": "Dit is een contextafhankelijk signaal uit de publieke bronbasis; één signaal is nooit zelfstandig bewijs."
+                }
+              ],
+              "measures": [
+                {
+                  "id": "nl-starter:script:fake-carriers:scene:vervoer-opslag:variant:published:measure:1",
+                  "label": "Activeer direct de afgesproken incidentroute, borg beschikbare gegevens en waarschuw bevoegde partners.",
+                  "description": "Wijs een bevoegde eigenaar aan, documenteer de opvolging en evalueer proportionaliteit en neveneffecten.",
+                  "cat": "0_0",
+                  "partners": [
+                    "nl-starter:partner:politie",
+                    "nl-starter:partner:digitaal-vrachtplatform",
+                    "nl-starter:partner:verzekeraars"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "productIds": [
+        "nl-starter:product:vracht-en-transportopdrachten"
+      ],
+      "geoLocationIds": [
+        "nl-starter:geo:nederland"
+      ],
+      "language": "nl",
+      "aiGenerated": true,
+      "unreviewed": true,
+      "starterOrigin": {
+        "bundleId": "pax-nl-starter",
+        "bundleVersion": "1.0.11",
+        "scriptId": "nl-starter:script:fake-carriers"
+      },
+      "criminalThemeIds": [
+        "criminal-theme:fraud-deception",
+        "criminal-theme:property"
       ]
     },
     {
@@ -10152,7 +10540,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.10",
+        "bundleVersion": "1.0.11",
         "scriptId": "nl-starter:script:pijplijndiefstal-olieproducten"
       },
       "icon": "builtin:oil-pipeline-tap",
