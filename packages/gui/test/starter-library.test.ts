@@ -176,6 +176,9 @@ const expectedDutchStarterIds = [
   'nl-starter:script:criminele-uitbuiting',
   'nl-starter:script:fake-carriers',
   'nl-starter:script:pijplijndiefstal-olieproducten',
+  'nl-starter:script:mensensmokkel',
+  'nl-starter:script:ideologisch-extremistische-criminaliteit',
+  'nl-starter:script:corruptie-en-integriteitscriminaliteit',
 ];
 const expectedDutchStarterLabels = [
   'Cocaïne-import via zeehavens',
@@ -195,6 +198,9 @@ const expectedDutchStarterLabels = [
   'Criminele uitbuiting',
   'Fake carriers op digitale vrachtmarktplaatsen',
   'Diefstal van geraffineerde olieproducten via illegale pijplijnaftapping',
+  'Mensensmokkel naar en via Nederland',
+  'Ideologisch-extremistische criminaliteit in Nederland',
+  'Corruptie en integriteitscriminaliteit in Nederland',
 ];
 
 test('fake carriers are included as a public script in both starter bundles', () => {
@@ -226,13 +232,13 @@ test('the Dutch starter fixture contains all researched topics', () => {
   assert.equal(fixture.products.find(({ id }) => id === 'nl-starter:product:asbesthoudend-materiaal')?.label, 'Asbest');
   assert.deepEqual(fixture.starterBundle, {
     id: 'pax-nl-starter',
-    version: '1.0.11',
+    version: '1.0.12',
     locale: 'nl',
     title: 'Nederlandse starterbibliotheek',
     publishedAt: '2026-12-04',
     license: 'CC BY 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    attribution: 'Nederlandse starterbibliotheek voor Crime Scripts, PAX/TNO, versie 1.0.11 (2026), met AI-ondersteuning',
+    attribution: 'Nederlandse starterbibliotheek voor Crime Scripts, PAX/TNO, versie 1.0.12 (2026), met AI-ondersteuning',
     disclaimer: 'AI-gegenereerd en onbeoordeeld; controleer de inhoud vóór gebruik. Geen juridisch advies.',
   });
   assert.deepEqual(fixture.crimeScripts.map(({ id }) => id), expectedDutchStarterIds);
@@ -298,13 +304,13 @@ test('the English starter fixture mirrors the complete Dutch starter library', (
 
   assert.deepEqual(fixture.starterBundle, {
     id: 'pax-en-starter',
-    version: '1.0.11',
+    version: '1.0.12',
     locale: 'en',
     title: 'English starter library',
     publishedAt: '2026-12-04',
     license: 'CC BY 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    attribution: 'English starter library for Crime Scripts, PAX/TNO, version 1.0.11 (2026), with AI assistance',
+    attribution: 'English starter library for Crime Scripts, PAX/TNO, version 1.0.12 (2026), with AI assistance',
     disclaimer: 'AI-generated and unreviewed; verify the content before use. Not legal advice.',
   });
   assert.equal(fixture.crimeScripts.length, expectedDutchStarterIds.length);
@@ -316,11 +322,14 @@ test('the English starter fixture mirrors the complete Dutch starter library', (
       'Cocaine import through seaports',
       'Complex legal structures in healthcare',
       'Criminal exploitation',
+      'Corruption and integrity crime in the Netherlands',
       'Fake carriers on digital freight marketplaces',
       'Human trafficking for sexual exploitation',
+      'Ideological extremist crime in the Netherlands',
       'Illegal asbestos removal',
       'Illegal dumping of chemical waste',
       'Labour exploitation',
+      'Migrant smuggling to and through the Netherlands',
       'Money laundering through legitimate businesses',
       'Phishing and payment fraud',
       'Poaching and illegal wildlife trade',
@@ -472,6 +481,25 @@ test('Dutch starter scripts meet source, provenance, scene, and editorial requir
     'nza.nl',
     'doi.org',
     'osf.io',
+    '1848.nl',
+    'bureaubeke.nl',
+    'sdu.nl',
+    'defensie.nl',
+    'nltimes.nl',
+    'nos.nl',
+    'platform-investico.nl',
+    'transparency.nl',
+    'wnl.tv',
+    'aivd.nl',
+    'dvhn.nl',
+    'emm-online.nl',
+    'nctv.nl',
+    'politie.nl',
+    'rechtspraak.nl',
+    'rijksoverheid.nl',
+    'transport-online.nl',
+    'tweedekamer.nl',
+    'officielebekendmakingen.nl',
   ];
   const prohibitedOperationalPhrases = [
     /stap voor stap/i,
@@ -747,7 +775,7 @@ test('complete public import preserves a conflicting local edit and adds all mis
 
   const imported = importStarterBundle(current, starter);
 
-  assert.equal(imported.crimeScripts.length, 17);
+  assert.equal(imported.crimeScripts.length, 20);
   assert.equal(imported.crimeScripts.find(({ id }) => id === localScript.id)?.label, 'Lokale wijziging');
 });
 

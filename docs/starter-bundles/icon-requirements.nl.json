@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "bundleId": "pax-nl-starter",
-  "bundleVersion": "1.0.11",
+  "bundleVersion": "1.0.12",
   "style": "Monochroom zwart, solid-fill, eenvoudige vormen rond een 100×100-viewBox; zonder tekst.",
   "requirements": [
     {
@@ -139,6 +139,30 @@
         "nl-starter:script:pijplijndiefstal-olieproducten"
       ],
       "iconKey": "builtin:oil-pipeline-tap"
+    },
+    {
+      "id": "nl-starter:icon:script-mensensmokkel",
+      "description": "Persoon met koffer en richtingpijl als pictogram voor mensensmokkel.",
+      "appliesTo": [
+        "nl-starter:script:mensensmokkel"
+      ],
+      "iconKey": "builtin:worker-travel"
+    },
+    {
+      "id": "nl-starter:icon:script-ideologisch-extremistische-criminaliteit",
+      "description": "Bendesymbool als pictogram voor ideologisch-extremistische netwerken.",
+      "appliesTo": [
+        "nl-starter:script:ideologisch-extremistische-criminaliteit"
+      ],
+      "iconKey": "builtin:gang"
+    },
+    {
+      "id": "nl-starter:icon:script-corruptie-en-integriteitscriminaliteit",
+      "description": "Geldoverdracht als pictogram voor corruptie en omkoping.",
+      "appliesTo": [
+        "nl-starter:script:corruptie-en-integriteitscriminaliteit"
+      ],
+      "iconKey": "builtin:bribe"
     }
   ]
 }
