@@ -25,10 +25,10 @@ import { i18n, routingSvc, t } from '.';
 import { flexSearchLookupUpdater } from './flex-search';
 import type { User, UserRole } from './login-service';
 import { ONBOARDING_CHOICE_KEY } from './workspace-source';
+import { createLocalModelStorage } from './local-model-storage';
 
 // const settingsSvc = restServiceFactory<Settings>('settings');
-const PREVIEW_MODEL_KEY = 'CSS_PREVIEW_MODEL';
-const MODEL_KEY = 'CSS_MODEL';
+const modelStorage = createLocalModelStorage(localStorage);
 
 const translatedText = (value: unknown): string => Array.isArray(value) ? value.join('') : String(value);
 const USER_ROLE = 'CSS_USER_ROLE';
@@ -110,20 +110,19 @@ export const appActions: (cell: MeiosisCell<State>) => Actions = ({ getState, up
   saveModel: (model) => {
     model.lastUpdate = Date.now();
     model.version = model.version ? model.version + 1 : 1;
-    localStorage.setItem(model.previewMode ? PREVIEW_MODEL_KEY : MODEL_KEY, JSON.stringify(model));
+    modelStorage.writeModel(JSON.stringify(model), model.previewMode);
     // console.log(JSON.stringify(model, null, 2));
     update({ model: () => model });
   },
   mergePreviewModel: () => {
-    const previewStr = localStorage.getItem(PREVIEW_MODEL_KEY);
-    const modelStr = localStorage.getItem(MODEL_KEY);
+    const previewStr = modelStorage.readPreview();
+    const modelStr = modelStorage.readModel();
     try {
       if (previewStr) {
         const preview = JSON.parse(previewStr) as DataModel;
         const model = modelStr ? JSON.parse(modelStr) as DataModel : normalizeDataModel({ crimeScripts: [] });
         const mergedModel = mergeDataModels(model, preview);
-        localStorage.removeItem(PREVIEW_MODEL_KEY);
-        localStorage.setItem(MODEL_KEY, JSON.stringify(mergedModel));
+        modelStorage.commitPreview(JSON.stringify(mergedModel));
         update({ model: () => mergedModel });
       }
     } catch (e: any) {
@@ -137,14 +136,14 @@ export const appActions: (cell: MeiosisCell<State>) => Actions = ({ getState, up
     if (choice === 'empty') {
       const model = normalizeDataModel({ crimeScripts: [] });
       localStorage.setItem(ONBOARDING_CHOICE_KEY, choice);
-      localStorage.setItem(MODEL_KEY, JSON.stringify(model));
+      modelStorage.writeModel(JSON.stringify(model));
       update({ model: () => model, needsOnboarding: false, onboardingError: undefined });
       return true;
     }
     try {
       const model = importStarterBundle(normalizeDataModel({ crimeScripts: [] }), await fetchStarterBundle());
       localStorage.setItem(ONBOARDING_CHOICE_KEY, choice);
-      localStorage.setItem(MODEL_KEY, JSON.stringify(model));
+      modelStorage.writeModel(JSON.stringify(model));
       update({ model: () => model, needsOnboarding: false, onboardingError: undefined });
       return true;
     } catch (error) {
@@ -157,7 +156,7 @@ export const appActions: (cell: MeiosisCell<State>) => Actions = ({ getState, up
       const model = importStarterBundle(getState().model, await fetchStarterBundle());
       model.lastUpdate = Date.now();
       model.version = model.version ? model.version + 1 : 1;
-      localStorage.setItem(MODEL_KEY, JSON.stringify(model));
+      modelStorage.writeModel(JSON.stringify(model));
       update({ model: () => model, onboardingError: undefined });
       snackbar({ message: t('STARTER_IMPORTED') });
       return true;
@@ -168,8 +167,7 @@ export const appActions: (cell: MeiosisCell<State>) => Actions = ({ getState, up
     }
   },
   resetApplication: () => {
-    localStorage.removeItem(MODEL_KEY);
-    localStorage.removeItem(PREVIEW_MODEL_KEY);
+    modelStorage.reset();
     localStorage.removeItem(ONBOARDING_CHOICE_KEY);
     localStorage.removeItem(SCRIPT_MODE_KEY);
     window.location.reload();
@@ -254,7 +252,7 @@ cells.map(() => {
 });
 
 export const loadData = async (uploadedData?: string | null) => {
-  const ds = uploadedData ?? localStorage.getItem(MODEL_KEY);
+  const ds = uploadedData ?? modelStorage.readModel();
   let model: DataModel;
   let legacyActRepairs = { relinked: 0, removed: 0 };
   let danglingReferenceRepairs = { references: 0, items: 0 };
@@ -284,7 +282,7 @@ export const loadData = async (uploadedData?: string | null) => {
     });
     throw error;
   }
-  const storedModelExists = Boolean(localStorage.getItem(MODEL_KEY));
+  const storedModelExists = Boolean(modelStorage.readModel());
   const onboardingChoiceExists = Boolean(localStorage.getItem(ONBOARDING_CHOICE_KEY));
   if (uploadedData) {
     localStorage.setItem(ONBOARDING_CHOICE_KEY, 'imported');
@@ -294,7 +292,7 @@ export const loadData = async (uploadedData?: string | null) => {
     localStorage.setItem(ONBOARDING_CHOICE_KEY, 'existing');
   }
   if (ds || storedModelExists) {
-    localStorage.setItem(model.previewMode ? PREVIEW_MODEL_KEY : MODEL_KEY, JSON.stringify(model));
+    modelStorage.writeModel(JSON.stringify(model), model.previewMode);
   }
   const loadWarnings: Array<() => string> = [];
   if (literatureRepairs.removed + literatureRepairs.identified > 0) {
