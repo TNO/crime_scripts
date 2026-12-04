@@ -6,6 +6,7 @@ on:
       - ".github/workflows/gui-pages.yml"
       - "packages/gui/**"
       - "packages/crime-script-core/**"
+      - "scripts/prepare-workspace-platform.mjs"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"

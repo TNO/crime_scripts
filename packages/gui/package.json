@@ -4,13 +4,13 @@
   "description": "GUI for creating and editing crime scene scripts",
   "scripts": {
     "clean": "rimraf ./dist",
-    "dev": "vite",
-    "start": "vite",
-    "build": "vite build",
+    "dev": "node ../../scripts/prepare-workspace-platform.mjs && vite",
+    "start": "node ../../scripts/prepare-workspace-platform.mjs && vite",
+    "build": "node ../../scripts/prepare-workspace-platform.mjs && vite build",
     "build:domain": "npm run clean && npm run build",
     "icons:optimize": "pnpm dlx svgo@4.0.0 --config svgo.config.mjs --folder public/icons --recursive",
-    "test": "node --experimental-strip-types --test test/*.test.ts",
-    "typecheck": "tsc --noEmit"
+    "test": "node ../../scripts/prepare-workspace-platform.mjs && node --experimental-strip-types --test test/*.test.ts",
+    "typecheck": "node ../../scripts/prepare-workspace-platform.mjs && tsc --noEmit"
   },
   "keywords": [
     "mithril",

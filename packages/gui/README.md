@@ -13,6 +13,12 @@ pnpm i
 npm start
 ```
 
+The first GUI start, test, typecheck, or build fetches the pinned public
+`workspace-platform` Git commit and compiles its local provider into ignored
+`artifacts/workspace-platform/`. Git and network access are required for that build-time
+preparation; subsequent browser use does not fetch the provider. Run
+`pnpm install --frozen-lockfile` first when setting up a clean checkout.
+
 The pnpm patch for `mithril-materialized@4.1.0` keeps Space as text input inside
 `SearchSelect`, while preserving keyboard selection on the picker trigger.
 
@@ -30,6 +36,18 @@ preserve the optional fields.
 In the taxonomy editor, administrators can merge two items of the same type: the retained item's label and details win, while references in categories and in both public and restricted scripts are redirected to it. Review the retained item's details before merging, because a public script referencing it will include it in public exports. The merge remains cancellable until the taxonomy changes are saved.
 
 Legacy JSON models with a top-level `acts` collection and schema-version-2 models are migrated when loaded. Scene, variant, and track IDs are preserved, while a reused legacy act is copied into each owning script so later edits cannot affect another script. Newly saved and exported models use `schemaVersion: 3`.
+
+The standalone workspace is stored by the shared local provider under
+`CSS_WORKSPACE_PLATFORM_DATA`, isolated from other apps on the same origin. On the first
+load of an existing browser workspace, PAX validates it, records a migration backup, and
+saves it to the provider. The original
+`CSS_MODEL` remains untouched as a recovery copy; later edits update the provider,
+not that old key. Existing `CSS_PREVIEW_MODEL` data is copied into a separate
+preview workspace in the provider and retained in the old key until the preview is
+merged or reset. An older PAX version may therefore display the old `CSS_MODEL` rather
+than subsequent edits: export the current
+workspace before switching versions. It may also show an old preview. Invalid provider
+data stops loading instead of silently falling back to the old copy.
 
 Before a load-time migration or repair replaces data, PAX validates the result and stores a versioned
 backup in the same browser and origin. Each backup keeps the original model, preview, and imported

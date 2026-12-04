@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { createLocalModelStorage } from '../src/services/local-model-storage.ts';
 import { prepareLoadedModel } from '../src/services/prepare-loaded-model.ts';
+import { createLocalProvider } from '../../../artifacts/workspace-platform/packages/local/src/index.js';
 
 const memoryStorage = () => {
   const values = new Map<string, string>();
@@ -23,7 +24,8 @@ test('existing standalone data and preview round-trip using only local storage',
 
   assert.equal(workspace.readModel(), model);
   assert.equal(workspace.readPreview(), preview);
-  workspace.writeModel(model);
+  workspace.writeMigratedModel(prepareLoadedModel(model).model, model);
+  workspace.writeModel(workspace.readModel()!);
   workspace.writeModel(preview, true);
   assert.equal(storage.getItem('CSS_MODEL'), model);
   assert.equal(storage.getItem('CSS_PREVIEW_MODEL'), preview);
@@ -31,26 +33,32 @@ test('existing standalone data and preview round-trip using only local storage',
 
 test('a successful preview merge replaces the model and clears only the preview', () => {
   const storage = memoryStorage();
-  storage.setItem('CSS_MODEL', 'original');
+  const original = '{"crimeScripts":[]}';
+  storage.setItem('CSS_MODEL', original);
   storage.setItem('CSS_PREVIEW_MODEL', 'preview');
   const workspace = createLocalModelStorage(storage);
+  workspace.writeMigratedModel(prepareLoadedModel(original).model, original);
 
-  workspace.commitPreview('merged');
-  assert.equal(workspace.readModel(), 'merged');
+  workspace.commitPreview('{"crimeScripts":[],"version":2}');
+  assert.equal(JSON.parse(workspace.readModel()!).version, 2);
   assert.equal(workspace.readPreview(), null);
 });
 
 test('a failed preview merge leaves both original documents intact', () => {
   const storage = memoryStorage();
-  storage.setItem('CSS_MODEL', 'original');
+  const original = '{"crimeScripts":[]}';
+  storage.setItem('CSS_MODEL', original);
   storage.setItem('CSS_PREVIEW_MODEL', 'preview');
+  createLocalModelStorage(storage).writeMigratedModel(prepareLoadedModel(original).model, original);
+  const migrated = storage.getItem('CSS_WORKSPACE_PLATFORM_DATA');
   const workspace = createLocalModelStorage({
     ...storage,
     setItem: () => { throw new Error('storage full'); },
   });
 
-  assert.throws(() => workspace.commitPreview('merged'), /storage full/);
-  assert.equal(storage.getItem('CSS_MODEL'), 'original');
+  assert.throws(() => workspace.commitPreview('{"crimeScripts":[],"version":2}'), /storage full/);
+  assert.equal(storage.getItem('CSS_MODEL'), original);
+  assert.equal(storage.getItem('CSS_WORKSPACE_PLATFORM_DATA'), migrated);
   assert.equal(storage.getItem('CSS_PREVIEW_MODEL'), 'preview');
 });
 
@@ -83,6 +91,110 @@ test('migration validates and preserves the exact model and preview before repla
   assert.equal(backup.entries[0].targetSchemaVersion, 3);
   assert.equal(JSON.parse(workspace.readModel()!).schemaVersion, 3);
   assert.equal(workspace.readPreview(), preview);
+});
+
+test('a legacy workspace is saved through the shared local provider without losing its original', () => {
+  const storage = memoryStorage();
+  const source = '{"crimeScripts":[],"schemaVersion":2}';
+  const preview = '{"previewMode":true,"crimeScripts":[]}';
+  storage.setItem('CSS_MODEL', source);
+  storage.setItem('CSS_PREVIEW_MODEL', preview);
+  const workspace = createLocalModelStorage(storage);
+
+  workspace.writeMigratedModel(prepareLoadedModel(source).model, source);
+  const envelope = JSON.parse(storage.getItem('CSS_WORKSPACE_PLATFORM_DATA')!);
+  assert.equal(envelope.schemaVersion, 1);
+  assert.equal(envelope.workspaces.length, 2);
+  assert.equal(envelope.workspaces[0].content.schemaVersion, 3);
+  assert.equal(envelope.workspaces[1].content, preview);
+  assert.deepEqual(createLocalProvider({
+    ...storage,
+    getItem: (key) => key === 'workspace-platform:data' ? storage.getItem('CSS_WORKSPACE_PLATFORM_DATA') : null,
+  }).read(), envelope);
+  assert.equal(storage.getItem('CSS_MODEL'), source);
+  assert.equal(storage.getItem('CSS_PREVIEW_MODEL'), preview);
+  assert.equal(JSON.parse(workspace.readModel()!).schemaVersion, 3);
+  assert.equal(workspace.readPreview(), preview);
+});
+
+test('ordinary edits use the provider and retain the original migration backup', () => {
+  const storage = memoryStorage();
+  const source = '{"crimeScripts":[],"schemaVersion":2}';
+  storage.setItem('CSS_MODEL', source);
+  const workspace = createLocalModelStorage(storage);
+  workspace.writeMigratedModel(prepareLoadedModel(source).model, source);
+  const backup = storage.getItem('CSS_MODEL_MIGRATION_BACKUP_V1');
+  workspace.writeModel('{"schemaVersion":3,"crimeScripts":[],"version":8}');
+  assert.equal(JSON.parse(workspace.readModel()!).version, 8);
+  assert.equal(JSON.parse(storage.getItem('CSS_WORKSPACE_PLATFORM_DATA')!).workspaces[0].content.version, 8);
+  assert.equal(storage.getItem('CSS_MODEL'), source);
+  assert.equal(storage.getItem('CSS_MODEL_MIGRATION_BACKUP_V1'), backup);
+});
+
+test('a migration backup can be restored without losing the displaced provider model', () => {
+  const storage = memoryStorage();
+  const source = '{"crimeScripts":[],"version":5,"lastUpdate":1}';
+  const preview = '{"previewMode":true,"crimeScripts":[]}';
+  storage.setItem('CSS_MODEL', source);
+  storage.setItem('CSS_PREVIEW_MODEL', preview);
+  const workspace = createLocalModelStorage(storage);
+  workspace.writeMigratedModel(prepareLoadedModel(source).model, source);
+  workspace.writeModel('{"schemaVersion":3,"crimeScripts":[],"version":9,"lastUpdate":1}');
+
+  const backup = JSON.parse(storage.getItem('CSS_MODEL_MIGRATION_BACKUP_V1')!);
+  const recovery = backup.entries[0].model;
+  workspace.writeMigratedModel(prepareLoadedModel(recovery).model, recovery);
+  assert.equal(JSON.parse(workspace.readModel()!).version, 5);
+  assert.equal(workspace.readPreview(), preview);
+  const entries = JSON.parse(storage.getItem('CSS_MODEL_MIGRATION_BACKUP_V1')!).entries;
+  assert.equal(JSON.parse(entries.at(-1).model).version, 9);
+});
+
+test('invalid provider data never falls back to or overwrites the legacy model', () => {
+  const storage = memoryStorage();
+  const source = '{"crimeScripts":[]}';
+  storage.setItem('CSS_MODEL', source);
+  storage.setItem('CSS_WORKSPACE_PLATFORM_DATA', '{"schemaVersion":1,"workspaces":[]}');
+  const workspace = createLocalModelStorage(storage);
+  assert.throws(() => workspace.readModel(), /Invalid PAX workspace/);
+  assert.throws(() => workspace.writeModel(source), /Invalid PAX workspace/);
+  assert.equal(storage.getItem('CSS_MODEL'), source);
+  assert.equal(storage.getItem('CSS_WORKSPACE_PLATFORM_DATA'), '{"schemaVersion":1,"workspaces":[]}');
+});
+
+test('reset removes provider state, old keys and migration backups', () => {
+  const storage = memoryStorage();
+  const source = '{"crimeScripts":[]}';
+  storage.setItem('CSS_MODEL', source);
+  const workspace = createLocalModelStorage(storage);
+  workspace.writeMigratedModel(prepareLoadedModel(source).model, source);
+  workspace.reset();
+  assert.equal(storage.getItem('CSS_WORKSPACE_PLATFORM_DATA'), null);
+  assert.equal(storage.getItem('CSS_WORKSPACE_PLATFORM_BACKUP'), null);
+  assert.equal(storage.getItem('CSS_MODEL'), null);
+  assert.equal(storage.getItem('CSS_MODEL_MIGRATION_BACKUP_V1'), null);
+});
+
+test('reset still works when storage is full', () => {
+  const storage = memoryStorage();
+  const workspace = createLocalModelStorage(storage);
+  workspace.writeModel('{"crimeScripts":[]}');
+  const fullStorage = createLocalModelStorage({
+    ...storage,
+    setItem: () => { throw new Error('storage full'); },
+  });
+  fullStorage.reset();
+  assert.equal(storage.getItem('CSS_WORKSPACE_PLATFORM_DATA'), null);
+});
+
+test('provider storage and reset do not touch another app on the same origin', () => {
+  const storage = memoryStorage();
+  storage.setItem('workspace-platform:data', 'other application');
+  const workspace = createLocalModelStorage(storage);
+  workspace.writeModel('{"crimeScripts":[]}');
+  assert.equal(storage.getItem('workspace-platform:data'), 'other application');
+  workspace.reset();
+  assert.equal(storage.getItem('workspace-platform:data'), 'other application');
 });
 
 test('invalid or unsupported models cannot replace stored data', () => {
@@ -134,7 +246,7 @@ test('a failed model write retains the migration backup and both original docume
   const workspace = createLocalModelStorage({
     ...storage,
     setItem: (key, value) => {
-      if (key === 'CSS_MODEL') throw new Error('storage full');
+      if (key === 'CSS_WORKSPACE_PLATFORM_DATA') throw new Error('storage full');
       storage.setItem(key, value);
     },
   });

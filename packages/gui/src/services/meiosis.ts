@@ -251,15 +251,19 @@ cells.map(() => {
 });
 
 export const loadData = async (uploadedData?: string | null) => {
-  const ds = uploadedData ?? modelStorage.readModel();
+  let ds: string | null | undefined;
   let model: DataModel;
   let legacyActRepairs = { relinked: 0, removed: 0 };
   let danglingReferenceRepairs = { references: 0, items: 0 };
   let labelRepairs: Array<{ id: ID; path: string }> = [];
   let literatureRepairs = { removed: 0, identified: 0 };
-  const storedModelExists = Boolean(modelStorage.readModel());
-  const onboardingChoiceExists = Boolean(localStorage.getItem(ONBOARDING_CHOICE_KEY));
+  let storedModelExists: boolean;
+  let onboardingChoiceExists: boolean;
   try {
+    const storedModel = modelStorage.readModel();
+    ds = uploadedData ?? storedModel;
+    storedModelExists = Boolean(storedModel);
+    onboardingChoiceExists = Boolean(localStorage.getItem(ONBOARDING_CHOICE_KEY));
     const normalized = prepareLoadedModel(ds || '{"crimeScripts":[]}');
     model = normalized.model;
     labelRepairs = normalized.labelRepairs;

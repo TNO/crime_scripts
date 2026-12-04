@@ -2,6 +2,7 @@ dist
 node_modules
 tsconfig.tsbuildinfo
 .cache
+artifacts/workspace-platform/
 .env
 .dev
 .vscode
