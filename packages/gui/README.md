@@ -19,6 +19,13 @@ The first GUI start, test, typecheck, or build fetches the pinned public
 preparation; subsequent browser use does not fetch the provider. Run
 `pnpm install --frozen-lockfile` first when setting up a clean checkout.
 
+For cold offline startup, open the deployed app online first and allow its service
+worker to finish installing. The browser may evict its cache; revisit online if
+offline startup stops working. The cache contains only the versioned app shell,
+built-in icons and public starter bundles, never user workspaces or API responses.
+Guide images and other resources outside the app shell require a connection.
+Updates activate after tabs using the previous version are closed.
+
 The pnpm patch for `mithril-materialized@4.1.0` keeps Space as text input inside
 `SearchSelect`, while preserving keyboard selection on the picker trigger.
 
