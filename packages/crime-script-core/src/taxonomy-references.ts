@@ -28,7 +28,7 @@ export type DanglingTaxonomyRepair = {
   missingItems: TaxonomyItem[];
 };
 
-const taxonomyNames: TaxonomyName[] = [
+export const taxonomyNames: readonly TaxonomyName[] = [
   'cast',
   'attributes',
   'criminalThemes',

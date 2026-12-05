@@ -3,6 +3,8 @@ export * from './data-model.ts';
 export * from './icons.ts';
 export * from './llm-script.ts';
 export * from './measure-categories.ts';
+export * from './managed-catalogue.ts';
+export * from './managed-catalogue-client.ts';
 export * from './model-merge.ts';
 export * from './model-normalization.ts';
 export * from './script-classification.ts';

@@ -85,6 +85,19 @@ References receive an ID as soon as they are added. On loading an older workspac
 file, empty reference drafts are removed and references with content but no ID receive one.
 Recovery preserves source content, reports the changes, and saves the repaired workspace.
 
+The core package also provides a transport-independent managed catalogue adapter. Managed
+script revisions refer to an instance-wide catalogue revision by an opaque version ID;
+the adapter converts the server's `{catalogueVersion, content, createdAt}` response and
+`{expectedVersion, catalogueVersion, content}` publication body to and from PAX revisions.
+It checks catalogue hierarchy and script dependencies without removing related
+script IDs. It produces detached in-memory editor models, not managed persistence or UI.
+Its checks are not a complete validator for untrusted script JSON. The managed server
+and integration must enforce immutable version binding, validate incoming data, authorize
+each document and related target independently, and clear managed state on revocation.
+The catalogue HTTP client requires an injected bearer-token provider and fetch implementation;
+it uses no-store requests, requires no-store responses, and reports conflicts without retrying.
+It does not provide sign-in or managed UI. Standalone storage and sharing are unchanged.
+
 On first launch, users choose the fixed Dutch starter library at `/starter-bundles/nl.json` or an empty workspace. Starter imports are explicit and preserve local conflicts by default. Script language, AI/review provenance, starter origin, and source usage notes remain in JSON and Word exports.
 
 The Dutch and English public starter bundles retain their own taxonomy IDs and include descriptions, synonyms, and category ancestry from matching taxonomy items used by their public scripts. Taxonomy exclusive to restricted scripts is not included in the public bundles.
