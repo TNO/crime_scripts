@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "bundleId": "pax-en-starter",
-  "bundleVersion": "1.0.11",
+  "bundleVersion": "1.0.12",
   "style": "Monochrome black, solid fill, simple shapes within a 100×100 viewBox; no text.",
   "requirements": [
     {
@@ -139,6 +139,30 @@
         "en-starter:script:pijplijndiefstal-olieproducten"
       ],
       "iconKey": "builtin:oil-pipeline-tap"
+    },
+    {
+      "id": "en-starter:icon:script-mensensmokkel",
+      "description": "Person with a suitcase and a direction arrow as the icon for migrant smuggling.",
+      "appliesTo": [
+        "en-starter:script:mensensmokkel"
+      ],
+      "iconKey": "builtin:worker-travel"
+    },
+    {
+      "id": "en-starter:icon:script-ideologisch-extremistische-criminaliteit",
+      "description": "Gang symbol as the icon for ideological extremist networks.",
+      "appliesTo": [
+        "en-starter:script:ideologisch-extremistische-criminaliteit"
+      ],
+      "iconKey": "builtin:gang"
+    },
+    {
+      "id": "en-starter:icon:script-corruptie-en-integriteitscriminaliteit",
+      "description": "Money exchange as the icon for corruption and bribery.",
+      "appliesTo": [
+        "en-starter:script:corruptie-en-integriteitscriminaliteit"
+      ],
+      "iconKey": "builtin:bribe"
     }
   ]
 }
