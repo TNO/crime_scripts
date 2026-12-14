@@ -12,6 +12,7 @@
     "./measure-categories": "./src/measure-categories.ts",
     "./managed-catalogue": "./src/managed-catalogue.ts",
     "./managed-catalogue-client": "./src/managed-catalogue-client.ts",
+    "./managed-workspace-client": "./src/managed-workspace-client.ts",
     "./model-merge": "./src/model-merge.ts",
     "./model-normalization": "./src/model-normalization.ts",
     "./script-classification": "./src/script-classification.ts",

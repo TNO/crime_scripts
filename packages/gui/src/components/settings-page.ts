@@ -23,6 +23,7 @@ import { attrForm } from '../models/forms';
 import { type MeiosisComponent, routingSvc, t } from '../services';
 import { scrollToActiveItem, sortByLabel } from '../utils';
 import { TreeView } from './ui/treeview';
+import { ManagedCataloguePanel } from './managed-catalogue-panel';
 
 const text = (value: unknown): string => Array.isArray(value) ? value.join('') : String(value);
 
@@ -42,6 +43,7 @@ const taxonomyLabel = (taxonomy: TaxonomyName): string =>
 
 export const SettingsPage: MeiosisComponent = () => {
   let edit = false;
+  let catalogueMode: 'standalone' | 'managed' = 'standalone';
   let storedModel: DataModel;
   let selectedId: ID | undefined;
   let activeTab: TaxonomyName | undefined;
@@ -124,7 +126,15 @@ export const SettingsPage: MeiosisComponent = () => {
 
       return m(
         '#settings-page.settings.page.row',
-        m('.right-align.settings-page-actions', [
+        m(ManagedCataloguePanel, {
+          model,
+          mode: catalogueMode,
+          onModeChange: (mode) => {
+            catalogueMode = mode;
+            if (mode === 'managed') edit = false;
+          },
+        }),
+        catalogueMode === 'standalone' && m('.right-align.settings-page-actions', [
           !edit &&
             m(FlatButton, {
               label: t('TREE_VIEW', showTree ? 'HIDE' : 'SHOW'),
@@ -189,7 +199,7 @@ export const SettingsPage: MeiosisComponent = () => {
               }),
           ],
         ]),
-        m(TextInput, {
+        catalogueMode === 'standalone' && m(TextInput, {
           id: 'search',
           canClear: true,
           className: 'col s6',
@@ -202,7 +212,7 @@ export const SettingsPage: MeiosisComponent = () => {
             actions.setAttributeFilter(v);
           },
         }),
-        m(Tabs, {
+        catalogueMode === 'standalone' && m(Tabs, {
           tabWidth: 'auto',
           selectedTabId,
           onTabChange: (id) => {

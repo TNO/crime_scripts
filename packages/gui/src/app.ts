@@ -16,6 +16,7 @@ import { decodeSharedScript, sharedScriptPayloadFromHash } from './models';
 import { resolveGuiLanguage } from './services/gui-language';
 import { trackInputModality } from './services/input-modality';
 import { routingSvc } from './services/routing-service';
+import { completeManagedCatalogueLogin } from './services/managed-catalogue-session';
 import { LANGUAGE, SAVED } from './utils';
 
 registerPlugin('list', SimpleListEditorPlugin);
@@ -71,10 +72,12 @@ window.addEventListener('hashchange', () => {
 });
 
 const initialize = async () => {
+  const authError = await completeManagedCatalogueLogin();
   await loadData();
   const sharedError = await importSharedPreview(window.location.hash);
   await startApp();
   showSharedError(sharedError);
+  if (authError) snackbar({ message: authError, dismissible: true });
 };
 
 void initialize();

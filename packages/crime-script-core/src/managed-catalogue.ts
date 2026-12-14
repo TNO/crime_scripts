@@ -275,6 +275,22 @@ export const createManagedScriptRevision = (
   return revision;
 };
 
+export const managedScriptRevisionFromServerContent = (
+  catalogue: ManagedCatalogueRevision,
+  value: unknown
+): ManagedScriptRevision => {
+  const content = requireObject(value, 'Managed script content');
+  if (content.schemaVersion !== 1) throw new Error('Unsupported managed script schema version.');
+  requireId(content.catalogueVersion, 'catalogueVersion');
+  const revision: ManagedScriptRevision = {
+    schemaVersion: 1,
+    catalogueVersion: content.catalogueVersion,
+    script: requireObject(content.script, 'script') as unknown as CrimeScript,
+  };
+  validateManagedScriptRevision(catalogue, revision);
+  return structuredClone(revision);
+};
+
 /** Produce a detached editor model; this does not authenticate or persist managed data. */
 export const managedScriptEditorModel = (
   catalogue: ManagedCatalogueRevision,

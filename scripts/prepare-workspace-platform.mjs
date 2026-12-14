@@ -7,9 +7,10 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const artifacts = join(root, 'artifacts/workspace-platform');
 const source = join(artifacts, 'source');
 const repository = join(artifacts, 'repository.git');
-const pin = 'aea8fbbe8dd81df699796943b0dd914fe3340cc4';
+const pin = 'f19e4c50344ff5c5b9e94f8a95b65b0e5e320e1c';
 const url = 'https://github.com/TNO/workspace-platform.git';
-const outputs = ['local', 'contracts'].flatMap((name) =>
+const packageNames = ['local', 'contracts', 'oidc-client'];
+const outputs = packageNames.flatMap((name) =>
   ['src/index.js', 'src/index.d.ts', 'package.json'].map((file) => join(artifacts, 'packages', name, file))
 );
 const metadata = join(artifacts, 'source.json');
@@ -22,7 +23,7 @@ if (!existsSync(repository)) execFileSync('git', ['init', '--bare', repository],
 execFileSync('git', ['--git-dir', repository, 'fetch', '--depth=1', url, pin], { stdio: 'inherit' });
 const actual = execFileSync('git', ['--git-dir', repository, 'rev-parse', 'FETCH_HEAD'], { encoding: 'utf8' }).trim();
 if (actual !== pin) throw new Error('Workspace platform source does not match the pinned commit.');
-for (const name of ['contracts', 'local']) {
+for (const name of packageNames) {
   const file = `packages/${name}/src/index.ts`;
   const destination = join(source, file);
   mkdirSync(dirname(destination), { recursive: true });
@@ -48,7 +49,7 @@ execFileSync(process.execPath, [join(root, 'packages/gui/node_modules/typescript
   cwd: root,
   stdio: 'inherit',
 });
-for (const name of ['contracts', 'local']) {
+for (const name of packageNames) {
   const manifest = {
     name: `@workspace-platform/${name}`,
     version: '0.1.0',
@@ -62,5 +63,9 @@ for (const name of ['contracts', 'local']) {
 writeFileSync(metadata, JSON.stringify({
   repository: url,
   commit: pin,
-  packages: { '@workspace-platform/contracts': 'packages/contracts', '@workspace-platform/local': 'packages/local' },
+  packages: {
+    '@workspace-platform/contracts': 'packages/contracts',
+    '@workspace-platform/local': 'packages/local',
+    '@workspace-platform/oidc-client': 'packages/oidc-client',
+  },
 }, null, 2));

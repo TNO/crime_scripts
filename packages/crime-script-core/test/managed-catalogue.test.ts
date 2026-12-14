@@ -8,6 +8,7 @@ import {
   catalogueFromServerResponse,
   catalogueToServerPut,
   managedScriptEditorModel,
+  managedScriptRevisionFromServerContent,
   presentManagedRelatedScripts,
   validateManagedCatalogueRevision,
 } from '../src/managed-catalogue.ts';
@@ -74,6 +75,19 @@ test('a script revision pins a detached catalogue snapshot and preserves related
 
   const otherCatalogue = createManagedCatalogueRevision('catalogue-v2', starter());
   assert.throws(() => managedScriptEditorModel(otherCatalogue, revision), /catalogue version/i);
+});
+
+test('managed script documents decode only against their pinned catalogue snapshot', () => {
+  const model = starter();
+  const catalogue = createManagedCatalogueRevision('catalogue-v1', model);
+  const revision = createManagedScriptRevision(catalogue, model.crimeScripts[0]);
+  assert.deepEqual(managedScriptRevisionFromServerContent(catalogue, revision), revision);
+  const otherCatalogue = createManagedCatalogueRevision('catalogue-v2', model);
+  assert.throws(() => managedScriptRevisionFromServerContent(otherCatalogue, revision), /catalogue version/i);
+  assert.throws(
+    () => managedScriptRevisionFromServerContent(catalogue, { ...revision, schemaVersion: 2 }),
+    /schema version/i,
+  );
 });
 
 test('catalogue rejects duplicate IDs, missing parents and cycles', () => {

@@ -85,18 +85,34 @@ References receive an ID as soon as they are added. On loading an older workspac
 file, empty reference drafts are removed and references with content but no ID receive one.
 Recovery preserves source content, reports the changes, and saves the repaired workspace.
 
-The core package also provides a transport-independent managed catalogue adapter. Managed
-script revisions refer to an instance-wide catalogue revision by an opaque version ID;
-the adapter converts the server's `{catalogueVersion, content, createdAt}` response and
-`{expectedVersion, catalogueVersion, content}` publication body to and from PAX revisions.
-It checks catalogue hierarchy and script dependencies without removing related
-script IDs. It produces detached in-memory editor models, not managed persistence or UI.
-Its checks are not a complete validator for untrusted script JSON. The managed server
-and integration must enforce immutable version binding, validate incoming data, authorize
-each document and related target independently, and clear managed state on revocation.
-The catalogue HTTP client requires an injected bearer-token provider and fetch implementation;
-it uses no-store requests, requires no-store responses, and reports conflicts without retrying.
-It does not provide sign-in or managed UI. Standalone storage and sharing are unchanged.
+The core package provides managed catalogue and workspace-document adapters. In Taxonomy
+settings, **Managed** mode reads/publishes immutable catalogue revisions and lists authorized
+workspaces plus their draft, published, and received script documents. The existing viewer and
+editor operate on a detached in-memory model loaded from the document's pinned catalogue
+revision. Document saves use the platform revision as a compare-and-swap expectation; conflicts
+are shown without retry or overwrite. Publication and withdrawal use the platform's document
+publication endpoint. Related script IDs remain in the document and targets not present in the
+independently authorized target list are rendered as unavailable.
+
+Managed catalogue/document content and access tokens are never written to localStorage,
+IndexedDB, CacheStorage, or the offline shell. Requests use `no-store`, and the platform marks
+account, document, grant, directory, and sharing responses no-store as well. The OIDC access
+token remains in memory; temporary PKCE transaction state uses sessionStorage to complete the
+redirect. Workspace switches, sign-out, authorization failures, and revoked workspace access
+clear managed content and the in-memory token. Standalone mode and its local provider are
+unchanged.
+While a managed document is open, its access is revalidated every 30 seconds; revoked document
+or workspace access clears the in-memory model. Network and server failures are surfaced in the
+panel instead of being treated as a successful check.
+
+Workspace owners and admins can grant or revoke per-document read/edit access for an active
+member using that member's exact OIDC issuer and subject. The platform remains the authorization
+authority and this surface does not list existing grants. Owners can offer published scripts,
+and workspace owners/admins can request published scripts, approve/accept or deny offers, revoke
+sharing, and make independent copies when the source permits forking. Managed revision
+validation checks catalogue pins, PAX dependencies, and classification values, but is not a
+complete validator for arbitrary untrusted PAX JSON. Deployment-specific OIDC callback
+configuration must be tested separately.
 
 On first launch, users choose the fixed Dutch starter library at `/starter-bundles/nl.json` or an empty workspace. Starter imports are explicit and preserve local conflicts by default. Script language, AI/review provenance, starter origin, and source usage notes remain in JSON and Word exports.
 
