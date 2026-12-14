@@ -25,18 +25,6 @@ export const HomePage: MeiosisComponent = () => {
   let llmWizardOpen = false;
   let labelFilter: { aiGenerated?: boolean; reviewed?: boolean } = {};
 
-  const actLocations = (cs: CrimeScript) => {
-    const csActs = cs.stages
-      .map((stage) => stage.variants.find((variant) => variant.id === stage.selectedVariantId) || stage.variants[0])
-      .filter((a) => typeof a !== 'undefined');
-    return csActs.reduce((acc, act) => {
-      if (act.locationIds) {
-        acc.push(...act.locationIds);
-      }
-      return acc;
-    }, [] as ID[]);
-  };
-
   const includeChildren = (arr: Array<Hierarchical & Labelled>, ids: ID[]) => {
     const included = arr.filter((a) => ids.includes(a.id)).map((a) => a.id);
     const children = arr.filter((a) => a.parents?.some((p) => ids.includes(p))).map((a) => a.id);
@@ -59,25 +47,23 @@ export const HomePage: MeiosisComponent = () => {
         products,
         locations,
         geoLocations
-      ) as UIForm<CrimeScriptFilter>;
+      ).filter(({ id }) => id !== 'locationIds') as UIForm<CrimeScriptFilter>;
       setPage(Pages.HOME);
     },
     view: ({ attrs: { state, actions } }) => {
       const { model, role, scriptMode, crimeScriptFilter = {} as CrimeScriptFilter } = state;
-      const { crimeScripts = [], criminalThemes = [], products = [], geoLocations = [], locations = [] } = model;
+      const { crimeScripts = [], criminalThemes = [], products = [], geoLocations = [] } = model;
       const canCreateScripts = role === 'admin' || role === 'editor';
 
       const csFilter = (cs: CrimeScript) => {
-        const { criminalThemeIds = [], productIds = [], locationIds = [], geoLocationIds = [] } = crimeScriptFilter;
+        const { criminalThemeIds = [], productIds = [], geoLocationIds = [] } = crimeScriptFilter;
         const allCriminalThemeIds = includeChildren(criminalThemes, criminalThemeIds);
         const allProductIds = includeChildren(products, productIds);
         const allGeoIds = includeChildren(geoLocations, geoLocationIds);
-        const allLocIds = includeChildren(locations, locationIds);
         return (
           (allCriminalThemeIds.length === 0 || cs.criminalThemeIds?.some((id) => allCriminalThemeIds.includes(id))) &&
           (allProductIds.length === 0 || cs.productIds?.some((id) => allProductIds.includes(id))) &&
           (allGeoIds.length === 0 || cs.geoLocationIds?.some((id) => allGeoIds.includes(id))) &&
-          (allLocIds.length === 0 || actLocations(cs).some((id) => allLocIds.includes(id))) &&
           (!labelFilter.aiGenerated || cs.aiGenerated) &&
           (labelFilter.reviewed === undefined ||
             (cs.status >= 4 && !cs.unreviewed) === labelFilter.reviewed)

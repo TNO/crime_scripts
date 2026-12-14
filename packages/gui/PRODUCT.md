@@ -21,7 +21,7 @@ PAX connects scenes and their variants with actors, activities, attributes, cond
 ## Operating Context
 
 - Working groups build and review crime scripts around criminal phenomena and operational case information.
-- Users browse and filter scripts by products, geographic locations, and activity locations; full-text and case searches lead to matching scenes and acts.
+- Users browse scripts by criminal themes, products, and geographic locations; case search also supports activity locations, and full-text and case searches lead to matching scenes and acts.
 - Editors create and revise scripts, stages, act variants, tracks, activities, conditions, references, barriers, and related taxonomies.
 - Users can inspect scripts in the browser and export a script to Word or JSON.
 - The complete model can be imported from or exported to JSON. Users can also create an encoded permalink when they intentionally choose to share a model.
