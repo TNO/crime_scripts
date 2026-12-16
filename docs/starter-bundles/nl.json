@@ -4,13 +4,13 @@
   "lastUpdate": 1796402215149,
   "starterBundle": {
     "id": "pax-nl-starter",
-    "version": "1.0.12",
+    "version": "1.0.13",
     "locale": "nl",
     "title": "Nederlandse starterbibliotheek",
-    "publishedAt": "2026-12-04",
+    "publishedAt": "2026-12-14",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "attribution": "Nederlandse starterbibliotheek voor Crime Scripts, PAX/TNO, versie 1.0.12 (2026), met AI-ondersteuning",
+    "attribution": "Nederlandse starterbibliotheek voor Crime Scripts, PAX/TNO, versie 1.0.13 (2026), met AI-ondersteuning",
     "disclaimer": "AI-gegenereerd en onbeoordeeld; controleer de inhoud vóór gebruik. Geen juridisch advies."
   },
   "crimeScripts": [
@@ -595,7 +595,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.12",
+        "bundleVersion": "1.0.13",
         "scriptId": "nl-starter:script:cocaine-import-havens"
       },
       "icon": "builtin:shipping-container",
@@ -1187,7 +1187,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.12",
+        "bundleVersion": "1.0.13",
         "scriptId": "nl-starter:script:synthetische-drugsproductie"
       },
       "icon": "builtin:chemical-lab",
@@ -1790,7 +1790,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.12",
+        "bundleVersion": "1.0.13",
         "scriptId": "nl-starter:script:arbeidsuitbuiting"
       },
       "icon": "builtin:labour-exploitation",
@@ -2399,7 +2399,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.12",
+        "bundleVersion": "1.0.13",
         "scriptId": "nl-starter:script:mensenhandel-seksuele-uitbuiting"
       },
       "icon": "builtin:human-trafficking",
@@ -2998,7 +2998,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.12",
+        "bundleVersion": "1.0.13",
         "scriptId": "nl-starter:script:witwassen-legale-ondernemingen"
       },
       "icon": "builtin:money-laundering",
@@ -3586,7 +3586,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.12",
+        "bundleVersion": "1.0.13",
         "scriptId": "nl-starter:script:illegale-dumping-chemisch-afval"
       },
       "icon": "builtin:illegal-dumping",
@@ -4167,7 +4167,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.12",
+        "bundleVersion": "1.0.13",
         "scriptId": "nl-starter:script:stroperij-illegale-wildhandel"
       },
       "icon": "builtin:poaching",
@@ -4356,7 +4356,8 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:voertuigdief",
-                    "nl-starter:cast:facilitator"
+                    "nl-starter:cast:facilitator",
+                    "nl-starter:cast:slachtoffer"
                   ],
                   "attributes": [
                     "nl-starter:attribute:voertuigkenmerk"
@@ -4774,7 +4775,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.12",
+        "bundleVersion": "1.0.13",
         "scriptId": "nl-starter:script:voertuigdiefstal-export"
       },
       "icon": "builtin:car-theft",
@@ -5446,7 +5447,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.12",
+        "bundleVersion": "1.0.13",
         "scriptId": "nl-starter:script:phishing-betaalfraude"
       },
       "tracks": [
@@ -6059,7 +6060,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.12",
+        "bundleVersion": "1.0.13",
         "scriptId": "nl-starter:script:illegale-asbestverwijdering"
       },
       "icon": "builtin:asbestos-fibers",
@@ -6783,7 +6784,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.12",
+        "bundleVersion": "1.0.13",
         "scriptId": "nl-starter:script:asbestsaneringsketen"
       },
       "criminalThemeIds": [
@@ -7341,7 +7342,7 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:hondeneigenaar",
-                    "nl-starter:cast:benadeelde"
+                    "nl-starter:cast:slachtoffer"
                   ]
                 },
                 {
@@ -7351,7 +7352,7 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:hondeneigenaar",
-                    "nl-starter:cast:benadeelde"
+                    "nl-starter:cast:slachtoffer"
                   ]
                 },
                 {
@@ -7361,7 +7362,7 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:hondeneigenaar",
-                    "nl-starter:cast:benadeelde"
+                    "nl-starter:cast:slachtoffer"
                   ]
                 },
                 {
@@ -7371,7 +7372,7 @@
                   "type": 1,
                   "cast": [
                     "nl-starter:cast:hondeneigenaar",
-                    "nl-starter:cast:benadeelde"
+                    "nl-starter:cast:slachtoffer"
                   ]
                 }
               ],
@@ -7419,7 +7420,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.12",
+        "bundleVersion": "1.0.13",
         "scriptId": "nl-starter:script:bijtincidenten-honden"
       },
       "criminalThemeIds": [
@@ -7888,7 +7889,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.12",
+        "bundleVersion": "1.0.13",
         "scriptId": "nl-starter:script:co-vergisting"
       },
       "criminalThemeIds": [
@@ -8607,7 +8608,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.12",
+        "bundleVersion": "1.0.13",
         "scriptId": "nl-starter:script:complexe-zorgstructuren"
       },
       "criminalThemeIds": [
@@ -9243,7 +9244,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.12",
+        "bundleVersion": "1.0.13",
         "scriptId": "nl-starter:script:criminele-uitbuiting"
       },
       "criminalThemeIds": [
@@ -9630,7 +9631,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.12",
+        "bundleVersion": "1.0.13",
         "scriptId": "nl-starter:script:fake-carriers"
       },
       "criminalThemeIds": [
@@ -10540,7 +10541,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.12",
+        "bundleVersion": "1.0.13",
         "scriptId": "nl-starter:script:pijplijndiefstal-olieproducten"
       },
       "icon": "builtin:oil-pipeline-tap",
@@ -10778,7 +10779,10 @@
                   "id": "nl-starter:script:mensensmokkel:scene:werving:variant:campagnes:activity:a-overdracht-lokale-cel",
                   "label": "Het netwerk draagt de betaalde reiziger over aan een lokale cel langs de route",
                   "description": "Europol beschrijft decentrale netwerken waarin elke schakel langs de smokkelroute door andere lokale actoren wordt beheerd; de reiziger gaat na de betaling van hand tot hand.",
-                  "cast": [],
+                  "cast": [
+                    "nl-starter:cast:crimineel-netwerk",
+                    "nl-starter:cast:gesmokkelde-migrant"
+                  ],
                   "attributes": [],
                   "transports": []
                 }
@@ -10878,7 +10882,9 @@
                   "id": "nl-starter:script:mensensmokkel:scene:landvervoer:variant:v-taxi:activity:a-buiten-taximeter",
                   "label": "De rit wordt afgerekend zonder dat de taximeter loopt",
                   "description": "Bureau Beke beschrijft chauffeurs die vooraf een prijs afspreken en de meter uitlaten; in de Gelderse zaak werd naast contant geld ook via een persoonlijke betaalpas afgerekend.",
-                  "cast": [],
+                  "cast": [
+                    "nl-starter:cast:taxivervoerder-tegen-betaling"
+                  ],
                   "attributes": [],
                   "transports": []
                 }
@@ -10963,7 +10969,9 @@
                   "id": "nl-starter:script:mensensmokkel:scene:landvervoer:variant:v-bus:activity:a-doorpompen-asielcentra",
                   "label": "De groep wordt doorgereden naar een asielcentrum in een ander Europees land",
                   "description": "De rit eindigde niet bij Ter Apel: volgens de veroordeling reden de Moldavische chauffeurs hun landgenoten ook door naar opvanglocaties in andere Europese landen.",
-                  "cast": [],
+                  "cast": [
+                    "nl-starter:cast:chauffeur"
+                  ],
                   "attributes": [],
                   "transports": []
                 }
@@ -11054,7 +11062,10 @@
                   "id": "nl-starter:script:mensensmokkel:scene:wacht:variant:v-opvang:activity:a-wacht-extra-betaling",
                   "label": "Voor de verlengde wachttijd vraagt dezelfde smokkelaar aanvullende bedragen",
                   "description": "In KMar-onderzoeken verbleven wachtenden bij een van de verdachten in huis en bleven voor de vervolgrit afhankelijk van dezelfde persoon, die langer verblijf extra liet betalen.",
-                  "cast": [],
+                  "cast": [
+                    "nl-starter:cast:mensensmokkelaar-organisator",
+                    "nl-starter:cast:gesmokkelde-migrant"
+                  ],
                   "attributes": [],
                   "transports": []
                 }
@@ -11410,7 +11421,10 @@
                   "id": "nl-starter:script:mensensmokkel:scene:afrekening:variant:v-persing:activity:a-losgeld-ontvangst",
                   "label": "Na ontvangst van het afgeperste geld mag de oversteek worden hervat",
                   "description": "Europol noemt informele betaalsystemen, crypto-activa en koeriers voor deze opbrengsten; in de zaak rond Walid mocht de oversteek pas doorgaan nadat opnieuw geld was betaald.",
-                  "cast": [],
+                  "cast": [
+                    "nl-starter:cast:mensensmokkelaar-organisator",
+                    "nl-starter:cast:gesmokkelde-migrant"
+                  ],
                   "attributes": [],
                   "transports": []
                 }
@@ -11466,7 +11480,7 @@
       ],
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.12",
+        "bundleVersion": "1.0.13",
         "scriptId": "nl-starter:script:mensensmokkel"
       }
     },
@@ -12024,7 +12038,9 @@
                   "id": "nl-starter:script:ideologisch-extremistische-criminaliteit:scene:voorbereiding:variant:concrete-plannen:activity:a-eed-trouw",
                   "label": "Verdachten zweren een eed van trouw aan IS en laten een afscheidsbrief achter",
                   "description": "Na verkenning en wapenbezit volgen handelingen die de wil tot uitvoering onderstrepen. Jongeren leggen dan een eed van trouw af aan IS en laten een afscheidsbrief vinden die het martelaarschap verheerlijkt. De rechtbank Rotterdam bewees bij een minderjarige deelname aan IS en training voor een terroristisch misdrijf, ook zonder bewezen aanslagplan.",
-                  "cast": [],
+                  "cast": [
+                    "nl-starter:cast:jihadistisch-sympathisant"
+                  ],
                   "attributes": [],
                   "transports": []
                 }
@@ -12090,7 +12106,8 @@
                     2
                   ],
                   "cast": [
-                    "nl-starter:cast:betaalde-huurcriminali"
+                    "nl-starter:cast:betaalde-huurcriminali",
+                    "nl-starter:cast:slachtoffer"
                   ],
                   "attributes": [
                     "nl-starter:attribute:brandbommen-en-explosieven"
@@ -12122,7 +12139,9 @@
                   "id": "nl-starter:script:ideologisch-extremistische-criminaliteit:scene:uitvoering:variant:haye-brandaanslagen:activity:a-reeks-europa",
                   "label": "De aanslagreeks breidt zich uit naar andere Europese landen met vergelijkbare claims",
                   "description": "In maart en april 2026 claimde HAYI in totaal vijftien vergelijkbare brandaanslagen in Europa, waarvan vijf in Nederland. Ook in België, het Verenigd Koninkrijk en Noord-Macedonië werden synagogen en Joodse doelen geraakt, zodat de reeks zich gespreid over meerdere landen voorzette. Het patroon van gelijksoortige claims over de landsgrenzen heen wijst op een gestuurde reeks in plaats van losse eenlingen.",
-                  "cast": [],
+                  "cast": [
+                    "nl-starter:cast:slachtoffer"
+                  ],
                   "attributes": [],
                   "transports": []
                 }
@@ -12209,7 +12228,9 @@
                   "id": "nl-starter:script:ideologisch-extremistische-criminaliteit:scene:uitvoering:variant:impulsief-geweld:activity:a-dreiging-elite",
                   "label": "Geweldsbereide anti-institutioneel extremisten uit dreigementen tegen regionale en lokale doelwitten",
                   "description": "Een zeer klein deel van de anti-institutioneel extremisten is bereid tot terroristisch geweld en ziet confrontatie met een vermeende kwaadaardige elite als gerechtvaardigd. De dreiging richt zich veelal op regionale of lokale doelwitten. Openlijke bedreigingen kunnen voorafgaan aan het spontane geweld bij persoonlijk contact met de overheid.",
-                  "cast": [],
+                  "cast": [
+                    "nl-starter:cast:anti-institutioneel-extremist"
+                  ],
                   "attributes": [],
                   "transports": []
                 }
@@ -12384,7 +12405,7 @@
       ],
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.12",
+        "bundleVersion": "1.0.13",
         "scriptId": "nl-starter:script:ideologisch-extremistische-criminaliteit"
       }
     },
@@ -13465,7 +13486,7 @@
       ],
       "starterOrigin": {
         "bundleId": "pax-nl-starter",
-        "bundleVersion": "1.0.12",
+        "bundleVersion": "1.0.13",
         "scriptId": "nl-starter:script:corruptie-en-integriteitscriminaliteit"
       }
     }
@@ -13473,11 +13494,13 @@
   "cast": [
     {
       "id": "nl-starter:cast:crimineel-netwerk",
-      "label": "Crimineel netwerk"
+      "label": "Crimineel netwerk",
+      "description": "Groep personen die samen criminele activiteiten organiseert of uitvoert."
     },
     {
       "id": "nl-starter:cast:coordinator",
-      "label": "Coördinator"
+      "label": "Coördinator",
+      "description": "Plant en coördineert activiteiten en bewaakt de voortgang."
     },
     {
       "id": "nl-starter:cast:facilitator",
@@ -13500,22 +13523,25 @@
     },
     {
       "id": "nl-starter:cast:werknemer",
-      "label": "Werknemer"
+      "label": "Werknemer",
+      "description": "Verricht werkzaamheden voor een werkgever of opdrachtgever."
     },
     {
       "id": "nl-starter:cast:kwetsbare-werker",
-      "label": "Kwetsbare arbeidsmigrant"
+      "label": "Kwetsbare arbeidsmigrant",
+      "description": "Arbeidsmigrant die door afhankelijkheid of omstandigheden kwetsbaar is voor uitbuiting."
     },
     {
       "id": "nl-starter:cast:werkgever",
-      "label": "Werkgever of inlener"
+      "label": "Werkgever of inlener",
+      "description": "Geeft werk of zet personeel in voor werkzaamheden."
     },
     {
       "id": "nl-starter:cast:slachtoffer",
       "label": "Slachtoffer",
-      "description": "Persoon of entiteit die daadwerkelijk schade ondervindt door activiteiten.",
-      "parents": [
-        "nl-starter:cast:benadeelde"
+      "description": "Persoon of organisatie die schade of nadeel ondervindt door activiteiten.",
+      "synonyms": [
+        "Benadeelde"
       ]
     },
     {
@@ -13528,23 +13554,28 @@
     },
     {
       "id": "nl-starter:cast:seksueel-exploitant",
-      "label": "Seksueel exploitant"
+      "label": "Seksueel exploitant",
+      "description": "Profiteert van de seksuele uitbuiting van een ander."
     },
     {
       "id": "nl-starter:cast:ondernemer",
-      "label": "Ondernemer"
+      "label": "Ondernemer",
+      "description": "Bezit, beheert of voert een onderneming."
     },
     {
       "id": "nl-starter:cast:stroper",
-      "label": "Stroper"
+      "label": "Stroper",
+      "description": "Jaagt op of vangt dieren in strijd met de geldende regels."
     },
     {
       "id": "nl-starter:cast:wildhandelaar",
-      "label": "Handelaar in wilde dieren"
+      "label": "Handelaar in wilde dieren",
+      "description": "Koopt, verkoopt of verhandelt wilde dieren of producten daarvan."
     },
     {
       "id": "nl-starter:cast:voertuigdief",
-      "label": "Voertuigdief"
+      "label": "Voertuigdief",
+      "description": "Neemt voertuigen zonder toestemming van de eigenaar weg."
     },
     {
       "id": "nl-starter:cast:exporteur",
@@ -13556,35 +13587,43 @@
     },
     {
       "id": "nl-starter:cast:fraudeur",
-      "label": "Fraudeur"
+      "label": "Fraudeur",
+      "description": "Misleidt anderen om zichzelf of een ander voordeel te verschaffen."
     },
     {
       "id": "nl-starter:cast:geldezel",
-      "label": "Geldezel"
+      "label": "Geldezel",
+      "description": "Stelt een rekening of identiteit beschikbaar voor geldstromen van anderen."
     },
     {
       "id": "nl-starter:cast:malafide-aannemer",
-      "label": "Malafide aannemer"
+      "label": "Malafide aannemer",
+      "description": "Voert aannemerswerkzaamheden uit en handelt daarbij bewust in strijd met regels."
     },
     {
       "id": "nl-starter:cast:opdrachtgever",
-      "label": "Opdrachtgever"
+      "label": "Opdrachtgever",
+      "description": "Geeft opdracht tot werkzaamheden of activiteiten."
     },
     {
       "id": "nl-starter:cast:eigenaar-of-beheerder",
-      "label": "Eigenaar of beheerder"
+      "label": "Eigenaar of beheerder",
+      "description": "Heeft eigendom van of beheert een object, locatie of voorziening."
     },
     {
       "id": "nl-starter:cast:inventarisatiebureau",
-      "label": "Inventarisatiebureau"
+      "label": "Inventarisatiebureau",
+      "description": "Onderzoekt en registreert de aanwezigheid van asbest in objecten."
     },
     {
       "id": "nl-starter:cast:saneringsbedrijf",
-      "label": "Saneringsbedrijf"
+      "label": "Saneringsbedrijf",
+      "description": "Verwijdert of beheerst verontreiniging of gevaarlijke materialen."
     },
     {
       "id": "nl-starter:cast:laboratorium",
-      "label": "Laboratorium"
+      "label": "Laboratorium",
+      "description": "Onderzoekt monsters of materialen met specialistische analysemethoden."
     },
     {
       "id": "nl-starter:cast:transporteur",
@@ -13600,39 +13639,38 @@
     },
     {
       "id": "nl-starter:cast:afvalinzamelaar",
-      "label": "Afvalinzamelaar"
+      "label": "Afvalinzamelaar",
+      "description": "Haalt afvalstoffen op en verzamelt deze voor verdere verwerking."
     },
     {
       "id": "nl-starter:cast:eindverwerker",
-      "label": "Eindverwerker"
+      "label": "Eindverwerker",
+      "description": "Verwerkt materialen of afval in de laatste stap van de keten."
     },
     {
       "id": "nl-starter:cast:fokker",
-      "label": "Fokker"
+      "label": "Fokker",
+      "description": "Fokt dieren en verzorgt hun voortplanting."
     },
     {
       "id": "nl-starter:cast:dierenarts",
-      "label": "Dierenarts"
+      "label": "Dierenarts",
+      "description": "Verleent diergeneeskundige zorg en beoordeelt de gezondheid van dieren."
     },
     {
       "id": "nl-starter:cast:nieuwe-eigenaar",
-      "label": "Nieuwe eigenaar"
+      "label": "Nieuwe eigenaar",
+      "description": "Verkrijgt het eigendom van een dier, goed of ander object."
     },
     {
       "id": "nl-starter:cast:hondeneigenaar",
-      "label": "Hondeneigenaar"
+      "label": "Hondeneigenaar",
+      "description": "Is eigenaar of houder van een hond en verantwoordelijk voor de verzorging."
     },
     {
       "id": "nl-starter:cast:gedragsdeskundige",
-      "label": "Gedragsdeskundige"
-    },
-    {
-      "id": "nl-starter:cast:benadeelde",
-      "label": "Benadeelde",
-      "description": "Ondergaat schade door activiteiten.",
-      "parents": [
-        "nl-starter:cast:category:7"
-      ]
+      "label": "Gedragsdeskundige",
+      "description": "Onderzoekt en beoordeelt gedrag vanuit professionele expertise."
     },
     {
       "id": "nl-starter:cast:ontdoener",
@@ -13648,15 +13686,18 @@
     },
     {
       "id": "nl-starter:cast:handelaar-of-bemiddelaar",
-      "label": "Handelaar of bemiddelaar"
+      "label": "Handelaar of bemiddelaar",
+      "description": "Verhandelt goederen of brengt partijen bij een transactie bij elkaar."
     },
     {
       "id": "nl-starter:cast:bewerker-of-inzamelaar",
-      "label": "Bewerker of inzamelaar"
+      "label": "Bewerker of inzamelaar",
+      "description": "Bewerkt materialen of zamelt deze in voor verdere verwerking."
     },
     {
       "id": "nl-starter:cast:co-vergister",
-      "label": "Co-vergister"
+      "label": "Co-vergister",
+      "description": "Verwerkt organische stoffen samen in een vergistingsinstallatie."
     },
     {
       "id": "nl-starter:cast:leverancier",
@@ -13676,51 +13717,63 @@
     },
     {
       "id": "nl-starter:cast:bestuurder",
-      "label": "Bestuurder"
+      "label": "Bestuurder",
+      "description": "Stuurt een organisatie aan en neemt bestuurlijke beslissingen."
     },
     {
       "id": "nl-starter:cast:uiteindelijk-belanghebbende",
-      "label": "Uiteindelijk belanghebbende"
+      "label": "Uiteindelijk belanghebbende",
+      "description": "Persoon die uiteindelijk eigenaar is van of zeggenschap heeft over een organisatie."
     },
     {
       "id": "nl-starter:cast:poortwachter",
-      "label": "Poortwachter"
+      "label": "Poortwachter",
+      "description": "Beoordeelt cliënten of transacties en meldt waar nodig ongebruikelijke signalen."
     },
     {
       "id": "nl-starter:cast:zorgaanbieder",
-      "label": "Zorgaanbieder"
+      "label": "Zorgaanbieder",
+      "description": "Organisatie of persoon die zorg of ondersteuning aanbiedt."
     },
     {
       "id": "nl-starter:cast:onderaannemer",
-      "label": "Onderaannemer"
+      "label": "Onderaannemer",
+      "description": "Voert werkzaamheden uit in opdracht van een andere opdrachtnemer."
     },
     {
       "id": "nl-starter:cast:client-of-vertegenwoordiger",
-      "label": "Cliënt of vertegenwoordiger"
+      "label": "Cliënt of vertegenwoordiger",
+      "description": "Ontvangt zorg of ondersteuning, of behartigt de belangen van de ontvanger."
     },
     {
       "id": "nl-starter:cast:interne-toezichthouder",
-      "label": "Interne toezichthouder"
+      "label": "Interne toezichthouder",
+      "description": "Houdt binnen een organisatie toezicht op beleid en bestuur."
     },
     {
       "id": "nl-starter:cast:vastgoedeigenaar",
-      "label": "Vastgoedeigenaar"
+      "label": "Vastgoedeigenaar",
+      "description": "Bezit vastgoed of heeft daarover eigendomsrechten."
     },
     {
       "id": "nl-starter:cast:opvolgende-zorgaanbieder",
-      "label": "Opvolgende zorgaanbieder"
+      "label": "Opvolgende zorgaanbieder",
+      "description": "Neemt zorgverlening of zorgactiviteiten over van een andere aanbieder."
     },
     {
       "id": "nl-starter:cast:uitbuiter",
-      "label": "Uitbuiter"
+      "label": "Uitbuiter",
+      "description": "Profiteert van een ander door misbruik van diens positie of afhankelijkheid."
     },
     {
       "id": "nl-starter:cast:potentieel-slachtoffer",
-      "label": "Potentieel slachtoffer"
+      "label": "Potentieel slachtoffer",
+      "description": "Persoon of organisatie die mogelijk doelwit wordt of schade kan ondervinden."
     },
     {
       "id": "nl-starter:cast:verlader",
-      "label": "Verlader"
+      "label": "Verlader",
+      "description": "Geeft goederen mee voor vervoer of organiseert het aanbieden daarvan."
     },
     {
       "id": "nl-starter:cast:chauffeur",
@@ -13732,7 +13785,8 @@
     },
     {
       "id": "nl-starter:cast:ontvanger",
-      "label": "Ontvanger"
+      "label": "Ontvanger",
+      "description": "Ontvangt goederen, geld of andere middelen."
     },
     {
       "id": "nl-starter:cast:category:1",

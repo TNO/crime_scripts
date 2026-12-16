@@ -143,6 +143,73 @@ test('starter roles retain aliases and replace references consistently in both l
   }
 });
 
+test('starter roles have concise definitions and consolidate affected parties with victims', () => {
+  for (const locale of ['nl', 'en'] as const) {
+    const fixture = validateStarterBundle(JSON.parse(readFileSync(`public/starter-bundles/${locale}.json`, 'utf8')));
+    const names = fixture.cast.map(({ label }) => label.trim().toLocaleLowerCase().replace(/\s*\/\s*/g, '/'));
+    assert.equal(new Set(names).size, names.length);
+    assert.ok(fixture.cast.every(({ description }) => description?.trim()));
+    assert.ok(fixture.cast.every(({ description }) => !description?.includes('Politierollenlijst, Rollenlijst_v5:')));
+    const victim = fixture.cast.find(({ id }) => id === `${locale}-starter:cast:slachtoffer`);
+    assert.ok(victim);
+    assert.ok(victim.synonyms?.includes(locale === 'nl' ? 'Benadeelde' : 'Affected party'));
+    assert.ok(!victim.parents?.includes(`${locale}-starter:cast:category:7`));
+    assert.ok(!fixture.cast.some(({ id }) => id === `${locale}-starter:cast:benadeelde`));
+  }
+});
+
+test('starter activities retain roles explicitly identified by their descriptions', () => {
+  for (const locale of ['nl', 'en'] as const) {
+    const fixture = validateStarterBundle(JSON.parse(readFileSync(`public/starter-bundles/${locale}.json`, 'utf8')));
+    const activities = fixture.crimeScripts.flatMap((script) =>
+      script.stages.flatMap((scene) => scene.variants.flatMap((variant) => variant.activities))
+    );
+    for (const [activitySlug, roleSlugs] of [
+      ['a-overdracht-lokale-cel', ['crimineel-netwerk', 'gesmokkelde-migrant']],
+      ['a-buiten-taximeter', ['taxivervoerder-tegen-betaling']],
+      ['a-doorpompen-asielcentra', ['chauffeur']],
+      ['a-eed-trouw', ['jihadistisch-sympathisant']],
+      ['a-dreiging-elite', ['anti-institutioneel-extremist']],
+    ] as const) {
+      const activity = activities.find(({ id }) => id.endsWith(`:activity:${activitySlug}`));
+      assert.ok(activity, `${locale}: ${activitySlug}`);
+      assert.deepEqual(activity.cast, roleSlugs.map((role) => `${locale}-starter:cast:${role}`));
+    }
+  }
+});
+
+test('starter role audit adds supported participants without inventing actors for contextual outcomes', () => {
+  for (const locale of ['nl', 'en'] as const) {
+    const fixture = validateStarterBundle(JSON.parse(readFileSync(`public/starter-bundles/${locale}.json`, 'utf8')));
+    const activities = fixture.crimeScripts.flatMap((script) =>
+      script.stages.flatMap((scene) => scene.variants.flatMap((variant) => variant.activities))
+    );
+    const activity = (slug: string) => {
+      const found = activities.find(({ id }) => id.endsWith(`:activity:${slug}`));
+      assert.ok(found, `${locale}: ${slug}`);
+      return found;
+    };
+    for (const slug of ['a-wacht-extra-betaling', 'a-losgeld-ontvangst']) {
+      assert.deepEqual(activity(slug).cast, [
+        `${locale}-starter:cast:mensensmokkelaar-organisator`,
+        `${locale}-starter:cast:gesmokkelde-migrant`,
+      ]);
+    }
+    assert.deepEqual(activity('a-explosies').cast, [
+      `${locale}-starter:cast:betaalde-huurcriminali`,
+      `${locale}-starter:cast:slachtoffer`,
+    ]);
+    assert.deepEqual(activity('a-reeks-europa').cast, [`${locale}-starter:cast:slachtoffer`]);
+    const reportingTheft = activities.find(({ id }) =>
+      id === `${locale}-starter:script:voertuigdiefstal-export:scene:diefstal:variant:hoofdroute:activity:vervolg`
+    );
+    assert.ok(reportingTheft?.cast?.includes(`${locale}-starter:cast:slachtoffer`));
+    for (const slug of ['a-belangenverstrengeling', 'a-diensten', 'a-witwassen']) {
+      assert.deepEqual(activity(slug).cast, [], `${locale}: ${slug} lacks an unambiguous role`);
+    }
+  }
+});
+
 test('starter bundle URL respects the deployed application base path', () => {
   assert.equal(
     resolveStarterBundleUrl('https://example.test/crime_scripts/'),
@@ -232,13 +299,13 @@ test('the Dutch starter fixture contains all researched topics', () => {
   assert.equal(fixture.products.find(({ id }) => id === 'nl-starter:product:asbesthoudend-materiaal')?.label, 'Asbest');
   assert.deepEqual(fixture.starterBundle, {
     id: 'pax-nl-starter',
-    version: '1.0.12',
+    version: '1.0.13',
     locale: 'nl',
     title: 'Nederlandse starterbibliotheek',
-    publishedAt: '2026-12-04',
+    publishedAt: '2026-12-14',
     license: 'CC BY 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    attribution: 'Nederlandse starterbibliotheek voor Crime Scripts, PAX/TNO, versie 1.0.12 (2026), met AI-ondersteuning',
+    attribution: 'Nederlandse starterbibliotheek voor Crime Scripts, PAX/TNO, versie 1.0.13 (2026), met AI-ondersteuning',
     disclaimer: 'AI-gegenereerd en onbeoordeeld; controleer de inhoud vóór gebruik. Geen juridisch advies.',
   });
   assert.deepEqual(fixture.crimeScripts.map(({ id }) => id), expectedDutchStarterIds);
@@ -304,13 +371,13 @@ test('the English starter fixture mirrors the complete Dutch starter library', (
 
   assert.deepEqual(fixture.starterBundle, {
     id: 'pax-en-starter',
-    version: '1.0.12',
+    version: '1.0.13',
     locale: 'en',
     title: 'English starter library',
-    publishedAt: '2026-12-04',
+    publishedAt: '2026-12-14',
     license: 'CC BY 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    attribution: 'English starter library for Crime Scripts, PAX/TNO, version 1.0.12 (2026), with AI assistance',
+    attribution: 'English starter library for Crime Scripts, PAX/TNO, version 1.0.13 (2026), with AI assistance',
     disclaimer: 'AI-generated and unreviewed; verify the content before use. Not legal advice.',
   });
   assert.equal(fixture.crimeScripts.length, expectedDutchStarterIds.length);
@@ -362,11 +429,6 @@ test('public starter taxonomy enrichments keep translated categories and publish
     assert.equal(
       fixture.attributes.find(({ id }) => id === cash?.parents?.[0])?.label,
       locale === 'nl' ? 'Betaalmiddel' : 'Payment method'
-    );
-    const affectedParty = fixture.cast.find(({ label }) => label === (locale === 'nl' ? 'Benadeelde' : 'Affected party'));
-    assert.equal(
-      fixture.cast.find(({ id }) => id === affectedParty?.parents?.[0])?.label,
-      locale === 'nl' ? 'Begunstigde' : 'Beneficiary'
     );
     const drugs = fixture.products.find(({ label }) => label === (locale === 'nl' ? 'Verdovende middelen' : 'Controlled substances'));
     assert.deepEqual(drugs?.synonyms, ['Drugs']);
