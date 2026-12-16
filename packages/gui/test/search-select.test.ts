@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import m from 'mithril';
 import { SearchSelect, type SearchSelectAttrs } from 'mithril-materialized';
+import { measurePartnerField } from '../src/components/ui/measure-partner-field.ts';
 
 const findNode = (tree: m.Children, predicate: (node: m.Vnode) => boolean): m.Vnode | undefined => {
   if (Array.isArray(tree)) {
@@ -16,11 +17,14 @@ const findNode = (tree: m.Children, predicate: (node: m.Vnode) => boolean): m.Vn
   return undefined;
 };
 
-const picker = (oncreateNewOption?: SearchSelectAttrs<string>['oncreateNewOption']) => {
+const picker = (
+  oncreateNewOption?: SearchSelectAttrs<string>['oncreateNewOption'],
+  options: SearchSelectAttrs<string>['options'] = [{ id: 'phone', label: 'Mobile phone' }]
+) => {
   let selected: string[] = [];
   const attrs: SearchSelectAttrs<string> = {
     label: 'Attributes',
-    options: [{ id: 'phone', label: 'Mobile phone' }],
+    options,
     checkedId: selected,
     onchange: (values) => {
       selected = values;
@@ -78,4 +82,17 @@ test('a multiword attribute can be created with Enter', async () => {
   await select.key('Enter');
   assert.deepEqual(created, ['New attribute']);
   assert.deepEqual(select.selected(), ['new-attribute']);
+});
+
+test('a barrier partner can be created and selected when the partner list is empty', async () => {
+  const options: Array<{ id: string; label: string }> = [];
+  const saved: Array<{ id: string; label: string }> = [];
+  const field = measurePartnerField(options, 'Partners', (partner) => saved.push(partner));
+  assert.equal(field.type, 'search_select');
+  const select = picker(field.oncreateNewOption, options);
+  select.type('New partner');
+  await select.key('Enter');
+  assert.equal(saved.length, 1);
+  assert.deepEqual(saved, options);
+  assert.deepEqual(select.selected(), [saved[0].id]);
 });

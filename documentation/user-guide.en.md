@@ -103,7 +103,8 @@ the selected scene.
 4. Add activities and link roles, attributes, transports, and, where needed,
    one or more related crime scripts. Only scripts available in the active
    public or restricted mode can be selected.
-5. Add indicators, measures, and other available taxonomy.
+5. Add indicators and barriers. For a barrier, select existing partners or
+   type a name and add a new partner.
 6. Use the track editor to select the required modus operandi for each scene.
 7. Check the result in the viewer. PAX stores changes locally.
 

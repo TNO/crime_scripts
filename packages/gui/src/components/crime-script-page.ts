@@ -261,7 +261,7 @@ export const CrimeScriptPage: MeiosisComponent = () => {
                 crimeScript,
                 model,
                 scriptMode,
-                update: (type: 'crimeScript' | 'cast' | 'attributes' | 'transports' | 'locations', option: Labelled) => {
+                update: (type: 'crimeScript' | 'cast' | 'attributes' | 'transports' | 'locations' | 'partners', option: Labelled) => {
                   switch (type) {
                     case 'crimeScript':
                       actions.update({
@@ -302,6 +302,14 @@ export const CrimeScriptPage: MeiosisComponent = () => {
                       actions.update({
                         model: (model) => {
                           model.locations = [option, ...model.locations.filter((a) => a.id !== option.id)];
+                          return model;
+                        },
+                      });
+                      break;
+                    case 'partners':
+                      actions.update({
+                        model: (model) => {
+                          model.partners = [option, ...model.partners.filter((a) => a.id !== option.id)];
                           return model;
                         },
                       });

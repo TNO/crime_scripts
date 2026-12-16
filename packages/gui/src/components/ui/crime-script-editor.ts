@@ -49,6 +49,7 @@ import { crimeMeasureOptions } from '../../models/situational-crime-prevention';
 import { fetchStarterBundle } from '../../services';
 import { I18N, t } from '../../services/translations';
 import { type InputOptions, toOptions } from '../../utils';
+import { measurePartnerField } from './measure-partner-field';
 
 const createAct = (): Act => ({
   id: uniqueId(),
@@ -120,7 +121,7 @@ export const CrimeScriptEditor: FactoryComponent<{
   model: DataModel;
   crimeScript: CrimeScript;
   scriptMode: 'public' | 'restricted';
-  update: (type: 'crimeScript' | 'cast' | 'attributes' | 'transports' | 'locations', option: Labelled) => void;
+  update: (type: 'crimeScript' | 'cast' | 'attributes' | 'transports' | 'locations' | 'partners', option: Labelled) => void;
 }> = () => {
   let locationOptions: InputOptions[] = [];
   let geoLocationOptions: InputOptions[] = [];
@@ -129,6 +130,7 @@ export const CrimeScriptEditor: FactoryComponent<{
   let attrOptions: InputOptions[] = [];
   let productOptions: InputOptions[] = [];
   let criminalThemeOptions: InputOptions[] = [];
+  let partnerOptions: InputOptions[] = [];
   const relatedScriptOptions: InputOptions[] = [];
   let measuresForm: UIForm<{ measures: Measure }> = [];
   let activityDetailForm: UIForm<Activity>;
@@ -183,6 +185,7 @@ export const CrimeScriptEditor: FactoryComponent<{
       transportOptions = toOptions(transports);
       productOptions = toOptions(products);
       criminalThemeOptions = toOptions(criminalThemes);
+      partnerOptions = toOptions(partners);
 
       activityDetailForm = [
         { id: 'label', type: 'text', className: 'col s12', label: t('NAME') },
@@ -278,14 +281,7 @@ export const CrimeScriptEditor: FactoryComponent<{
       const measureForm: UIForm<Measure> = [
         { id: 'id', type: 'autogenerate', autogenerate: 'id' },
         { id: 'cat', type: 'select', options: measOptions, className: 'col s4 m4', label: t('CATEGORY') },
-        {
-          id: 'partners',
-          type: 'select',
-          multiple: true,
-          className: 'col s8 m8',
-          label: t('PARTNERS'),
-          options: partners.filter(({ label }) => label).map(({ id, label }) => ({ id, label, icon: 'handshake' })),
-        },
+        measurePartnerField(partnerOptions, t('PARTNERS'), (partner) => update('partners', partner)),
         { id: 'label', type: 'textarea', className: 'col s12', label: t('NAME') },
         { id: 'description', type: 'textarea', className: 'col s12', label: t('DESCRIPTION') },
       ];

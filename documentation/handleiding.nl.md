@@ -105,7 +105,8 @@ detail van de geselecteerde scène.
 4. Voeg activiteiten toe en koppel rollen, attributen, transporten en zo nodig
    één of meer gerelateerde crime scripts. Alleen scripts die in de actieve
    publieke of afgeschermde modus beschikbaar zijn, kunnen worden gekozen.
-5. Voeg indicatoren, maatregelen en andere beschikbare taxonomie toe.
+5. Voeg indicatoren en barrières toe. Kies bij een barrière bestaande partners
+   of typ een naam en voeg een nieuwe partner toe.
 6. Gebruik de track-editor om per scène de gewenste modus operandi te kiezen.
 7. Controleer het resultaat in de viewer. PAX bewaart wijzigingen lokaal.
 
