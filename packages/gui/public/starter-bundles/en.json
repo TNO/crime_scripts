@@ -4,13 +4,13 @@
   "lastUpdate": 1796402576886,
   "starterBundle": {
     "id": "pax-en-starter",
-    "version": "1.0.13",
+    "version": "1.0.14",
     "locale": "en",
     "title": "English starter library",
-    "publishedAt": "2026-12-14",
+    "publishedAt": "2026-12-16",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "attribution": "English starter library for Crime Scripts, PAX/TNO, version 1.0.13 (2026), with AI assistance",
+    "attribution": "English starter library for Crime Scripts, PAX/TNO, version 1.0.14 (2026), with AI assistance",
     "disclaimer": "AI-generated and unreviewed; verify the content before use. Not legal advice."
   },
   "crimeScripts": [
@@ -595,14 +595,14 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.13",
+        "bundleVersion": "1.0.14",
         "scriptId": "en-starter:script:cocaine-import-havens"
       },
-      "icon": "builtin:shipping-container",
+      "icon": "builtin:port-import",
       "classification": "public",
       "scriptFamilyId": "en-starter:script:cocaine-import-havens",
       "icons": [
-        "builtin:shipping-container"
+        "builtin:port-import"
       ],
       "criminalThemeIds": [
         "criminal-theme:organized-trade"
@@ -1187,14 +1187,14 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.13",
+        "bundleVersion": "1.0.14",
         "scriptId": "en-starter:script:synthetische-drugsproductie"
       },
-      "icon": "builtin:chemical-lab",
+      "icon": "builtin:synthetic-production",
       "classification": "public",
       "scriptFamilyId": "en-starter:script:synthetische-drugsproductie",
       "icons": [
-        "builtin:chemical-lab"
+        "builtin:synthetic-production"
       ],
       "criminalThemeIds": [
         "criminal-theme:organized-trade"
@@ -1790,7 +1790,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.13",
+        "bundleVersion": "1.0.14",
         "scriptId": "en-starter:script:arbeidsuitbuiting"
       },
       "icon": "builtin:labour-exploitation",
@@ -2399,14 +2399,14 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.13",
+        "bundleVersion": "1.0.14",
         "scriptId": "en-starter:script:mensenhandel-seksuele-uitbuiting"
       },
-      "icon": "builtin:human-trafficking",
+      "icon": "builtin:sexual-exploitation",
       "classification": "public",
       "scriptFamilyId": "en-starter:script:mensenhandel-seksuele-uitbuiting",
       "icons": [
-        "builtin:human-trafficking"
+        "builtin:sexual-exploitation"
       ],
       "criminalThemeIds": [
         "criminal-theme:human-trafficking-exploitation",
@@ -2998,7 +2998,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.13",
+        "bundleVersion": "1.0.14",
         "scriptId": "en-starter:script:witwassen-legale-ondernemingen"
       },
       "icon": "builtin:money-laundering",
@@ -3586,7 +3586,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.13",
+        "bundleVersion": "1.0.14",
         "scriptId": "en-starter:script:illegale-dumping-chemisch-afval"
       },
       "icon": "builtin:illegal-dumping",
@@ -4167,7 +4167,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.13",
+        "bundleVersion": "1.0.14",
         "scriptId": "en-starter:script:stroperij-illegale-wildhandel"
       },
       "icon": "builtin:poaching",
@@ -4775,7 +4775,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.13",
+        "bundleVersion": "1.0.14",
         "scriptId": "en-starter:script:voertuigdiefstal-export"
       },
       "icon": "builtin:car-theft",
@@ -5447,7 +5447,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.13",
+        "bundleVersion": "1.0.14",
         "scriptId": "en-starter:script:phishing-betaalfraude"
       },
       "tracks": [
@@ -6060,7 +6060,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.13",
+        "bundleVersion": "1.0.14",
         "scriptId": "en-starter:script:illegale-asbestverwijdering"
       },
       "icon": "builtin:asbestos-fibers",
@@ -6077,9 +6077,9 @@
       "id": "en-starter:script:asbestsaneringsketen",
       "label": "Asbestos remediation chain",
       "description": "Public, source-based elaboration of the regular asbestos remediation chain and the transfer points where errors, violations, or fraud may become visible.",
-      "icon": "builtin:asbestos-fibers",
+      "icon": "builtin:asbestos-cleanup",
       "icons": [
-        "builtin:asbestos-fibers"
+        "builtin:asbestos-cleanup"
       ],
       "classification": "public",
       "scriptFamilyId": "en-starter:script:asbestsaneringsketen",
@@ -6784,7 +6784,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.13",
+        "bundleVersion": "1.0.14",
         "scriptId": "en-starter:script:asbestsaneringsketen"
       },
       "criminalThemeIds": [
@@ -6795,9 +6795,9 @@
       "id": "en-starter:script:bijtincidenten-honden",
       "label": "Risk chain for dog-bite incidents",
       "description": "Public chain analysis of risk factors, involved parties, and intervention moments throughout a dog's life, from breeding to incident response.",
-      "icon": "builtin:dangerous-dog",
+      "icon": "builtin:dog-bite",
       "icons": [
-        "builtin:dangerous-dog"
+        "builtin:dog-bite"
       ],
       "classification": "public",
       "scriptFamilyId": "en-starter:script:bijtincidenten-honden",
@@ -7420,7 +7420,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.13",
+        "bundleVersion": "1.0.14",
         "scriptId": "en-starter:script:bijtincidenten-honden"
       },
       "criminalThemeIds": [
@@ -7431,9 +7431,9 @@
       "id": "en-starter:script:co-vergisting",
       "label": "Co-digestion and waste streams",
       "description": "Public chain analysis of production, transport, processing, co-digestion, and application of digestate, with attention to documentation and environmental supervision.",
-      "icon": "builtin:biogas-digester",
+      "icon": "builtin:biogas-waste",
       "icons": [
-        "builtin:biogas-digester"
+        "builtin:biogas-waste"
       ],
       "classification": "public",
       "scriptFamilyId": "en-starter:script:co-vergisting",
@@ -7889,7 +7889,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.13",
+        "bundleVersion": "1.0.14",
         "scriptId": "en-starter:script:co-vergisting"
       },
       "criminalThemeIds": [
@@ -7900,9 +7900,9 @@
       "id": "en-starter:script:complexe-zorgstructuren",
       "label": "Complex legal structures in healthcare",
       "description": "Public analysis of legal, organizational, and financial structures that may hinder oversight of care quality and care funding.",
-      "icon": "builtin:company-registry-document",
+      "icon": "builtin:healthcare-structures",
       "icons": [
-        "builtin:company-registry-document"
+        "builtin:healthcare-structures"
       ],
       "classification": "public",
       "scriptFamilyId": "en-starter:script:complexe-zorgstructuren",
@@ -8608,7 +8608,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.13",
+        "bundleVersion": "1.0.14",
         "scriptId": "en-starter:script:complexe-zorgstructuren"
       },
       "criminalThemeIds": [
@@ -8619,9 +8619,9 @@
       "id": "en-starter:script:criminele-uitbuiting",
       "label": "Criminal exploitation",
       "description": "Public, victim-focused analysis of identifying, engaging, controlling, and utilizing for criminal offenses, with emphasis on recognition, protection, and comprehensive intervention.",
-      "icon": "builtin:human-trafficking",
+      "icon": "builtin:criminal-exploitation",
       "icons": [
-        "builtin:human-trafficking"
+        "builtin:criminal-exploitation"
       ],
       "classification": "public",
       "scriptFamilyId": "en-starter:script:criminele-uitbuiting",
@@ -9244,7 +9244,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.13",
+        "bundleVersion": "1.0.14",
         "scriptId": "en-starter:script:criminele-uitbuiting"
       },
       "criminalThemeIds": [
@@ -9631,7 +9631,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.13",
+        "bundleVersion": "1.0.14",
         "scriptId": "en-starter:script:fake-carriers"
       },
       "criminalThemeIds": [
@@ -10541,7 +10541,7 @@
       "unreviewed": true,
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.13",
+        "bundleVersion": "1.0.14",
         "scriptId": "en-starter:script:pijplijndiefstal-olieproducten"
       },
       "icon": "builtin:oil-pipeline-tap",
@@ -11469,9 +11469,9 @@
         "en-starter:geo:europese-unie"
       ],
       "language": "en",
-      "icon": "builtin:worker-travel",
+      "icon": "builtin:people-smuggling",
       "icons": [
-        "builtin:worker-travel"
+        "builtin:people-smuggling"
       ],
       "aiGenerated": true,
       "unreviewed": true,
@@ -11480,7 +11480,7 @@
       ],
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.13",
+        "bundleVersion": "1.0.14",
         "scriptId": "en-starter:script:mensensmokkel"
       }
     },
@@ -12405,7 +12405,7 @@
       ],
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.13",
+        "bundleVersion": "1.0.14",
         "scriptId": "en-starter:script:ideologisch-extremistische-criminaliteit"
       }
     },
@@ -13486,7 +13486,7 @@
       ],
       "starterOrigin": {
         "bundleId": "pax-en-starter",
-        "bundleVersion": "1.0.13",
+        "bundleVersion": "1.0.14",
         "scriptId": "en-starter:script:corruptie-en-integriteitscriminaliteit"
       }
     }

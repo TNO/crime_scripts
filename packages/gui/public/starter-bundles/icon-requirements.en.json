@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
   "bundleId": "pax-en-starter",
-  "bundleVersion": "1.0.13",
+  "bundleVersion": "1.0.14",
   "style": "Monochrome black, solid fill, simple shapes within a 100×100 viewBox; no text.",
   "requirements": [
     {
       "id": "en-starter:icon:script-cocaine-import-havens",
-      "description": "Single shipping-container icon for seaport imports.",
+      "description": "Pictogram: Container ship and cargo.",
       "appliesTo": [
         "en-starter:script:cocaine-import-havens"
       ],
-      "iconKey": "builtin:shipping-container"
+      "iconKey": "builtin:port-import"
     },
     {
       "id": "en-starter:icon:script-synthetische-drugsproductie",
-      "description": "A chemical laboratory for synthetic drug production.",
+      "description": "Pictogram: Laboratory and tablets.",
       "appliesTo": [
         "en-starter:script:synthetische-drugsproductie"
       ],
-      "iconKey": "builtin:chemical-lab"
+      "iconKey": "builtin:synthetic-production"
     },
     {
       "id": "en-starter:icon:script-arbeidsuitbuiting",
@@ -30,11 +30,11 @@
     },
     {
       "id": "en-starter:icon:script-mensenhandel-seksuele-uitbuiting",
-      "description": "Black solid-fill icon of two people connected by a movement.",
+      "description": "Pictogram: Person held by chain.",
       "appliesTo": [
         "en-starter:script:mensenhandel-seksuele-uitbuiting"
       ],
-      "iconKey": "builtin:human-trafficking"
+      "iconKey": "builtin:sexual-exploitation"
     },
     {
       "id": "en-starter:icon:script-witwassen-legale-ondernemingen",
@@ -86,43 +86,43 @@
     },
     {
       "id": "en-starter:icon:script-asbestsaneringsketen",
-      "description": "Single fiber icon for asbestos-containing material.",
+      "description": "Pictogram: Asbestos cleanup.",
       "appliesTo": [
         "en-starter:script:asbestsaneringsketen"
       ],
-      "iconKey": "builtin:asbestos-fibers"
+      "iconKey": "builtin:asbestos-cleanup"
     },
     {
       "id": "en-starter:icon:script-bijtincidenten-honden",
-      "description": "A dangerous dog for the dog-bite risk chain.",
+      "description": "Pictogram: Dog and trouser leg.",
       "appliesTo": [
         "en-starter:script:bijtincidenten-honden"
       ],
-      "iconKey": "builtin:dangerous-dog"
+      "iconKey": "builtin:dog-bite"
     },
     {
       "id": "en-starter:icon:script-co-vergisting",
-      "description": "Single biogas-digester icon for co-digestion.",
+      "description": "Pictogram: Biogas and waste.",
       "appliesTo": [
         "en-starter:script:co-vergisting"
       ],
-      "iconKey": "builtin:biogas-digester"
+      "iconKey": "builtin:biogas-waste"
     },
     {
       "id": "en-starter:icon:script-complexe-zorgstructuren",
-      "description": "Single company-registry document for legal structures in healthcare.",
+      "description": "Pictogram: Healthcare company structure.",
       "appliesTo": [
         "en-starter:script:complexe-zorgstructuren"
       ],
-      "iconKey": "builtin:company-registry-document"
+      "iconKey": "builtin:healthcare-structures"
     },
     {
       "id": "en-starter:icon:script-criminele-uitbuiting",
-      "description": "Reusable catalogue icon for the public Criminal exploitation model.",
+      "description": "Pictogram: Exploitation and control.",
       "appliesTo": [
         "en-starter:script:criminele-uitbuiting"
       ],
-      "iconKey": "builtin:human-trafficking"
+      "iconKey": "builtin:criminal-exploitation"
     },
     {
       "id": "en-starter:icon:script-fake-carriers",
@@ -142,11 +142,11 @@
     },
     {
       "id": "en-starter:icon:script-mensensmokkel",
-      "description": "Person with a suitcase and a direction arrow as the icon for migrant smuggling.",
+      "description": "Pictogram: People and travel.",
       "appliesTo": [
         "en-starter:script:mensensmokkel"
       ],
-      "iconKey": "builtin:worker-travel"
+      "iconKey": "builtin:people-smuggling"
     },
     {
       "id": "en-starter:icon:script-ideologisch-extremistische-criminaliteit",

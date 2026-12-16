@@ -19,7 +19,7 @@ import { getMatchingStarterBundleMetadata, validateStarterBundle } from '../src/
 import { iconLabelsNL } from '../src/services/lang/icon-labels.nl.ts';
 
 type Attribution = {
-  kind: 'original' | 'third-party';
+  kind: 'original' | 'third-party' | 'ai-generated';
   title: string;
   creator: string;
   sourceUrl: string;
@@ -94,10 +94,13 @@ test('supplied icons are selectable and public starter scripts show one appropri
   }
 
   const expected = new Map([
-    ['cocaine-import-havens', 'builtin:shipping-container'],
-    ['bijtincidenten-honden', 'builtin:dangerous-dog'],
-    ['co-vergisting', 'builtin:biogas-digester'],
-    ['complexe-zorgstructuren', 'builtin:company-registry-document'],
+    ['cocaine-import-havens', 'builtin:port-import'],
+    ['bijtincidenten-honden', 'builtin:dog-bite'],
+    ['co-vergisting', 'builtin:biogas-waste'],
+    ['complexe-zorgstructuren', 'builtin:healthcare-structures'],
+    ['criminele-uitbuiting', 'builtin:criminal-exploitation'],
+    ['mensenhandel-seksuele-uitbuiting', 'builtin:sexual-exploitation'],
+    ['mensensmokkel', 'builtin:people-smuggling'],
   ]);
   for (const lang of ['nl', 'en']) {
     const bundle = readJson<DataModel>(`starter-bundles/${lang}.json`);
@@ -111,7 +114,7 @@ test('supplied icons are selectable and public starter scripts show one appropri
   }
 });
 
-test('linked single-subject icons are selectable and assigned to related starter scripts', () => {
+test('linked single-subject icons remain selectable alongside script icons', () => {
   const catalogue = readJson<CatalogueManifest>('icons/catalogue.json');
   const linked = new Map([
     ['asbestos-fibers', 'asbestos-exposure-8074144'],
@@ -138,9 +141,9 @@ test('linked single-subject icons are selectable and assigned to related starter
   }
 
   const expected = new Map([
-    ['synthetische-drugsproductie', 'builtin:chemical-lab'],
+    ['synthetische-drugsproductie', 'builtin:synthetic-production'],
     ['illegale-asbestverwijdering', 'builtin:asbestos-fibers'],
-    ['asbestsaneringsketen', 'builtin:asbestos-fibers'],
+    ['asbestsaneringsketen', 'builtin:asbestos-cleanup'],
     ['pijplijndiefstal-olieproducten', 'builtin:oil-pipeline-tap'],
   ]);
   for (const lang of ['nl', 'en']) {
@@ -214,6 +217,16 @@ test('catalogue files are valid images with complete attribution', () => {
       assert.match(svg, /\bviewBox="[^"]+"/);
       assert.match(svg, /<path\b/);
       assert.doesNotMatch(svg, /<!DOCTYPE|<(?:script|style|foreignObject|image|use)\b|\b(?:xlink:)?href\s*=|\bon[a-z]+\s*=/i);
+      assert.equal(attribution.svgoModified, false);
+    } else if (attribution.kind === 'ai-generated') {
+      assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="[^"]+">/);
+      assert.match(svg, /<(?:path|circle|rect|polygon|ellipse)\b/);
+      assert.doesNotMatch(svg, /<!|<\?|\b(?:style|(?:xlink:)?href)\s*=|\bon[a-z]+\s*=|url\s*\(/i);
+      const allowedElements = new Set(['svg', 'g', 'path', 'circle', 'ellipse', 'rect', 'polygon', 'polyline', 'line']);
+      for (const [, element] of svg.matchAll(/<\/?([a-z][\w:.-]*)\b/gi)) {
+        assert.ok(allowedElements.has(element), `${key} contains an unsupported SVG element: ${element}`);
+      }
+      assert.equal(attribution.license, 'Unverified');
       assert.equal(attribution.svgoModified, false);
     } else {
       assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="[^"]+">/);
@@ -330,6 +343,21 @@ test('icon compositions resolve up to four symbols and retain legacy fallback', 
   assert.deepEqual(resolveIconSources([ICONS.OTHER], undefined, upload), [upload]);
   assert.equal(resolveIconSources(iconKeys).length, 4);
   assert.deepEqual(resolveIconSources([999_999 as ICONS], iconKeys[0]), []);
+});
+
+test('legacy scripts display an embedded image when no icon was selected', () => {
+  const upload = 'data:image/png;base64,dXNlci1pbWFnZQ==';
+  const model = normalizeDataModel({
+    crimeScripts: [{ id: 'legacy', label: 'Legacy', url: upload, stages: [] }],
+  });
+  const script = model.crimeScripts[0];
+  assert.deepEqual(resolveIconSources(script.icons, script.icon, script.url), [upload]);
+  assert.deepEqual(resolveIconSources([], undefined, upload), [upload]);
+  assert.deepEqual(resolveIconSources(undefined, undefined, ''), []);
+  assert.deepEqual(resolveIconSources(undefined, undefined, 'https://example.org/source'), []);
+  assert.deepEqual(resolveIconSources([BUILT_IN_ICONS[0].key], undefined, upload), [
+    `icons/${BUILT_IN_ICONS[0].file}`,
+  ]);
 });
 
 test('model normalization promotes legacy icons and caps compositions', () => {

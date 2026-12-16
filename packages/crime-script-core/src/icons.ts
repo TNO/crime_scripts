@@ -192,6 +192,33 @@ export const BUILT_IN_ICONS = [
   { key: 'builtin:witwassen-legale-ondernemingen-verplaatsing', label: 'Bank', category: 'Starter scenes', file: 'witwassen-legale-ondernemingen-verplaatsing.svg' },
   { key: 'builtin:witwassen-legale-ondernemingen-verstoring', label: 'Wrench', category: 'Starter scenes', file: 'witwassen-legale-ondernemingen-verstoring.svg' },
   { key: 'builtin:worker-travel', label: 'Person with suitcase and arrow', category: 'Transport', file: 'worker-travel.svg' },
+  { key: 'builtin:explosives-attack', label: 'Explosion at building', category: 'Crime scripts', file: 'explosives-attack.svg' },
+  { key: 'builtin:asbestos-cleanup', label: 'Asbestos cleanup', category: 'Crime scripts', file: 'asbestos-cleanup.svg' },
+  { key: 'builtin:atm-laundering', label: 'Cash machine and laundering', category: 'Crime scripts', file: 'atm-laundering.svg' },
+  { key: 'builtin:mobile-gangs', label: 'Mobile group', category: 'Crime scripts', file: 'mobile-gangs.svg' },
+  { key: 'builtin:tourist-retail', label: 'Tourist shop', category: 'Crime scripts', file: 'tourist-retail.svg' },
+  { key: 'builtin:boiler-room', label: 'Telephone investment fraud', category: 'Crime scripts', file: 'boiler-room.svg' },
+  { key: 'builtin:vehicle-tax-fraud', label: 'Car tax document', category: 'Crime scripts', file: 'vehicle-tax-fraud.svg' },
+  { key: 'builtin:biogas-waste', label: 'Biogas and waste', category: 'Crime scripts', file: 'biogas-waste.svg' },
+  { key: 'builtin:port-import', label: 'Container ship and cargo', category: 'Crime scripts', file: 'port-import.svg' },
+  { key: 'builtin:car-cargo', label: 'Open car trunk and parcel', category: 'Crime scripts', file: 'car-cargo.svg' },
+  { key: 'builtin:wholesale-cargo', label: 'Warehouse and parcel', category: 'Crime scripts', file: 'wholesale-cargo.svg' },
+  { key: 'builtin:healthcare-structures', label: 'Healthcare company structure', category: 'Crime scripts', file: 'healthcare-structures.svg' },
+  { key: 'builtin:criminal-exploitation', label: 'Exploitation and control', category: 'Crime scripts', file: 'criminal-exploitation.svg' },
+  { key: 'builtin:mortgage-fraud', label: 'Mortgage and house', category: 'Crime scripts', file: 'mortgage-fraud.svg' },
+  { key: 'builtin:illegal-breeding', label: 'Dog breeding', category: 'Crime scripts', file: 'illegal-breeding.svg' },
+  { key: 'builtin:puppy-trade', label: 'Puppy transport', category: 'Crime scripts', file: 'puppy-trade.svg' },
+  { key: 'builtin:infostealer', label: 'Data theft', category: 'Crime scripts', file: 'infostealer.svg' },
+  { key: 'builtin:initial-access', label: 'Unauthorised access', category: 'Crime scripts', file: 'initial-access.svg' },
+  { key: 'builtin:people-smuggling', label: 'People and travel', category: 'Crime scripts', file: 'people-smuggling.svg' },
+  { key: 'builtin:clothing-banking', label: 'Clothing and banking', category: 'Crime scripts', file: 'clothing-banking.svg' },
+  { key: 'builtin:synthetic-production', label: 'Laboratory and tablets', category: 'Crime scripts', file: 'synthetic-production.svg' },
+  { key: 'builtin:dog-bite', label: 'Dog and trouser leg', category: 'Crime scripts', file: 'dog-bite.svg' },
+  { key: 'builtin:sexual-exploitation', label: 'Person held by chain', category: 'Crime scripts', file: 'sexual-exploitation.svg' },
+  { key: 'builtin:synthetic-drugs', label: 'Synthetic drugs laboratory', category: 'Crime scripts', file: 'synthetic-drugs.svg' },
+  { key: 'builtin:car-rental', label: 'Luxury car', category: 'Crime scripts', file: 'car-rental.svg' },
+  { key: 'builtin:football-laundering', label: 'Football and money', category: 'Crime scripts', file: 'football-laundering.svg' },
+  { key: 'builtin:asbestos-refined', label: 'Asbestos roofing', category: 'Crime scripts', file: 'asbestos-refined.svg' },
 ] as const;
 
 export type BuiltInIconKey = (typeof BUILT_IN_ICONS)[number]['key'];
@@ -233,6 +260,9 @@ export const resolveIconSources = (
   uploadedImage?: string
 ): string[] => {
   const selectedIcons = icons?.length ? icons : legacyIcon !== undefined ? [legacyIcon] : [];
+  if (!selectedIcons.length && uploadedImage && /^data:image\//i.test(uploadedImage)) {
+    return [uploadedImage];
+  }
   return selectedIcons
     .slice(0, MAX_COMPOSED_ICONS)
     .map((icon) => resolveIconSource(icon, uploadedImage))

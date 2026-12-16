@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
   "bundleId": "pax-nl-starter",
-  "bundleVersion": "1.0.13",
+  "bundleVersion": "1.0.14",
   "style": "Monochroom zwart, solid-fill, eenvoudige vormen rond een 100×100-viewBox; zonder tekst.",
   "requirements": [
     {
       "id": "nl-starter:icon:script-cocaine-import-havens",
-      "description": "Zeecontainer als enkelvoudig pictogram voor zeehaveninvoer.",
+      "description": "Pictogram: Containerschip en lading.",
       "appliesTo": [
         "nl-starter:script:cocaine-import-havens"
       ],
-      "iconKey": "builtin:shipping-container"
+      "iconKey": "builtin:port-import"
     },
     {
       "id": "nl-starter:icon:script-synthetische-drugsproductie",
-      "description": "Chemisch laboratorium voor productie van synthetische drugs.",
+      "description": "Pictogram: Laboratorium en pillen.",
       "appliesTo": [
         "nl-starter:script:synthetische-drugsproductie"
       ],
-      "iconKey": "builtin:chemical-lab"
+      "iconKey": "builtin:synthetic-production"
     },
     {
       "id": "nl-starter:icon:script-arbeidsuitbuiting",
@@ -30,11 +30,11 @@
     },
     {
       "id": "nl-starter:icon:script-mensenhandel-seksuele-uitbuiting",
-      "description": "Zwart solid-fill pictogram van twee personen met een verbindende beweging.",
+      "description": "Pictogram: Persoon aan ketting.",
       "appliesTo": [
         "nl-starter:script:mensenhandel-seksuele-uitbuiting"
       ],
-      "iconKey": "builtin:human-trafficking"
+      "iconKey": "builtin:sexual-exploitation"
     },
     {
       "id": "nl-starter:icon:script-witwassen-legale-ondernemingen",
@@ -86,43 +86,43 @@
     },
     {
       "id": "nl-starter:icon:script-asbestsaneringsketen",
-      "description": "Enkelvoudig vezelpictogram voor asbesthoudend materiaal.",
+      "description": "Pictogram: Asbestsanering.",
       "appliesTo": [
         "nl-starter:script:asbestsaneringsketen"
       ],
-      "iconKey": "builtin:asbestos-fibers"
+      "iconKey": "builtin:asbestos-cleanup"
     },
     {
       "id": "nl-starter:icon:script-bijtincidenten-honden",
-      "description": "Gevaarlijke hond voor de keten rond bijtincidenten.",
+      "description": "Pictogram: Hond bij broekspijp.",
       "appliesTo": [
         "nl-starter:script:bijtincidenten-honden"
       ],
-      "iconKey": "builtin:dangerous-dog"
+      "iconKey": "builtin:dog-bite"
     },
     {
       "id": "nl-starter:icon:script-co-vergisting",
-      "description": "Enkelvoudig pictogram van een vergister voor co-vergisting.",
+      "description": "Pictogram: Vergisting en afval.",
       "appliesTo": [
         "nl-starter:script:co-vergisting"
       ],
-      "iconKey": "builtin:biogas-digester"
+      "iconKey": "builtin:biogas-waste"
     },
     {
       "id": "nl-starter:icon:script-complexe-zorgstructuren",
-      "description": "Enkelvoudig registerdocument voor juridische bedrijfsstructuren in de zorg.",
+      "description": "Pictogram: Juridische zorgstructuur.",
       "appliesTo": [
         "nl-starter:script:complexe-zorgstructuren"
       ],
-      "iconKey": "builtin:company-registry-document"
+      "iconKey": "builtin:healthcare-structures"
     },
     {
       "id": "nl-starter:icon:script-criminele-uitbuiting",
-      "description": "Herbruikbaar cataloguspictogram voor het openbare model Criminele uitbuiting.",
+      "description": "Pictogram: Criminele uitbuiting.",
       "appliesTo": [
         "nl-starter:script:criminele-uitbuiting"
       ],
-      "iconKey": "builtin:human-trafficking"
+      "iconKey": "builtin:criminal-exploitation"
     },
     {
       "id": "nl-starter:icon:script-fake-carriers",
@@ -142,11 +142,11 @@
     },
     {
       "id": "nl-starter:icon:script-mensensmokkel",
-      "description": "Persoon met koffer en richtingpijl als pictogram voor mensensmokkel.",
+      "description": "Pictogram: Mensensmokkel.",
       "appliesTo": [
         "nl-starter:script:mensensmokkel"
       ],
-      "iconKey": "builtin:worker-travel"
+      "iconKey": "builtin:people-smuggling"
     },
     {
       "id": "nl-starter:icon:script-ideologisch-extremistische-criminaliteit",

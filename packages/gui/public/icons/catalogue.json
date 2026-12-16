@@ -1003,7 +1003,7 @@
       "attribution": {
         "kind": "third-party",
         "title": "oil pipeline tap",
-        "creator": "Erik Vullings",
+        "creator": "Anonymous at creator's request",
         "sourceUrl": "https://thenounproject.com/icon/oil-pipeline-tap-7237799/",
         "license": "CC BY 3.0",
         "svgoModified": false
@@ -1805,6 +1805,384 @@
         "sourceUrl": "https://github.com/TNO/crime_scripts/blob/main/packages/gui/public/icons/worker-travel.svg",
         "license": "MIT",
         "svgoModified": true
+      }
+    },
+    {
+      "key": "builtin:explosives-attack",
+      "label": "Explosion at building",
+      "category": "Crime scripts",
+      "file": "explosives-attack.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Explosion at building",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:asbestos-cleanup",
+      "label": "Asbestos cleanup",
+      "category": "Crime scripts",
+      "file": "asbestos-cleanup.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Asbestos cleanup",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:atm-laundering",
+      "label": "Cash machine and laundering",
+      "category": "Crime scripts",
+      "file": "atm-laundering.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Cash machine and laundering",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:mobile-gangs",
+      "label": "Mobile group",
+      "category": "Crime scripts",
+      "file": "mobile-gangs.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Mobile group",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:tourist-retail",
+      "label": "Tourist shop",
+      "category": "Crime scripts",
+      "file": "tourist-retail.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Tourist shop",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:boiler-room",
+      "label": "Telephone investment fraud",
+      "category": "Crime scripts",
+      "file": "boiler-room.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Telephone investment fraud",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:vehicle-tax-fraud",
+      "label": "Car tax document",
+      "category": "Crime scripts",
+      "file": "vehicle-tax-fraud.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Car tax document",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:biogas-waste",
+      "label": "Biogas and waste",
+      "category": "Crime scripts",
+      "file": "biogas-waste.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Biogas and waste",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:port-import",
+      "label": "Container ship and cargo",
+      "category": "Crime scripts",
+      "file": "port-import.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Container ship and cargo",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:car-cargo",
+      "label": "Open car trunk and parcel",
+      "category": "Crime scripts",
+      "file": "car-cargo.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Open car trunk and parcel",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:wholesale-cargo",
+      "label": "Warehouse and parcel",
+      "category": "Crime scripts",
+      "file": "wholesale-cargo.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Warehouse and parcel",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:healthcare-structures",
+      "label": "Healthcare company structure",
+      "category": "Crime scripts",
+      "file": "healthcare-structures.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Healthcare company structure",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:criminal-exploitation",
+      "label": "Exploitation and control",
+      "category": "Crime scripts",
+      "file": "criminal-exploitation.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Exploitation and control",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:mortgage-fraud",
+      "label": "Mortgage and house",
+      "category": "Crime scripts",
+      "file": "mortgage-fraud.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Mortgage and house",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:illegal-breeding",
+      "label": "Dog breeding",
+      "category": "Crime scripts",
+      "file": "illegal-breeding.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Dog breeding",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:puppy-trade",
+      "label": "Puppy transport",
+      "category": "Crime scripts",
+      "file": "puppy-trade.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Puppy transport",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:infostealer",
+      "label": "Data theft",
+      "category": "Crime scripts",
+      "file": "infostealer.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Data theft",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:initial-access",
+      "label": "Unauthorised access",
+      "category": "Crime scripts",
+      "file": "initial-access.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Unauthorised access",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:people-smuggling",
+      "label": "People and travel",
+      "category": "Crime scripts",
+      "file": "people-smuggling.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "People and travel",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:clothing-banking",
+      "label": "Clothing and banking",
+      "category": "Crime scripts",
+      "file": "clothing-banking.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Clothing and banking",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:synthetic-production",
+      "label": "Laboratory and tablets",
+      "category": "Crime scripts",
+      "file": "synthetic-production.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Laboratory and tablets",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:dog-bite",
+      "label": "Dog and trouser leg",
+      "category": "Crime scripts",
+      "file": "dog-bite.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Dog and trouser leg",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:sexual-exploitation",
+      "label": "Person held by chain",
+      "category": "Crime scripts",
+      "file": "sexual-exploitation.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Person held by chain",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:synthetic-drugs",
+      "label": "Synthetic drugs laboratory",
+      "category": "Crime scripts",
+      "file": "synthetic-drugs.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Synthetic drugs laboratory",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:car-rental",
+      "label": "Luxury car",
+      "category": "Crime scripts",
+      "file": "car-rental.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Luxury car",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:football-laundering",
+      "label": "Football and money",
+      "category": "Crime scripts",
+      "file": "football-laundering.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Football and money",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:asbestos-refined",
+      "label": "Asbestos roofing",
+      "category": "Crime scripts",
+      "file": "asbestos-refined.svg",
+      "attribution": {
+        "kind": "ai-generated",
+        "title": "Asbestos roofing",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+        "license": "Unverified",
+        "svgoModified": false
       }
     }
   ]
