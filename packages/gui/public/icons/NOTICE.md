@@ -27,6 +27,8 @@ The following Noun Project images are used under [Creative Commons Attribution 3
 | `pollution.svg` | [Pollution](https://thenounproject.com/icon/pollution-901396/) by Bakunetsu Kaito |
 | `souvenir-shop.svg` | [Souvenir shop](https://thenounproject.com/icon/souvenir-shop-4687505/) by Eucalyp |
 
-The original and user-contributed catalogue SVGs were normalized and optimized with SVGO 4.0.0 using `packages/gui/svgo.config.mjs`. Machine-readable provenance is recorded in `catalogue.json`.
+Most original and user-contributed catalogue SVGs were normalized and optimized with SVGO 4.0.0 using `packages/gui/svgo.config.mjs`. Machine-readable provenance is recorded in `catalogue.json`.
+
+The user-supplied `sexual-exploitation.svg` and `money-laundering-washer.svg` were normalized from `noun_ForcedProstitution_858484.svg` and `noun_moneylaundering_8133868.svg` respectively; their supplied sources do not identify creators or state licenses. `mobile-gangs.svg` was drawn for PAX; `biogas-waste.svg` reuses the existing user-contributed biogas-digester artwork.
 
 AI-generated catalogue icons were generated with [Qwen-Image 2.1](https://huggingface.co/Qwen/Qwen-Image-2.1) and converted with [Unlimited-SVG](https://huggingface.co/baidu/Unlimited-SVG). Their output licensing and suitability for public distribution have not been verified; do not assume they are MIT-licensed.

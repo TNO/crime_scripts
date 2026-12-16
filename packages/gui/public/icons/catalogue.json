@@ -1829,7 +1829,7 @@
       "attribution": {
         "kind": "ai-generated",
         "title": "Asbestos cleanup",
-        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG, manually redrawn for legibility",
         "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
         "license": "Unverified",
         "svgoModified": false
@@ -1851,15 +1851,15 @@
     },
     {
       "key": "builtin:mobile-gangs",
-      "label": "Mobile group",
+      "label": "Masked people and van",
       "category": "Crime scripts",
       "file": "mobile-gangs.svg",
       "attribution": {
-        "kind": "ai-generated",
-        "title": "Mobile group",
-        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
-        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
-        "license": "Unverified",
+        "kind": "original",
+        "title": "Masked people and van",
+        "creator": "PAX Crime Scripting contributors",
+        "sourceUrl": "https://github.com/TNO/crime_scripts/blob/main/packages/gui/public/icons/mobile-gangs.svg",
+        "license": "MIT",
         "svgoModified": false
       }
     },
@@ -1911,12 +1911,12 @@
       "category": "Crime scripts",
       "file": "biogas-waste.svg",
       "attribution": {
-        "kind": "ai-generated",
+        "kind": "original",
         "title": "Biogas and waste",
-        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
-        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
-        "license": "Unverified",
-        "svgoModified": false
+        "creator": "User-contributed PAX artwork",
+        "sourceUrl": "https://github.com/TNO/crime_scripts/blob/main/packages/gui/src/assets/icons/biogas-digester.svg",
+        "license": "MIT",
+        "svgoModified": true
       }
     },
     {
@@ -2117,15 +2117,15 @@
     },
     {
       "key": "builtin:sexual-exploitation",
-      "label": "Person held by chain",
+      "label": "Two people connected by chain",
       "category": "Crime scripts",
       "file": "sexual-exploitation.svg",
       "attribution": {
-        "kind": "ai-generated",
-        "title": "Person held by chain",
-        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
-        "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
-        "license": "Unverified",
+        "kind": "provided",
+        "title": "Forced prostitution (icon 858484)",
+        "creator": "Not identified in the supplied SVG",
+        "sourceUrl": "https://thenounproject.com/",
+        "license": "Not specified in the supplied SVG",
         "svgoModified": false
       }
     },
@@ -2179,9 +2179,23 @@
       "attribution": {
         "kind": "ai-generated",
         "title": "Asbestos roofing",
-        "creator": "Qwen-Image 2.1 and Unlimited-SVG",
+        "creator": "Qwen-Image 2.1 and Unlimited-SVG, manually redrawn for legibility",
         "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
         "license": "Unverified",
+        "svgoModified": false
+      }
+    },
+    {
+      "key": "builtin:money-laundering-washer",
+      "label": "Washing machine with euro",
+      "category": "Finance",
+      "file": "money-laundering-washer.svg",
+      "attribution": {
+        "kind": "provided",
+        "title": "Money laundering (icon 8133868)",
+        "creator": "Not identified in the supplied SVG",
+        "sourceUrl": "https://thenounproject.com/",
+        "license": "Not specified in the supplied SVG",
         "svgoModified": false
       }
     }

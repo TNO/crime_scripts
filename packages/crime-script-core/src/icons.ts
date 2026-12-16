@@ -195,7 +195,7 @@ export const BUILT_IN_ICONS = [
   { key: 'builtin:explosives-attack', label: 'Explosion at building', category: 'Crime scripts', file: 'explosives-attack.svg' },
   { key: 'builtin:asbestos-cleanup', label: 'Asbestos cleanup', category: 'Crime scripts', file: 'asbestos-cleanup.svg' },
   { key: 'builtin:atm-laundering', label: 'Cash machine and laundering', category: 'Crime scripts', file: 'atm-laundering.svg' },
-  { key: 'builtin:mobile-gangs', label: 'Mobile group', category: 'Crime scripts', file: 'mobile-gangs.svg' },
+  { key: 'builtin:mobile-gangs', label: 'Masked people and van', category: 'Crime scripts', file: 'mobile-gangs.svg' },
   { key: 'builtin:tourist-retail', label: 'Tourist shop', category: 'Crime scripts', file: 'tourist-retail.svg' },
   { key: 'builtin:boiler-room', label: 'Telephone investment fraud', category: 'Crime scripts', file: 'boiler-room.svg' },
   { key: 'builtin:vehicle-tax-fraud', label: 'Car tax document', category: 'Crime scripts', file: 'vehicle-tax-fraud.svg' },
@@ -214,11 +214,12 @@ export const BUILT_IN_ICONS = [
   { key: 'builtin:clothing-banking', label: 'Clothing and banking', category: 'Crime scripts', file: 'clothing-banking.svg' },
   { key: 'builtin:synthetic-production', label: 'Laboratory and tablets', category: 'Crime scripts', file: 'synthetic-production.svg' },
   { key: 'builtin:dog-bite', label: 'Dog and trouser leg', category: 'Crime scripts', file: 'dog-bite.svg' },
-  { key: 'builtin:sexual-exploitation', label: 'Person held by chain', category: 'Crime scripts', file: 'sexual-exploitation.svg' },
+  { key: 'builtin:sexual-exploitation', label: 'Two people connected by chain', category: 'Crime scripts', file: 'sexual-exploitation.svg' },
   { key: 'builtin:synthetic-drugs', label: 'Synthetic drugs laboratory', category: 'Crime scripts', file: 'synthetic-drugs.svg' },
   { key: 'builtin:car-rental', label: 'Luxury car', category: 'Crime scripts', file: 'car-rental.svg' },
   { key: 'builtin:football-laundering', label: 'Football and money', category: 'Crime scripts', file: 'football-laundering.svg' },
   { key: 'builtin:asbestos-refined', label: 'Asbestos roofing', category: 'Crime scripts', file: 'asbestos-refined.svg' },
+  { key: 'builtin:money-laundering-washer', label: 'Washing machine with euro', category: 'Finance', file: 'money-laundering-washer.svg' },
 ] as const;
 
 export type BuiltInIconKey = (typeof BUILT_IN_ICONS)[number]['key'];

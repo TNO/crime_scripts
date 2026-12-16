@@ -19,7 +19,7 @@ import { getMatchingStarterBundleMetadata, validateStarterBundle } from '../src/
 import { iconLabelsNL } from '../src/services/lang/icon-labels.nl.ts';
 
 type Attribution = {
-  kind: 'original' | 'third-party' | 'ai-generated';
+  kind: 'original' | 'third-party' | 'ai-generated' | 'provided';
   title: string;
   creator: string;
   sourceUrl: string;
@@ -180,6 +180,18 @@ test('new source icons resolve to the published artwork without replacing existi
   assert.equal(catalogue.icons.find(({ key }) => key === 'builtin:car-theft')?.file, 'car-theft.svg');
 });
 
+test('requested artwork replaces the displayed icons without changing their catalogue keys', () => {
+  const catalogue = readJson<CatalogueManifest>('icons/catalogue.json');
+  assert.deepEqual(readFileSync(publicFile('icons/biogas-waste.svg')), readFileSync(publicFile('icons/biogas-digester.svg')));
+  assert.deepEqual(readFileSync(publicFile('icons/sexual-exploitation.svg')), readFileSync('src/assets/icons/sexual-exploitation.svg'));
+  assert.deepEqual(readFileSync(publicFile('icons/money-laundering-washer.svg')), readFileSync('src/assets/icons/money-laundering-washer.svg'));
+  for (const key of ['builtin:biogas-waste', 'builtin:sexual-exploitation', 'builtin:mobile-gangs', 'builtin:money-laundering-washer'] as const) {
+    const entry = catalogue.icons.find((icon) => icon.key === key);
+    assert.ok(entry);
+    assert.deepEqual(resolveIconSources([key]), [`icons/${entry.file}`]);
+  }
+});
+
 test('hand-drawn script icons retain their artwork instead of simplified stand-ins', () => {
   const originalHashes = new Map([
     ['animal-trafficking', 'f4bc2d2b03f3e47949cb4233eb73aa230f4be60c0b1c88aa543c64ee5fbf0cf3'],
@@ -218,7 +230,7 @@ test('catalogue files are valid images with complete attribution', () => {
       assert.match(svg, /<path\b/);
       assert.doesNotMatch(svg, /<!DOCTYPE|<(?:script|style|foreignObject|image|use)\b|\b(?:xlink:)?href\s*=|\bon[a-z]+\s*=/i);
       assert.equal(attribution.svgoModified, false);
-    } else if (attribution.kind === 'ai-generated') {
+    } else if (attribution.kind === 'ai-generated' || attribution.kind === 'provided' || !attribution.svgoModified) {
       assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="[^"]+">/);
       assert.match(svg, /<(?:path|circle|rect|polygon|ellipse)\b/);
       assert.doesNotMatch(svg, /<!|<\?|\b(?:style|(?:xlink:)?href)\s*=|\bon[a-z]+\s*=|url\s*\(/i);
@@ -226,7 +238,7 @@ test('catalogue files are valid images with complete attribution', () => {
       for (const [, element] of svg.matchAll(/<\/?([a-z][\w:.-]*)\b/gi)) {
         assert.ok(allowedElements.has(element), `${key} contains an unsupported SVG element: ${element}`);
       }
-      assert.equal(attribution.license, 'Unverified');
+      if (attribution.kind === 'ai-generated') assert.equal(attribution.license, 'Unverified');
       assert.equal(attribution.svgoModified, false);
     } else {
       assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="[^"]+">/);
