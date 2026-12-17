@@ -12,7 +12,7 @@ const skillRoot = resolve(import.meta.dirname, '../../../.agents/skills/crime-sc
 test('installable skill stays concise and its example files match runtime contracts', async () => {
   const skill = await readFile(resolve(skillRoot, 'SKILL.md'), 'utf8');
   assert.ok(skill.split('\n').length <= 100);
-  assert.match(skill, /^---\nname: crime-script-generator\n/);
+  assert.match(skill, /^---\r?\nname: crime-script-generator\r?\n/);
   assert.match(skill, /Use when/i);
 
   validateBrief(parse(await readFile(resolve(skillRoot, 'example/brief.yaml'), 'utf8')));
